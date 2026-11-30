@@ -138,7 +138,12 @@ export function AuthModal() {
 
   // ── helpers ────────────────────────────────────────────────────────────────
 
-  const supabase = React.useMemo(() => createClient(), []);
+  // Only used inside event handlers and effects, so skip creating it during
+  // server prerender (the build), where the browser client isn't needed.
+  const supabase = React.useMemo(
+    () => (typeof window === 'undefined' ? (null as never) : createClient()),
+    []
+  );
 
   function clearMessages() {
     setError(null);
