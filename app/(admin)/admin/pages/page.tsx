@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/pages — Static page management.
  */

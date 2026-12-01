@@ -51,7 +51,16 @@ export type AnalyticsEvent =
   | {
       name: 'whatsapp_click';
       params: {
-        context: 'product_enquiry' | 'custom_order' | 'general' | 'order_confirm' | 'restock';
+        context:
+          | 'product_enquiry'
+          | 'custom_order'
+          | 'general'
+          | 'order_confirm'
+          | 'restock'
+          | 'cart_order';
+        item_count?: number;
+        value?: number;
+        currency?: 'INR';
       };
     }
   | {

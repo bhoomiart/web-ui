@@ -1,3 +1,5 @@
+export const instant = false;
+
 import { requireAdmin } from '@/lib/auth/admin';
 import { AdminPageHeader } from '@/components/layout/AdminPageHeader';
 import { CollectionForm } from '../CollectionForm';

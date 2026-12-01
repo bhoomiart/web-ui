@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/settings/whatsapp — WhatsApp template settings (A7-T3-11)
  *

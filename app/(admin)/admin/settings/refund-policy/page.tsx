@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/settings/refund-policy — return window and refund timelines (A6-T6-1, A6-T6-2)
  */

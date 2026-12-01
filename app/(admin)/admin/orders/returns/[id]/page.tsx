@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/orders/returns/[id] — One return request: customer, items, reason,
  * customer photos at full size, and the actions to move it along.

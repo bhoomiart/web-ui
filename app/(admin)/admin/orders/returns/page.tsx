@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/orders/returns — Return requests list (A6-T5-2)
  */

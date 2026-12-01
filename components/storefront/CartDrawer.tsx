@@ -1,14 +1,15 @@
 'use client';
 
 /**
- * CartDrawer (A6-T1-2, rebuilt in A10-T4)
+ * CartDrawer
  *
  * Slide-out cart panel.
  *   - Re-checks every line against live stock and prices when it opens, and
  *     every minute while open.
  *   - Each line shows its own stock status (low stock, reduced, sold out).
- *   - "Proceed to Checkout" re-validates first and is blocked until every line
- *     can be bought as requested.
+ *   - "Review Order" re-validates first and is blocked until every line
+ *     can be bought as requested. No login is required — the order is sent
+ *     via WhatsApp after the customer reviews the summary.
  */
 
 import React from 'react';
@@ -16,8 +17,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { trackEvent } from '@/lib/analytics';
 import { useCartStore } from '@/lib/store/cartStore';
-import { useAuthStore } from '@/lib/store/authStore';
-import { useAuthModalStore } from '@/lib/store/authModalStore';
 import { CartLine } from './CartLine';
 
 interface CartDrawerProps {
@@ -136,20 +135,8 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
       }
       if (!useCartStore.getState().isValid()) {
         setCheckoutError(
-          'Some items need your attention before you can check out. See the notes above.'
+          'Some items need your attention before you can continue. See the notes above.'
         );
-        return;
-      }
-
-      // Not signed in: ask here, in a modal, without leaving the page or touching the cart.
-      // After signing in the modal sends the shopper on to checkout.
-      const { user, ready } = useAuthStore.getState();
-      if (ready && !user) {
-        onClose();
-        useAuthModalStore.getState().open({
-          reason: 'Sign in to continue with your checkout',
-          redirectTo: '/checkout',
-        });
         return;
       }
 
@@ -347,7 +334,16 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               </p>
             )}
 
-            {/* Checkout CTA */}
+            {/* Disclaimer */}
+            <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] leading-relaxed">
+              <strong className="font-semibold text-[var(--color-earth-700)]">
+                Your order is not confirmed yet.
+              </strong>{' '}
+              Availability, final pricing, delivery charges, and delivery details will be confirmed
+              by Bhoomi Art through WhatsApp.
+            </p>
+
+            {/* Order via WhatsApp CTA */}
             <button
               type="button"
               onClick={handleCheckout}
@@ -365,9 +361,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                 </>
               ) : (
                 <>
-                  {blocking.length > 0
-                    ? 'Remove unavailable items to continue'
-                    : 'Proceed to Checkout'}
+                  {blocking.length > 0 ? 'Remove unavailable items to continue' : 'Review Order'}
                   {canTryCheckout && (
                     <svg
                       aria-hidden="true"

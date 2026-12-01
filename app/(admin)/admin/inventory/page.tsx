@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/inventory — Inventory overview dashboard (A4-T1 + A4-T2)
  *

@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/inventory/out-of-stock — Products with zero available stock.
  */

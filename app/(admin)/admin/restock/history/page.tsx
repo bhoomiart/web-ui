@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/restock/history — Restock notification history (A4-T6-5)
  *

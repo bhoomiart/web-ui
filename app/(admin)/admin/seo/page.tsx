@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/seo — Global SEO settings.
  * Shows a form to update key site_settings entries.

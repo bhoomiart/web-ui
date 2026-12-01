@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/homepage — Manage homepage sections and banners.
  */

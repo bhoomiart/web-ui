@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/settings/shipping — per-state shipping rates (A10-T2-4)
  */

@@ -1,3 +1,5 @@
+export const instant = false;
+
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { Spinner } from '@/components/ui/Spinner';

@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/products/[id]/edit — Edit an existing product.
  */

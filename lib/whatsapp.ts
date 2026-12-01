@@ -109,9 +109,51 @@ export const templates = {
 
   // ── Enquiry templates ──────────────────────────────────────────────────────
 
+  /**
+   * Full cart order enquiry — primary WhatsApp-first order flow.
+   * Called right before opening WhatsApp from the cart/order review page.
+   */
+  cartEnquiry: (
+    items: Array<{
+      name: string;
+      variantName?: string | null;
+      sku?: string | null;
+      quantity: number;
+      unitPrice: number;
+      slug: string;
+    }>,
+    subtotal: number,
+    siteUrl: string
+  ): string => {
+    const fmt = (n: number) =>
+      new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      }).format(n);
+
+    const lines = items
+      .map((item, i) => {
+        const label = item.variantName ? `${item.name} — ${item.variantName}` : item.name;
+        const skuNote = item.sku ? ` (SKU: ${item.sku})` : '';
+        const link = `${siteUrl}/product/${item.slug}`;
+        const lineTotal = item.unitPrice * item.quantity;
+        return `${i + 1}. ${label}${skuNote}\n   Qty: ${item.quantity} × ${fmt(item.unitPrice)} = ${fmt(lineTotal)}\n   ${link}`;
+      })
+      .join('\n\n');
+
+    return (
+      `Hello Bhoomi Art! 🏺 I'd like to enquire about placing an order.\n\n` +
+      `*Order Items:*\n\n${lines}\n\n` +
+      `*Estimated Product Total: ${fmt(subtotal)}*\n\n` +
+      `Please confirm availability, delivery charges, and the next steps to finalise my order.\n\n` +
+      `Thank you!`
+    );
+  },
+
   /** Product enquiry from product detail page */
-  productEnquiry: (productName: string): string =>
-    `Hi Bhoomi Art! I'm interested in "${productName}" and would like to know more. Could you help me?`,
+  productEnquiry: (productName: string, productUrl?: string): string =>
+    `Hi Bhoomi Art! I'm interested in "${productName}" and would like to know more.${productUrl ? `\n\n${productUrl}` : ''}\n\nCould you help me?`,
 
   /** Custom creation enquiry */
   customEnquiry: (): string =>

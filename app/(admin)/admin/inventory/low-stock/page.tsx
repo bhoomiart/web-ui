@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/inventory/low-stock — Products with stock at or below threshold.
  */

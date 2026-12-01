@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/restock/subscribers — Restock subscriber management (A4-T6-1)
  *

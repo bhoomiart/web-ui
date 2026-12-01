@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/login — Admin sign-in page.
  *

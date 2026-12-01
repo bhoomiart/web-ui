@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /admin/inventory/history — Inventory movement history (A4-T3)
  *
