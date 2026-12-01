@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * Homepage — /
  *
@@ -25,6 +24,7 @@ export const instant = false;
 import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { io } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { getPublicSiteSettings } from '@/lib/db/site-settings';
 import { listFeaturedProducts, listNewArrivals, listBestsellers } from '@/lib/db/products';
@@ -71,35 +71,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // ─── Homepage page ─────────────────────────────────────────────────────────────
 
-export default async function Homepage() {
-  const supabase = await createClient();
-
-  // Fetch sections visibility + banners in parallel
-  const [{ data: sections }, { data: banners }] = await Promise.all([
-    supabase
-      .from('homepage_sections')
-      .select('section_key, is_visible, display_order, config')
-      .order('display_order', { ascending: true }),
-    supabase
-      .from('banners')
-      .select('*')
-      .eq('is_active', true)
-      .order('display_order', { ascending: true }),
-  ]);
-
-  // Build a quick visibility map
-  const visibility: Record<string, boolean> = {};
-  for (const s of sections ?? []) {
-    visibility[s.section_key] = s.is_visible;
-  }
-
-  // If no sections data at all, default everything visible
-  const show = (key: string) =>
-    sections == null || visibility[key] === undefined ? true : visibility[key];
-
+export default function Homepage() {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bhoomiart.com';
 
-  // Schema.org Organization + WebSite JSON-LD (A8-T2-1, A8-T2-2)
+  // Schema.org JSON-LD — static, prerendered into the shell
   const orgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -142,58 +117,102 @@ export default async function Homepage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
-      <div className="flex flex-col">
-        {/* ── Hero ─────────────────────────────────────────────── */}
-        {show('hero') && <HeroSection banners={banners ?? []} />}
-
-        {/* ── Brand Intro ──────────────────────────────────────── */}
-        {show('brand_intro') && <BrandIntroSection />}
-
-        {/* ── Featured Categories ───────────────────────────────── */}
-        {show('featured_categories') && (
-          <Suspense fallback={<SectionSkeleton />}>
-            <FeaturedCategoriesSection />
-          </Suspense>
-        )}
-
-        {/* ── Featured Products ────────────────────────────────── */}
-        {show('featured_products') && (
-          <Suspense fallback={<SectionSkeleton />}>
-            <FeaturedProductsSection />
-          </Suspense>
-        )}
-
-        {/* ── Signature Collection ─────────────────────────────── */}
-        {show('signature') && <SignatureSection />}
-
-        {/* ── Bestsellers ──────────────────────────────────────── */}
-        {show('bestsellers') && (
-          <Suspense fallback={<SectionSkeleton />}>
-            <BestsellersSection />
-          </Suspense>
-        )}
-
-        {/* ── New Arrivals ─────────────────────────────────────── */}
-        {show('new_arrivals') && (
-          <Suspense fallback={<SectionSkeleton />}>
-            <NewArrivalsSection />
-          </Suspense>
-        )}
-
-        {/* ── Custom Creations CTA ─────────────────────────────── */}
-        {show('customized') && <CustomizedSection />}
-
-        {/* ── Craftsmanship Story ───────────────────────────────── */}
-        {show('craftsmanship') && <CraftsmanshipSection />}
-
-        {/* ── WhatsApp CTA ─────────────────────────────────────── */}
-        {show('whatsapp_cta') && <WhatsAppCtaSection />}
-      </div>
+      {/* Dynamic sections stream in at request time */}
+      <Suspense fallback={<HomepageSkeleton />}>
+        <HomepageSections />
+      </Suspense>
     </>
   );
 }
 
+async function HomepageSections() {
+  await io(); // suspends during prerender; runs at request time
+  const supabase = await createClient();
+
+  // Fetch sections visibility + banners in parallel
+  const [{ data: sections }, { data: banners }] = await Promise.all([
+    supabase
+      .from('homepage_sections')
+      .select('section_key, is_visible, display_order, config')
+      .order('display_order', { ascending: true }),
+    supabase
+      .from('banners')
+      .select('*')
+      .eq('is_active', true)
+      .order('display_order', { ascending: true }),
+  ]);
+
+  // Build a quick visibility map
+  const visibility: Record<string, boolean> = {};
+  for (const s of sections ?? []) {
+    visibility[s.section_key] = s.is_visible;
+  }
+
+  // If no sections data at all, default everything visible
+  const show = (key: string) =>
+    sections == null || visibility[key] === undefined ? true : visibility[key];
+
+  return (
+    <div className="flex flex-col">
+      {/* ── Hero ─────────────────────────────────────────────── */}
+      {show('hero') && <HeroSection banners={banners ?? []} />}
+
+      {/* ── Brand Intro ──────────────────────────────────────── */}
+      {show('brand_intro') && <BrandIntroSection />}
+
+      {/* ── Featured Categories ───────────────────────────────── */}
+      {show('featured_categories') && (
+        <Suspense fallback={<SectionSkeleton />}>
+          <FeaturedCategoriesSection />
+        </Suspense>
+      )}
+
+      {/* ── Featured Products ────────────────────────────────── */}
+      {show('featured_products') && (
+        <Suspense fallback={<SectionSkeleton />}>
+          <FeaturedProductsSection />
+        </Suspense>
+      )}
+
+      {/* ── Signature Collection ─────────────────────────────── */}
+      {show('signature') && <SignatureSection />}
+
+      {/* ── Bestsellers ──────────────────────────────────────── */}
+      {show('bestsellers') && (
+        <Suspense fallback={<SectionSkeleton />}>
+          <BestsellersSection />
+        </Suspense>
+      )}
+
+      {/* ── New Arrivals ─────────────────────────────────────── */}
+      {show('new_arrivals') && (
+        <Suspense fallback={<SectionSkeleton />}>
+          <NewArrivalsSection />
+        </Suspense>
+      )}
+
+      {/* ── Custom Creations CTA ─────────────────────────────── */}
+      {show('customized') && <CustomizedSection />}
+
+      {/* ── Craftsmanship Story ───────────────────────────────── */}
+      {show('craftsmanship') && <CraftsmanshipSection />}
+
+      {/* ── WhatsApp CTA ─────────────────────────────────────── */}
+      {show('whatsapp_cta') && <WhatsAppCtaSection />}
+    </div>
+  );
+}
+
 // ─── Section skeleton ─────────────────────────────────────────────────────────
+
+function HomepageSkeleton() {
+  return (
+    <div className="flex flex-col">
+      {/* Hero skeleton */}
+      <div className="min-h-[520px] md:min-h-[640px] bg-[var(--color-earth-100)] animate-pulse" />
+    </div>
+  );
+}
 
 function SectionSkeleton() {
   return (

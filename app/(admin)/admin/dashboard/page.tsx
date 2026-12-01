@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /admin/dashboard — Admin overview page.
  * Full implementation: metrics, recent orders, low-stock products.

@@ -1,5 +1,3 @@
-export const instant = false;
-
 import { requireStaff } from '@/lib/auth/admin';
 import { AdminPageHeader } from '@/components/layout/AdminPageHeader';
 

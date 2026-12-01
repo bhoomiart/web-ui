@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /account/orders: the signed-in customer's order history (track, review, return).
  * Reuses the /track client, which also offers the phone + order number lookup for

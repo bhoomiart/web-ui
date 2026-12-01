@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /admin/orders/refunds — Refunds list + create form (A6-T5-4, A6-T5-5)
  */

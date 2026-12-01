@@ -1,5 +1,3 @@
-export const instant = false;
-
 /**
  * /admin/collections — Manage product collections.
  */

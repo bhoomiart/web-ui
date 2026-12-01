@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /category/[slug]/[sub] — Subcategory page (A5-T2-2)
  */

@@ -3,8 +3,6 @@ import { Playfair_Display, Lato } from 'next/font/google';
 import './globals.css';
 import { Analytics } from '@/components/Analytics';
 
-export const instant = false;
-
 // ─── Fonts (A8-T3-3) ─────────────────────────────────────────────────────────
 // display: 'swap' ensures text is visible during font load.
 // Only the weights actually used are included to minimise bundle size.

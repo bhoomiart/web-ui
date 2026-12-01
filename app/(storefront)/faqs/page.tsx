@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /faqs — Frequently asked questions.
  * Admin can override the content by publishing a `pages` row with slug "faqs".

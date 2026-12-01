@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /product/[slug] — Product detail page (A5-T4)
  *

@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /checkout — Checkout page (A6-T2, auth gate in A10-T6)
  *

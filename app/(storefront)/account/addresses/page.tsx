@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /account/addresses: the customer's saved delivery addresses.
  * Signed-out visitors are asked to sign in. Data comes from /api/addresses.

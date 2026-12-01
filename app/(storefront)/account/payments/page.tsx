@@ -1,4 +1,3 @@
-export const instant = false;
 /** /account/payments: placeholder until saved payment methods are built. */
 import type { Metadata } from 'next';
 

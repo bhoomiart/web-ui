@@ -1,5 +1,3 @@
-export const instant = false;
-
 /**
  * /admin/products/new — Create a new product.
  */

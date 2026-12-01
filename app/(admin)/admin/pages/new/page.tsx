@@ -1,5 +1,3 @@
-export const instant = false;
-
 import { requireAdmin } from '@/lib/auth/admin';
 import { AdminPageHeader } from '@/components/layout/AdminPageHeader';
 import { PageEditor } from '../PageEditor';

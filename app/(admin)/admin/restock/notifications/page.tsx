@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /admin/restock/notifications — Pending restock notifications (A4-T6-2 → A4-T6-5)
  *

@@ -1,5 +1,3 @@
-export const instant = false;
-
 /**
  * Admin layout — Server Component.
  *

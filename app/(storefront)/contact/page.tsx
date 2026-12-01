@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /contact — Contact Us (A5-T5-4)
  */

@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /custom — Custom Creations (A5-T5-3)
  */

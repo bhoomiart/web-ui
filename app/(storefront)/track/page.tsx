@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /track — Customer order history and tracking
  *

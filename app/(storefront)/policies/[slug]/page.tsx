@@ -1,9 +1,10 @@
-export const instant = false;
 /**
  * /policies/[slug] — shipping, returns, privacy, terms.
  * Admin can override each by publishing a `pages` row with the matching `pageSlug`.
  * The fallback text is a generic placeholder and should be reviewed before launch.
  */
+
+export const dynamic = 'force-dynamic';
 
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';

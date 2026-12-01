@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /shop — Product listing page (A5-T3)
  *
@@ -7,6 +6,8 @@ export const instant = false;
  *
  * generateMetadata per listing page.
  */
+
+export const dynamic = 'force-dynamic';
 
 import { Suspense } from 'react';
 import Link from 'next/link';

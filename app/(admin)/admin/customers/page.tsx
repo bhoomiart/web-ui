@@ -1,4 +1,3 @@
-export const instant = false;
 /**
  * /admin/customers — Customers placeholder page.
  */
