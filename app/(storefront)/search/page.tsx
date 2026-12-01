@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /search?q= — Search results page (A5-T6)
  *

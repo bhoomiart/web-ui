@@ -1,3 +1,4 @@
+export const instant = false;
 /**
  * /product/[slug] — Product detail page (A5-T4)
  *
@@ -10,6 +11,8 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getProductBySlug, getProductRecommendations } from '@/lib/db/products';
+import { Suspense } from 'react';
+import { io } from 'next/cache';
 import { listProductReviews, getProductRatingSummary } from '@/lib/db/reviews';
 import { getStockForProducts } from '@/lib/cart/stock';
 import type { StockInfo } from '@/lib/cart/types';
@@ -69,7 +72,16 @@ export async function generateMetadata({
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense fallback={<ProductDetailSkeleton />}>
+      <ProductDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductDetailContent({ params }: { params: Promise<{ slug: string }> }) {
+  await io();
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) notFound();
@@ -510,5 +522,22 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         )}
       </div>
     </>
+  );
+}
+
+function ProductDetailSkeleton() {
+  return (
+    <div className="container-brand py-[var(--spacing-8)] md:py-[var(--spacing-12)]">
+      <div className="h-4 w-64 bg-[var(--color-earth-100)] rounded animate-pulse mb-[var(--spacing-8)]" />
+      <div className="grid md:grid-cols-2 gap-[var(--spacing-10)] lg:gap-[var(--spacing-16)]">
+        <div className="aspect-square rounded-[var(--radius-image)] bg-[var(--color-earth-100)] animate-pulse" />
+        <div className="flex flex-col gap-[var(--spacing-6)]">
+          <div className="h-8 w-3/4 bg-[var(--color-earth-100)] rounded animate-pulse" />
+          <div className="h-6 w-24 bg-[var(--color-earth-100)] rounded animate-pulse" />
+          <div className="h-20 bg-[var(--color-earth-100)] rounded animate-pulse" />
+          <div className="h-12 w-40 bg-[var(--color-earth-100)] rounded animate-pulse" />
+        </div>
+      </div>
+    </div>
   );
 }

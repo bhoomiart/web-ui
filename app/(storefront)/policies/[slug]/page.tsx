@@ -1,13 +1,14 @@
+export const instant = false;
+
 /**
  * /policies/[slug] — shipping, returns, privacy, terms.
  * Admin can override each by publishing a `pages` row with the matching `pageSlug`.
  * The fallback text is a generic placeholder and should be reviewed before launch.
  */
 
-export const dynamic = 'force-dynamic';
-
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { ContentPage } from '@/components/storefront/ContentPage';
 import { getPolicySettings } from '@/lib/policy-settings';
 
@@ -80,29 +81,31 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
   const settings = slug === 'returns' ? await getPolicySettings() : null;
 
   return (
-    <ContentPage
-      slug={policy.pageSlug}
-      title={policy.title}
-      fallback={
-        <>
-          {policy.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-          {settings && (
-            <>
-              <p>
-                {settings.returnWindowDays > 0
-                  ? `Return requests must be raised within ${settings.returnWindowDays} days of delivery.`
-                  : 'We are not accepting return requests at this time.'}{' '}
-                Approved refunds are processed within {settings.refundProcessingDays} days.
-              </p>
-              {settings.returnPolicyNote && (
-                <p className="whitespace-pre-wrap">{settings.returnPolicyNote}</p>
-              )}
-            </>
-          )}
-        </>
-      }
-    />
+    <Suspense fallback={null}>
+      <ContentPage
+        slug={policy.pageSlug}
+        title={policy.title}
+        fallback={
+          <>
+            {policy.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            {settings && (
+              <>
+                <p>
+                  {settings.returnWindowDays > 0
+                    ? `Return requests must be raised within ${settings.returnWindowDays} days of delivery.`
+                    : 'We are not accepting return requests at this time.'}{' '}
+                  Approved refunds are processed within {settings.refundProcessingDays} days.
+                </p>
+                {settings.returnPolicyNote && (
+                  <p className="whitespace-pre-wrap">{settings.returnPolicyNote}</p>
+                )}
+              </>
+            )}
+          </>
+        }
+      />
+    </Suspense>
   );
 }

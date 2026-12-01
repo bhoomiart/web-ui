@@ -7,6 +7,7 @@ export const instant = false;
 
 import { Suspense } from 'react';
 import Link from 'next/link';
+import { io } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { BreadcrumbNav } from '@/components/layout/BreadcrumbNav';
 import type { Metadata } from 'next';
@@ -51,6 +52,7 @@ export default function AboutPage() {
 }
 
 async function AboutContent() {
+  await io();
   const supabase = await createClient();
   const { data: page } = await supabase
     .from('pages')

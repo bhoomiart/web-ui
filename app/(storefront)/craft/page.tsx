@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /craft — The Art of Terracotta (A5-T5-2)
  */

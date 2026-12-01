@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /shop — Product listing page (A5-T3)
  *
@@ -7,14 +9,10 @@
  * generateMetadata per listing page.
  */
 
-export const dynamic = 'force-dynamic';
-
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { io } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
-import { listProducts } from '@/lib/db/products';
-import { listCategories } from '@/lib/db/categories';
 import { ProductCard } from '@/components/storefront/ProductCard';
 import { BreadcrumbNav } from '@/components/layout/BreadcrumbNav';
 import type { Metadata } from 'next';
@@ -73,12 +71,26 @@ export async function generateMetadata({
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-export default async function ShopPage({
+export default function ShopPage({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const params = await searchParams;
+  return (
+    <div className="container-brand py-[var(--spacing-8)] md:py-[var(--spacing-12)]">
+      <Suspense fallback={<ShopPageSkeleton />}>
+        <ShopPageInner searchParams={searchParams} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function ShopPageInner({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  await io();
 
   const sort = (typeof params.sort === 'string' ? params.sort : 'newest') as SortOption;
   const page = Math.max(1, parseInt(typeof params.page === 'string' ? params.page : '1', 10));
@@ -96,7 +108,7 @@ export default async function ShopPage({
   const offset = (page - 1) * PAGE_SIZE;
 
   return (
-    <div className="container-brand py-[var(--spacing-8)] md:py-[var(--spacing-12)]">
+    <>
       <BreadcrumbNav
         items={[{ label: 'Home', href: '/' }, { label: 'Shop' }]}
         className="mb-[var(--spacing-6)]"
@@ -198,7 +210,7 @@ export default async function ShopPage({
           availability={availability}
         />
       </Suspense>
-    </div>
+    </>
   );
 }
 
@@ -222,6 +234,7 @@ async function ProductGridContent({
   availability: string;
 }) {
   const supabase = await createClient();
+  await io();
 
   // Build query depending on collection flag
   let products: ProductRow[] = [];
@@ -473,5 +486,15 @@ function ProductGridSkeleton() {
         </div>
       ))}
     </div>
+  );
+}
+
+function ShopPageSkeleton() {
+  return (
+    <>
+      <div className="h-5 w-32 bg-[var(--color-earth-100)] rounded animate-pulse mb-[var(--spacing-6)]" />
+      <div className="h-8 w-48 bg-[var(--color-earth-100)] rounded animate-pulse mb-[var(--spacing-8)]" />
+      <ProductGridSkeleton />
+    </>
   );
 }

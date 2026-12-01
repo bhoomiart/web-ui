@@ -1,3 +1,5 @@
+export const instant = false;
+
 /** /account: the customer's profile (name, phone, email). */
 import { Suspense } from 'react';
 import type { Metadata } from 'next';

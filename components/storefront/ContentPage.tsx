@@ -5,6 +5,7 @@
  */
 
 import * as React from 'react';
+import { io } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { BreadcrumbNav } from '@/components/layout/BreadcrumbNav';
 
@@ -17,6 +18,7 @@ export async function ContentPage({
   title: string;
   fallback: React.ReactNode;
 }) {
+  await io();
   const supabase = await createClient();
   const { data: page } = await supabase
     .from('pages')

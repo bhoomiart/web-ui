@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /order/[number] — Order confirmation page (A6-T3-1)
  *

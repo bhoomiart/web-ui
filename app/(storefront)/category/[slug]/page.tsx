@@ -1,3 +1,5 @@
+export const instant = false;
+
 /**
  * /category/[slug] — Category page (A5-T2-1)
  *
