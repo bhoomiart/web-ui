@@ -91,6 +91,7 @@ async function ShopPageInner({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   await io();
+  const params = await searchParams;
 
   const sort = (typeof params.sort === 'string' ? params.sort : 'newest') as SortOption;
   const page = Math.max(1, parseInt(typeof params.page === 'string' ? params.page : '1', 10));

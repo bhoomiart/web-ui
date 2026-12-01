@@ -86,7 +86,7 @@ export function BreadcrumbNav({ items, className = '' }: BreadcrumbNavProps) {
                   // Current page — not a link
                   <span
                     aria-current="page"
-                    className="text-[var(--color-earth-700)] font-medium truncate max-w-[200px]"
+                    className="text-[var(--color-earth-400)] font-medium truncate max-w-[200px]"
                     title={item.label}
                   >
                     {item.label}
