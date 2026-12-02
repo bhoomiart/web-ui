@@ -72,6 +72,12 @@ export const IMAGE_SLOTS: { role: string; label: string; hint: string; accept: s
     accept: 'image/*',
   },
   {
+    role: 'customisation',
+    label: '9. Customisation — Before & After',
+    hint: 'Side-by-side or split image showing the original piece and the customised result.',
+    accept: 'image/*',
+  },
+  {
     role: 'video',
     label: '8. Product Video',
     hint: '360° or demo video (MP4 / WebM, max 50 MB).',
