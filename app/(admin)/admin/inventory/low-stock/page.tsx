@@ -74,12 +74,12 @@ async function LowStockContent() {
             d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
           />
         </svg>
-        <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)]">
+        <p className="text-sm font-semibold text-[var(--color-earth-700)]">
           No low-stock products right now.
         </p>
         <Link
           href="/admin/inventory"
-          className="mt-3 text-[var(--font-size-sm)] text-[var(--color-brand-primary)] hover:underline font-semibold"
+          className="mt-3 text-sm text-[var(--color-brand-primary)] hover:underline font-semibold"
         >
           ← Back to Inventory
         </Link>
@@ -90,15 +90,12 @@ async function LowStockContent() {
   return (
     <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
       <div className="px-[var(--spacing-4)] py-[var(--spacing-3)] bg-[var(--color-warning-light)] border-b border-[var(--color-warning)]">
-        <p
-          className="text-[var(--font-size-sm)] font-semibold"
-          style={{ color: 'var(--color-warning)' }}
-        >
+        <p className="text-sm font-semibold" style={{ color: 'var(--color-warning)' }}>
           {filtered.length} product{filtered.length !== 1 ? 's' : ''} with stock at or below
           threshold
         </p>
       </div>
-      <table className="w-full text-[var(--font-size-sm)]">
+      <table className="w-full text-sm">
         <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
           <tr>
             <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -127,7 +124,7 @@ async function LowStockContent() {
               </td>
               <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-right">
                 <span
-                  className="inline-flex items-center justify-center min-w-[2.5rem] px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-bold"
+                  className="inline-flex items-center justify-center min-w-[2.5rem] px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-bold"
                   style={{
                     color: 'var(--color-warning)',
                     background: 'var(--color-warning-light)',

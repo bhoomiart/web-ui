@@ -4,8 +4,7 @@ import * as React from 'react';
 // Shared helpers
 // ═══════════════════════════════════════════════════════════════════════════
 
-const LABEL_BASE =
-  'block text-[var(--font-size-sm)] font-medium text-[var(--color-earth-700)] mb-1.5';
+const LABEL_BASE = 'block text-sm font-medium text-[var(--color-earth-700)] mb-1.5';
 
 const INPUT_BASE =
   'block w-full rounded-[var(--radius-input)] border border-[var(--color-earth-200)] ' +
@@ -61,14 +60,14 @@ export function FormField({
         <p
           id={htmlFor ? `${htmlFor}-error` : undefined}
           role="alert"
-          className="mt-1.5 text-[var(--font-size-xs)] text-[var(--color-error)]"
+          className="mt-1.5 text-xs text-[var(--color-error)]"
         >
           {error}
         </p>
       ) : hint ? (
         <p
           id={htmlFor ? `${htmlFor}-hint` : undefined}
-          className="mt-1.5 text-[var(--font-size-xs)] text-[var(--color-earth-500)]"
+          className="mt-1.5 text-xs text-[var(--color-earth-500)]"
         >
           {hint}
         </p>
@@ -235,10 +234,10 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(functi
           }
           {...rest}
         />
-        <span className="text-[var(--font-size-sm)] text-[var(--color-earth-700)]">{label}</span>
+        <span className="text-sm text-[var(--color-earth-700)]">{label}</span>
       </label>
       {error && (
-        <p role="alert" className="text-[var(--font-size-xs)] text-[var(--color-error)]">
+        <p role="alert" className="text-xs text-[var(--color-error)]">
           {error}
         </p>
       )}
@@ -301,14 +300,12 @@ export function RadioGroup({
                 'disabled:cursor-not-allowed disabled:opacity-50'
               }
             />
-            <span className="text-[var(--font-size-sm)] text-[var(--color-earth-700)]">
-              {opt.label}
-            </span>
+            <span className="text-sm text-[var(--color-earth-700)]">{opt.label}</span>
           </label>
         ))}
       </div>
       {error && (
-        <p role="alert" className="mt-1.5 text-[var(--font-size-xs)] text-[var(--color-error)]">
+        <p role="alert" className="mt-1.5 text-xs text-[var(--color-error)]">
           {error}
         </p>
       )}

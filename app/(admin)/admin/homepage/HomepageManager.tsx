@@ -127,7 +127,7 @@ export function HomepageManager({
           role="alert"
           className="px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-error-light)] border border-[var(--color-error)]/20"
         >
-          <p className="text-[var(--font-size-sm)] text-[var(--color-error)]">{error}</p>
+          <p className="text-sm text-[var(--color-error)]">{error}</p>
         </div>
       )}
 
@@ -141,10 +141,10 @@ export function HomepageManager({
               className="flex items-center justify-between px-[var(--spacing-5)] py-[var(--spacing-3-5)]"
             >
               <div>
-                <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)]">
+                <p className="text-sm font-semibold text-[var(--color-earth-900)]">
                   {SECTION_LABELS[section.section_key] ?? section.title ?? section.section_key}
                 </p>
-                <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] font-mono">
+                <p className="text-xs text-[var(--color-earth-400)] font-mono">
                   {section.section_key}
                 </p>
               </div>
@@ -171,7 +171,7 @@ export function HomepageManager({
                   />
                 </button>
               ) : (
-                <span className="text-[var(--font-size-xs)] font-semibold text-[var(--color-earth-600)]">
+                <span className="text-xs font-semibold text-[var(--color-earth-600)]">
                   {section.is_visible ? 'Visible' : 'Hidden'}
                 </span>
               )}
@@ -188,7 +188,7 @@ export function HomepageManager({
             <button
               type="button"
               onClick={() => setShowBannerForm((v) => !v)}
-              className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold hover:opacity-90 transition-opacity"
             >
               {showBannerForm ? 'Cancel' : '+ Add Banner'}
             </button>
@@ -225,7 +225,7 @@ export function HomepageManager({
               <div>
                 <label
                   htmlFor="banner_order"
-                  className="text-[var(--font-size-sm)] font-medium text-[var(--color-earth-700)]"
+                  className="text-sm font-medium text-[var(--color-earth-700)]"
                 >
                   Order
                 </label>
@@ -235,7 +235,7 @@ export function HomepageManager({
                   type="number"
                   min="0"
                   defaultValue={banners.length}
-                  className="ml-2 w-16 rounded-[var(--radius-sm)] border border-[var(--color-earth-200)] px-2 py-1 text-[var(--font-size-sm)]"
+                  className="ml-2 w-16 rounded-[var(--radius-sm)] border border-[var(--color-earth-200)] px-2 py-1 text-sm"
                 />
               </div>
             </div>
@@ -243,7 +243,7 @@ export function HomepageManager({
               <button
                 type="submit"
                 disabled={bannerPending}
-                className="px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold hover:opacity-90 disabled:opacity-60 transition-opacity"
+                className="px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold hover:opacity-90 disabled:opacity-60 transition-opacity"
               >
                 {bannerPending ? 'Saving…' : 'Add Banner'}
               </button>
@@ -253,9 +253,7 @@ export function HomepageManager({
 
         {banners.length === 0 ? (
           <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] flex items-center justify-center py-12">
-            <p className="text-[var(--font-size-sm)] text-[var(--color-earth-400)]">
-              No banners yet.
-            </p>
+            <p className="text-sm text-[var(--color-earth-400)]">No banners yet.</p>
           </div>
         ) : (
           <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] divide-y divide-[var(--color-earth-100)]">
@@ -271,15 +269,15 @@ export function HomepageManager({
                   className="w-16 h-10 object-cover rounded-[var(--radius-sm)] shrink-0"
                 />
                 <div className="flex-1 min-w-0">
-                  <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)] truncate">
+                  <p className="text-sm font-semibold text-[var(--color-earth-900)] truncate">
                     {banner.title ?? '(no title)'}
                   </p>
-                  <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] truncate">
+                  <p className="text-xs text-[var(--color-earth-400)] truncate">
                     {banner.cta_url ?? ''}
                   </p>
                 </div>
                 <span
-                  className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold shrink-0"
+                  className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold shrink-0"
                   style={{
                     color: banner.is_active ? 'var(--color-success)' : 'var(--color-earth-500)',
                     background: banner.is_active
@@ -294,7 +292,7 @@ export function HomepageManager({
                     type="button"
                     onClick={() => handleDeleteBanner(banner.id)}
                     aria-label={`Delete banner ${banner.title ?? ''}`}
-                    className="shrink-0 text-[var(--color-error)] hover:text-[var(--color-error-dark)] text-[var(--font-size-xs)] font-semibold hover:underline"
+                    className="shrink-0 text-[var(--color-error)] hover:text-[var(--color-error-dark)] text-xs font-semibold hover:underline"
                   >
                     Delete
                   </button>

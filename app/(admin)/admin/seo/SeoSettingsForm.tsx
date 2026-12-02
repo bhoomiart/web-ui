@@ -98,15 +98,13 @@ export function SeoSettingsForm({ settings }: SeoSettingsFormProps) {
           role="alert"
           className="px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-error-light)]"
         >
-          <p className="text-[var(--font-size-sm)] text-[var(--color-error)]">{error}</p>
+          <p className="text-sm text-[var(--color-error)]">{error}</p>
         </div>
       )}
 
       {saved && (
         <div className="px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-success-light)]">
-          <p className="text-[var(--font-size-sm)] text-[var(--color-success)]">
-            Settings saved successfully.
-          </p>
+          <p className="text-sm text-[var(--color-success)]">Settings saved successfully.</p>
         </div>
       )}
 
@@ -114,7 +112,7 @@ export function SeoSettingsForm({ settings }: SeoSettingsFormProps) {
         <button
           type="submit"
           disabled={pending}
-          className="px-[var(--spacing-6)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold shadow-[var(--shadow-button)] hover:opacity-90 disabled:opacity-60 transition-opacity"
+          className="px-[var(--spacing-6)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold shadow-[var(--shadow-button)] hover:opacity-90 disabled:opacity-60 transition-opacity"
         >
           {pending ? 'Saving…' : 'Save SEO Settings'}
         </button>

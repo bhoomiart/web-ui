@@ -15,6 +15,7 @@ import { io } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { ProductCard } from '@/components/storefront/ProductCard';
 import { BreadcrumbNav } from '@/components/layout/BreadcrumbNav';
+import { SortSelect } from '@/components/storefront/SortSelect';
 import type { Metadata } from 'next';
 import type { Database } from '@/lib/types/database';
 
@@ -119,37 +120,12 @@ async function ShopPageInner({
         <h1 className="heading-2">{collection ? collectionLabel(collection) : 'Shop All'}</h1>
 
         {/* Sort selector */}
-        <form method="GET" action="/shop" className="flex items-center gap-[var(--spacing-2)]">
-          {/* Preserve other params */}
-          {collection && <input type="hidden" name="collection" value={collection} />}
-          {availability !== 'all' && (
-            <input type="hidden" name="availability" value={availability} />
-          )}
-          <label
-            htmlFor="sort-select"
-            className="text-[var(--font-size-sm)] text-[var(--color-earth-600)]"
-          >
-            Sort:
-          </label>
-          <select
-            id="sort-select"
-            name="sort"
-            defaultValue={sort}
-            className="text-[var(--font-size-sm)] border border-[var(--color-earth-200)] rounded-[var(--radius-md)] px-[var(--spacing-3)] py-[var(--spacing-2)] bg-white text-[var(--color-earth-800)] focus:outline-none focus:border-[var(--color-brand-primary)]"
-          >
-            {SORT_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-          <button
-            type="submit"
-            className="px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-md)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-xs)] font-semibold hover:bg-[var(--color-earth-700)] transition-colors"
-          >
-            Apply
-          </button>
-        </form>
+        <SortSelect
+          options={[...SORT_OPTIONS]}
+          current={sort}
+          collection={collection}
+          availability={availability}
+        />
       </div>
 
       {/* Availability filter tabs */}
@@ -161,7 +137,7 @@ async function ShopPageInner({
             <Link
               key={opt.value}
               href={href}
-              className={`shrink-0 px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-full)] text-[var(--font-size-sm)] font-semibold border transition-colors ${
+              className={`shrink-0 px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-full)] text-sm font-semibold border transition-colors ${
                 active
                   ? 'bg-[var(--color-brand-primary)] border-[var(--color-brand-primary)] text-white'
                   : 'border-[var(--color-earth-200)] text-[var(--color-earth-600)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)]'
@@ -174,7 +150,7 @@ async function ShopPageInner({
       </div>
 
       {/* Collection filter chips */}
-      <div className="flex gap-[var(--spacing-2)] mb-[var(--spacing-8)] flex-wrap">
+      {/* <div className="flex gap-[var(--spacing-2)] mb-[var(--spacing-8)] flex-wrap">
         {[
           { value: undefined, label: 'All Products' },
           { value: 'featured', label: 'Featured' },
@@ -188,7 +164,7 @@ async function ShopPageInner({
             <Link
               key={opt.label}
               href={href}
-              className={`px-[var(--spacing-4)] py-[var(--spacing-1-5)] rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold border transition-colors ${
+              className={`px-[var(--spacing-4)] py-[var(--spacing-1-5)] rounded-[var(--radius-full)] text-xs font-semibold border transition-colors ${
                 active
                   ? 'bg-[var(--color-earth-800)] border-[var(--color-earth-800)] text-white'
                   : 'border-[var(--color-earth-200)] text-[var(--color-earth-500)] hover:border-[var(--color-earth-500)] hover:text-[var(--color-earth-800)]'
@@ -198,7 +174,7 @@ async function ShopPageInner({
             </Link>
           );
         })}
-      </div>
+      </div> */}
 
       <Suspense fallback={<ProductGridSkeleton />}>
         <ProductGridContent
@@ -321,7 +297,7 @@ async function ProductGridContent({
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-[var(--spacing-16)] text-center">
-        <p className="text-[var(--font-size-lg)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
+        <p className="text-lg font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
           No products found.
         </p>
         <p className="body-small mb-[var(--spacing-6)]">
@@ -339,7 +315,7 @@ async function ProductGridContent({
 
   return (
     <>
-      <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mb-[var(--spacing-4)]">
+      <p className="text-xs text-[var(--color-earth-500)] mb-[var(--spacing-4)]">
         {total} product{total !== 1 ? 's' : ''}
       </p>
 
@@ -405,7 +381,7 @@ function Pagination({
       {page > 1 && (
         <Link
           href={buildHref({ sort, collection, availability, page: page - 1 })}
-          className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] text-[var(--color-earth-700)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors"
+          className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-earth-200)] text-sm text-[var(--color-earth-700)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors"
           aria-label="Previous page"
         >
           ←
@@ -420,7 +396,7 @@ function Pagination({
             <Link
               href={buildHref({ sort, collection, availability, page: p })}
               aria-current={p === page ? 'page' : undefined}
-              className={`w-9 h-9 flex items-center justify-center rounded-[var(--radius-md)] text-[var(--font-size-sm)] font-semibold border transition-colors ${
+              className={`w-9 h-9 flex items-center justify-center rounded-[var(--radius-md)] text-sm font-semibold border transition-colors ${
                 p === page
                   ? 'bg-[var(--color-brand-primary)] border-[var(--color-brand-primary)] text-white'
                   : 'border-[var(--color-earth-200)] text-[var(--color-earth-700)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)]'
@@ -434,7 +410,7 @@ function Pagination({
       {page < totalPages && (
         <Link
           href={buildHref({ sort, collection, availability, page: page + 1 })}
-          className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] text-[var(--color-earth-700)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors"
+          className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-earth-200)] text-sm text-[var(--color-earth-700)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors"
           aria-label="Next page"
         >
           →

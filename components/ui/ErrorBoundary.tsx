@@ -88,7 +88,7 @@ function DefaultFallback({ error, reset }: { error: Error; reset: () => void }) 
         <p className="text-[var(--font-size-base)] font-semibold text-[var(--color-error-dark)]">
           Something went wrong
         </p>
-        <p className="text-[var(--font-size-sm)] text-[var(--color-error)]">
+        <p className="text-sm text-[var(--color-error)]">
           {error.message || 'An unexpected error occurred.'}
         </p>
       </div>
@@ -99,7 +99,7 @@ function DefaultFallback({ error, reset }: { error: Error; reset: () => void }) 
         className={
           'rounded-[var(--radius-button)] border border-[var(--color-error)] ' +
           'bg-transparent px-[var(--spacing-5)] py-[var(--spacing-2)] ' +
-          'text-[var(--font-size-sm)] font-semibold text-[var(--color-error-dark)] ' +
+          'text-sm font-semibold text-[var(--color-error-dark)] ' +
           'transition-colors duration-[var(--duration-fast)] ' +
           'hover:bg-[var(--color-error)] hover:text-white ' +
           'focus-visible:outline-none focus-visible:ring-2 ' +

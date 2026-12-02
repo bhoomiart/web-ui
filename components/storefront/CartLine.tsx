@@ -86,17 +86,15 @@ export function CartLine({ item, busy = false, onQuantity, onRemove, onNavigate 
         <Link
           href={item.slug ? `/product/${item.slug}` : '/shop'}
           onClick={onNavigate}
-          className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)] hover:text-[var(--color-brand-primary)] transition-colors leading-tight block truncate py-0.5"
+          className="text-sm font-semibold text-[var(--color-earth-900)] hover:text-[var(--color-brand-primary)] transition-colors leading-tight block truncate py-0.5"
         >
           {item.name}
         </Link>
         {item.variantName && (
-          <p className="text-[var(--font-size-xs)] text-[var(--color-earth-600)] mt-0.5">
-            {item.variantName}
-          </p>
+          <p className="text-xs text-[var(--color-earth-600)] mt-0.5">{item.variantName}</p>
         )}
         {!unbuyable && (
-          <p className="text-[var(--font-size-xs)] text-[var(--color-earth-600)] mt-[var(--spacing-1)]">
+          <p className="text-xs text-[var(--color-earth-600)] mt-[var(--spacing-1)]">
             {fmt(item.price)} each
           </p>
         )}
@@ -105,7 +103,7 @@ export function CartLine({ item, busy = false, onQuantity, onRemove, onNavigate 
         <div id={messageId} role="status" aria-live="polite">
           {status === 'low_stock' && (
             <p
-              className="mt-[var(--spacing-1)] text-[var(--font-size-xs)] font-semibold"
+              className="mt-[var(--spacing-1)] text-xs font-semibold"
               style={{ color: 'var(--color-warning-dark)' }}
             >
               {item.message ?? `Only ${item.availableQty} left in stock`}
@@ -113,7 +111,7 @@ export function CartLine({ item, busy = false, onQuantity, onRemove, onNavigate 
           )}
           {status === 'adjusted' && (
             <p
-              className="mt-[var(--spacing-1)] text-[var(--font-size-xs)] font-semibold"
+              className="mt-[var(--spacing-1)] text-xs font-semibold"
               style={{ color: 'var(--color-warning-dark)' }}
             >
               {item.message}
@@ -121,7 +119,7 @@ export function CartLine({ item, busy = false, onQuantity, onRemove, onNavigate 
           )}
           {status === 'out_of_stock' && (
             <p
-              className="mt-[var(--spacing-1)] text-[var(--font-size-xs)] font-bold"
+              className="mt-[var(--spacing-1)] text-xs font-bold"
               style={{ color: 'var(--color-error)' }}
             >
               Out of Stock. Remove it to continue.
@@ -129,7 +127,7 @@ export function CartLine({ item, busy = false, onQuantity, onRemove, onNavigate 
           )}
           {status === 'unavailable' && (
             <p
-              className="mt-[var(--spacing-1)] text-[var(--font-size-xs)] font-bold"
+              className="mt-[var(--spacing-1)] text-xs font-bold"
               style={{ color: 'var(--color-error)' }}
             >
               {item.message ?? 'No longer available.'} Remove it to continue.
@@ -165,7 +163,7 @@ export function CartLine({ item, busy = false, onQuantity, onRemove, onNavigate 
                 </svg>
               </button>
               <span
-                className="w-8 text-center text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)] select-none"
+                className="w-8 text-center text-sm font-semibold text-[var(--color-earth-900)] select-none"
                 aria-live="polite"
               >
                 {busy ? (
@@ -204,7 +202,7 @@ export function CartLine({ item, busy = false, onQuantity, onRemove, onNavigate 
             onClick={() => onRemove(item.key)}
             disabled={busy}
             aria-label={`Remove ${item.name} from cart`}
-            className={`text-[var(--font-size-xs)] transition-colors focus-visible:outline-none focus-visible:underline disabled:opacity-50 ${
+            className={`text-xs transition-colors focus-visible:outline-none focus-visible:underline disabled:opacity-50 ${
               unbuyable
                 ? 'px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-sm)] border border-[var(--color-error)] font-semibold text-[var(--color-error)] hover:bg-[var(--color-error)] hover:text-white'
                 : 'text-[var(--color-earth-600)] hover:text-[var(--color-error)]'
@@ -214,14 +212,14 @@ export function CartLine({ item, busy = false, onQuantity, onRemove, onNavigate 
           </button>
         </div>
         {atMax && !unbuyable && (
-          <p className="mt-[var(--spacing-1)] text-[var(--font-size-xs)] text-[var(--color-earth-600)]">
+          <p className="mt-[var(--spacing-1)] text-xs text-[var(--color-earth-600)]">
             Maximum available
           </p>
         )}
       </div>
 
       {/* Line total */}
-      <p className="shrink-0 text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-800)] self-start">
+      <p className="shrink-0 text-sm font-semibold text-[var(--color-earth-800)] self-start">
         {unbuyable ? '—' : fmt(item.price * item.quantity)}
       </p>
     </li>

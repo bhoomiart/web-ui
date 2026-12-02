@@ -96,7 +96,7 @@ export function OrderStatusBadge({ status }: OrderStatusBadgeProps) {
 
   return (
     <span
-      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold whitespace-nowrap"
+      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold whitespace-nowrap"
       style={{ color: config.color, background: config.bg }}
     >
       {config.label}

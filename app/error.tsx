@@ -29,7 +29,7 @@ export default function GlobalError({
       className="min-h-screen flex flex-col items-center justify-center px-[var(--spacing-6)] py-[var(--spacing-16)] text-center"
       style={{ background: 'var(--color-brand-ivory)' }}
     >
-      <p className="text-[var(--font-size-5xl)] mb-[var(--spacing-4)]" aria-hidden="true">
+      <p className="text-5xl mb-[var(--spacing-4)]" aria-hidden="true">
         🏺
       </p>
 

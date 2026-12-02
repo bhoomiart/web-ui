@@ -162,7 +162,7 @@ export function SubcategoryForm({
           role="alert"
           className="mt-[var(--spacing-4)] px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-error-light)]"
         >
-          <p className="text-[var(--font-size-sm)] text-[var(--color-error)]">{error}</p>
+          <p className="text-sm text-[var(--color-error)]">{error}</p>
         </div>
       )}
 
@@ -170,14 +170,14 @@ export function SubcategoryForm({
         <button
           type="submit"
           disabled={pending}
-          className="px-[var(--spacing-6)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold hover:opacity-90 disabled:opacity-60 transition-opacity"
+          className="px-[var(--spacing-6)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold hover:opacity-90 disabled:opacity-60 transition-opacity"
         >
           {pending ? 'Saving…' : isEdit ? 'Save Changes' : 'Create Subcategory'}
         </button>
         <button
           type="button"
           onClick={() => router.back()}
-          className="px-[var(--spacing-5)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-50)] transition-colors"
+          className="px-[var(--spacing-5)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-sm font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-50)] transition-colors"
         >
           Cancel
         </button>

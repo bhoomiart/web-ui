@@ -13,11 +13,11 @@ import type { SavedAddress } from '@/lib/addresses';
 const MAX_ADDRESSES = 10;
 
 const inputClass =
-  'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] bg-white text-[var(--font-size-sm)] text-[var(--color-earth-900)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-2 focus:ring-[var(--color-brand-primary)]/20';
+  'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] bg-white text-sm text-[var(--color-earth-900)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-2 focus:ring-[var(--color-brand-primary)]/20';
 const btnPrimary =
-  'px-[var(--spacing-5)] h-10 rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-bold hover:bg-[var(--color-earth-700)] disabled:opacity-60 transition-colors';
+  'px-[var(--spacing-5)] h-10 rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-bold hover:bg-[var(--color-earth-700)] disabled:opacity-60 transition-colors';
 const btnGhost =
-  'px-[var(--spacing-4)] h-9 rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--color-earth-700)] text-[var(--font-size-xs)] font-semibold hover:border-[var(--color-earth-400)] disabled:opacity-60 transition-colors';
+  'px-[var(--spacing-4)] h-9 rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--color-earth-700)] text-xs font-semibold hover:border-[var(--color-earth-400)] disabled:opacity-60 transition-colors';
 
 type FormValues = {
   label: string;
@@ -74,7 +74,7 @@ function Field({
     <div>
       <label
         htmlFor={id}
-        className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-1"
+        className="block text-sm font-semibold text-[var(--color-earth-700)] mb-1"
       >
         {label}{' '}
         {required && (
@@ -85,11 +85,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p
-          id={`${id}-error`}
-          role="alert"
-          className="mt-1 text-[var(--font-size-xs)] text-[var(--color-error)]"
-        >
+        <p id={`${id}-error`} role="alert" className="mt-1 text-xs text-[var(--color-error)]">
           {error}
         </p>
       )}
@@ -254,7 +250,7 @@ function AddressForm({
         />
       </Field>
       {!isFirst && !initial.is_default && (
-        <label className="sm:col-span-2 flex items-center gap-[var(--spacing-2)] text-[var(--font-size-sm)] text-[var(--color-earth-700)]">
+        <label className="sm:col-span-2 flex items-center gap-[var(--spacing-2)] text-sm text-[var(--color-earth-700)]">
           <input
             type="checkbox"
             checked={values.is_default}
@@ -264,10 +260,7 @@ function AddressForm({
         </label>
       )}
       {error && (
-        <p
-          role="alert"
-          className="sm:col-span-2 text-[var(--font-size-sm)] text-[var(--color-error)]"
-        >
+        <p role="alert" className="sm:col-span-2 text-sm text-[var(--color-error)]">
           {error}
         </p>
       )}
@@ -405,11 +398,11 @@ export function AddressBook() {
             className="bg-white rounded-[var(--radius-xl)] border border-[var(--color-earth-200)] shadow-[var(--shadow-card)] p-[var(--spacing-5)]"
           >
             <div className="flex items-start justify-between gap-[var(--spacing-3)] flex-wrap">
-              <div className="text-[var(--font-size-sm)] text-[var(--color-earth-700)] leading-relaxed">
+              <div className="text-sm text-[var(--color-earth-700)] leading-relaxed">
                 <p className="font-semibold text-[var(--color-earth-900)]">
                   {a.full_name}
                   {a.label && (
-                    <span className="ml-2 text-[var(--font-size-xs)] font-medium text-[var(--color-earth-500)]">
+                    <span className="ml-2 text-xs font-medium text-[var(--color-earth-500)]">
                       {a.label}
                     </span>
                   )}
@@ -422,7 +415,7 @@ export function AddressBook() {
                 <p>{a.phone}</p>
               </div>
               {a.is_default && (
-                <span className="inline-flex px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] bg-[var(--color-success-light)] text-[var(--color-success)] text-[var(--font-size-xs)] font-semibold">
+                <span className="inline-flex px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] bg-[var(--color-success-light)] text-[var(--color-success)] text-xs font-semibold">
                   Default
                 </span>
               )}
@@ -464,7 +457,7 @@ export function AddressBook() {
                         'Could not delete the address.'
                       )
                     }
-                    className="px-[var(--spacing-4)] h-9 rounded-[var(--radius-button)] bg-[var(--color-error)] text-white text-[var(--font-size-xs)] font-semibold disabled:opacity-60"
+                    className="px-[var(--spacing-4)] h-9 rounded-[var(--radius-button)] bg-[var(--color-error)] text-white text-xs font-semibold disabled:opacity-60"
                   >
                     {busyId === a.id ? 'Deleting…' : 'Yes, delete'}
                   </button>
@@ -476,7 +469,7 @@ export function AddressBook() {
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(a.id)}
-                  className="px-[var(--spacing-4)] h-9 rounded-[var(--radius-button)] border border-[var(--color-error)] text-[var(--color-error)] text-[var(--font-size-xs)] font-semibold"
+                  className="px-[var(--spacing-4)] h-9 rounded-[var(--radius-button)] border border-[var(--color-error)] text-[var(--color-error)] text-xs font-semibold"
                 >
                   Delete
                 </button>
@@ -487,7 +480,7 @@ export function AddressBook() {
       )}
 
       {actionError && (
-        <p role="alert" className="text-[var(--font-size-sm)] text-[var(--color-error)]">
+        <p role="alert" className="text-sm text-[var(--color-error)]">
           {actionError}
         </p>
       )}
@@ -510,7 +503,7 @@ export function AddressBook() {
           </button>
         </div>
       ) : (
-        <p className="text-[var(--font-size-sm)] text-[var(--color-earth-500)]">
+        <p className="text-sm text-[var(--color-earth-500)]">
           You have saved the maximum of {MAX_ADDRESSES} addresses. Delete one to add another.
         </p>
       )}

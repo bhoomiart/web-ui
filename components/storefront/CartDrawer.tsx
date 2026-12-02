@@ -179,7 +179,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             {syncing && (
               <span
                 role="status"
-                className="inline-flex items-center gap-1 text-[var(--font-size-xs)] font-normal text-[var(--color-earth-600)]"
+                className="inline-flex items-center gap-1 text-xs font-normal text-[var(--color-earth-600)]"
               >
                 <span
                   aria-hidden="true"
@@ -236,7 +236,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               <Link
                 href="/shop"
                 onClick={onClose}
-                className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold hover:bg-[var(--color-earth-700)] transition-colors"
+                className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold hover:bg-[var(--color-earth-700)] transition-colors"
               >
                 Browse the Shop
               </Link>
@@ -246,7 +246,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               {issues.length > 0 && (
                 <div
                   role="alert"
-                  className="mb-[var(--spacing-3)] rounded-[var(--radius-md)] border border-[var(--color-warning)] bg-[var(--color-warning-light)] px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--font-size-sm)]"
+                  className="mb-[var(--spacing-3)] rounded-[var(--radius-md)] border border-[var(--color-warning)] bg-[var(--color-warning-light)] px-[var(--spacing-4)] py-[var(--spacing-3)] text-sm"
                   style={{ color: 'var(--color-warning-dark)' }}
                 >
                   <p className="font-semibold">
@@ -254,7 +254,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                       ? `${blocking.length} item${blocking.length > 1 ? 's' : ''} can't be ordered right now.`
                       : 'Some quantities were changed to match stock.'}
                   </p>
-                  <p className="text-[var(--font-size-xs)] mt-0.5">
+                  <p className="text-xs mt-0.5">
                     {blocking.length > 0
                       ? 'Remove them to continue to checkout.'
                       : 'Review the notes below, then continue.'}
@@ -286,7 +286,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
         {/* Footer */}
         {items.length > 0 && (
           <div className="border-t border-[var(--color-earth-100)] px-[var(--spacing-5)] py-[var(--spacing-5)] flex flex-col gap-[var(--spacing-3)]">
-            <dl className="flex flex-col gap-[var(--spacing-1)] text-[var(--font-size-sm)]">
+            <dl className="flex flex-col gap-[var(--spacing-1)] text-sm">
               <div className="flex items-center justify-between">
                 <dt className="text-[var(--color-earth-600)]">Subtotal</dt>
                 <dd className="font-semibold text-[var(--color-earth-900)]">{fmt(subtotal)}</dd>
@@ -305,10 +305,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                 <dt className="font-semibold text-[var(--color-earth-800)]">
                   {totals && !totals.shippingPending ? 'Total' : 'Estimated total'}
                 </dt>
-                <dd
-                  className="text-[var(--font-size-lg)] font-bold"
-                  style={{ color: 'var(--color-brand-primary)' }}
-                >
+                <dd className="text-lg font-bold" style={{ color: 'var(--color-brand-primary)' }}>
                   {fmt(
                     totals && !totals.shippingPending && totals.shippingFee != null
                       ? subtotal + totals.shippingFee
@@ -318,24 +315,24 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               </div>
             </dl>
             {totals?.freeShippingRemaining != null && totals.freeShippingRemaining > 0 && (
-              <p className="text-[var(--font-size-xs)] text-[var(--color-forest-500)]">
+              <p className="text-xs text-[var(--color-forest-500)]">
                 Add {fmt(totals.freeShippingRemaining)} more for free shipping.
               </p>
             )}
             {(!totals || totals.shippingPending) && (
-              <p className="text-[var(--font-size-xs)] text-[var(--color-earth-600)]">
+              <p className="text-xs text-[var(--color-earth-600)]">
                 Shipping depends on your delivery state. Discounts, if any, are applied at checkout.
               </p>
             )}
 
             {checkoutError && (
-              <p role="alert" className="text-[var(--font-size-sm)] text-[var(--color-error)]">
+              <p role="alert" className="text-sm text-[var(--color-error)]">
                 {checkoutError}
               </p>
             )}
 
             {/* Disclaimer */}
-            <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] leading-relaxed">
+            <p className="text-xs text-[var(--color-earth-500)] leading-relaxed">
               <strong className="font-semibold text-[var(--color-earth-700)]">
                 Your order is not confirmed yet.
               </strong>{' '}
@@ -385,7 +382,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             <button
               type="button"
               onClick={onClose}
-              className="text-center text-[var(--font-size-sm)] text-[var(--color-earth-600)] hover:text-[var(--color-earth-800)] transition-colors focus-visible:outline-none focus-visible:underline"
+              className="text-center text-sm text-[var(--color-earth-600)] hover:text-[var(--color-earth-800)] transition-colors focus-visible:outline-none focus-visible:underline"
             >
               Continue Shopping
             </button>

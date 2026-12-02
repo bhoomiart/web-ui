@@ -68,7 +68,7 @@ export function AdminTopbar({ onMenuOpen, userName = 'Admin' }: AdminTopbarProps
             'hidden sm:flex items-center gap-[var(--spacing-2)]',
             'px-[var(--spacing-3)] py-[var(--spacing-2)]',
             'rounded-[var(--radius-sm)]',
-            'text-[var(--font-size-xs)] font-medium text-[var(--color-earth-600)]',
+            'text-xs font-medium text-[var(--color-earth-600)]',
             'border border-[var(--color-earth-200)]',
             'hover:border-[var(--color-earth-300)] hover:text-[var(--color-earth-800)]',
             'transition-colors duration-[var(--duration-fast)]',
@@ -105,11 +105,11 @@ export function AdminTopbar({ onMenuOpen, userName = 'Admin' }: AdminTopbarProps
           {/* Avatar */}
           <span
             aria-hidden="true"
-            className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--color-brand-primary)] text-white text-[var(--font-size-xs)] font-bold uppercase"
+            className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--color-brand-primary)] text-white text-xs font-bold uppercase"
           >
             {userName.charAt(0)}
           </span>
-          <span className="hidden sm:block text-[var(--font-size-sm)] font-medium text-[var(--color-earth-800)]">
+          <span className="hidden sm:block text-sm font-medium text-[var(--color-earth-800)]">
             {userName}
           </span>
         </div>

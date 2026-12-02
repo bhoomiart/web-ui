@@ -67,7 +67,7 @@ function AvailabilityBadge({ type }: { type: ProductCardData['availability_type'
   if (type === 'made_to_order') {
     return (
       <span
-        className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-2xs)] font-semibold uppercase tracking-wider"
+        className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold uppercase tracking-wider"
         style={{ color: 'var(--color-info)', background: 'var(--color-info-light)' }}
       >
         Made to Order
@@ -77,7 +77,7 @@ function AvailabilityBadge({ type }: { type: ProductCardData['availability_type'
 
   return (
     <span
-      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-2xs)] font-semibold uppercase tracking-wider"
+      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-2xs font-semibold uppercase tracking-wider"
       style={{ color: 'var(--color-error)', background: 'var(--color-error-light)' }}
     >
       Out of Stock
@@ -86,31 +86,45 @@ function AvailabilityBadge({ type }: { type: ProductCardData['availability_type'
 }
 
 function LabelBadges({ product }: { product: ProductCardData }) {
-  const labels: Array<{ text: string; color: string; bg: string }> = [];
+  const labels: Array<{ text: string; accent: string; textColor: string; bg: string }> = [];
+
   if (product.is_new_arrival)
-    labels.push({ text: 'New', color: 'var(--color-success)', bg: 'var(--color-success-light)' });
+    labels.push({
+      text: 'New Arrival',
+      accent: 'var(--color-success)',
+      textColor: 'var(--color-success-dark)',
+      bg: 'var(--color-success-light)',
+    });
   if (product.is_bestseller)
     labels.push({
       text: 'Bestseller',
-      color: 'var(--color-brand-primary)',
-      bg: 'var(--color-earth-100)',
+      accent: 'var(--color-brand-primary)',
+      textColor: 'var(--color-brand-clay)',
+      bg: 'var(--color-brand-sand)',
     });
   if (product.is_signature)
     labels.push({
       text: 'Signature',
-      color: 'var(--color-brand-clay)',
-      bg: 'var(--color-brand-sand)',
+      accent: 'var(--color-warning)',
+      textColor: 'var(--color-warning-dark)',
+      bg: 'var(--color-warning-light)',
     });
 
   if (labels.length === 0) return null;
 
   return (
-    <div className="absolute top-[var(--spacing-2)] left-[var(--spacing-2)] flex flex-col gap-1">
+    <div className="absolute top-[var(--spacing-2)] left-0 flex flex-col gap-1.5">
       {labels.map((l) => (
         <span
           key={l.text}
-          className="inline-flex px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-2xs)] font-bold uppercase tracking-wider"
-          style={{ color: l.color, background: l.bg }}
+          className="inline-flex items-center pl-[var(--spacing-2)] pr-[var(--spacing-3)] py-[3px] text-xs font-semibold tracking-widest uppercase shadow-sm"
+          style={{
+            background: l.bg,
+            color: l.textColor,
+            borderLeft: `3px solid ${l.accent}`,
+            borderRadius: '0 var(--radius-full) var(--radius-full) 0',
+            letterSpacing: '0.08em',
+          }}
         >
           {l.text}
         </span>
@@ -155,7 +169,7 @@ function StarRating({ rating, count }: { rating: number; count?: number }) {
         ))}
       </div>
       {count != null && count > 0 && (
-        <span className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">({count})</span>
+        <span className="text-xs text-[var(--color-earth-500)]">({count})</span>
       )}
     </div>
   );
@@ -240,7 +254,7 @@ export function ProductCard({ product, size = 'md', priority = false }: ProductC
         {/* Name */}
         <Link
           href={`/product/${product.slug}`}
-          className="inline-block py-0.5 text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)] leading-snug hover:text-[var(--color-brand-primary)] transition-colors focus-visible:outline-none focus-visible:underline"
+          className="inline-block py-0.5 text-sm font-semibold text-[var(--color-earth-900)] leading-snug hover:text-[var(--color-brand-primary)] transition-colors focus-visible:outline-none focus-visible:underline"
         >
           {product.name}
         </Link>
@@ -260,9 +274,7 @@ export function ProductCard({ product, size = 'md', priority = false }: ProductC
               {price}
             </span>
           ) : (
-            <span className="text-[var(--font-size-sm)] text-[var(--color-earth-400)]">
-              Price on request
-            </span>
+            <span className="text-sm text-[var(--color-earth-400)]">Price on request</span>
           )}
           <AvailabilityBadge type={product.availability_type} />
         </div>

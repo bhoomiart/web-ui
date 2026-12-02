@@ -57,7 +57,7 @@ export function RefundPolicyForm({ initial }: Props) {
       <div>
         <label
           htmlFor="return_window_days"
-          className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
+          className="block text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
         >
           Return window (days after delivery)
         </label>
@@ -75,7 +75,7 @@ export function RefundPolicyForm({ initial }: Props) {
       <div>
         <label
           htmlFor="refund_processing_days"
-          className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
+          className="block text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
         >
           Refund processing time (days)
         </label>
@@ -90,7 +90,7 @@ export function RefundPolicyForm({ initial }: Props) {
       <div>
         <label
           htmlFor="return_policy_note"
-          className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
+          className="block text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
         >
           Additional policy note (optional)
         </label>
@@ -106,17 +106,17 @@ export function RefundPolicyForm({ initial }: Props) {
         <button
           type="submit"
           disabled={saving}
-          className="px-[var(--spacing-6)] py-[var(--spacing-3)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white font-semibold text-[var(--font-size-sm)] hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-60"
+          className="px-[var(--spacing-6)] py-[var(--spacing-3)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white font-semibold text-sm hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-60"
         >
           {saving ? 'Saving…' : 'Save policy'}
         </button>
         {error && (
-          <p role="alert" className="text-[var(--font-size-sm)] text-[var(--color-error)]">
+          <p role="alert" className="text-sm text-[var(--color-error)]">
             {error}
           </p>
         )}
         {saved && (
-          <p role="status" className="text-[var(--font-size-sm)] text-[var(--color-success)]">
+          <p role="status" className="text-sm text-[var(--color-success)]">
             ✓ Saved
           </p>
         )}

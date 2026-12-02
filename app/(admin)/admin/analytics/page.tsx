@@ -29,7 +29,7 @@ export default async function AnalyticsPage() {
         <p className="text-[var(--font-size-base)] font-semibold text-[var(--color-earth-600)]">
           Analytics coming in A8
         </p>
-        <p className="text-[var(--font-size-sm)] text-[var(--color-earth-400)] max-w-sm">
+        <p className="text-sm text-[var(--color-earth-400)] max-w-sm">
           Google Analytics 4 and Search Console integration will be added in the SEO & Performance
           phase.
         </p>

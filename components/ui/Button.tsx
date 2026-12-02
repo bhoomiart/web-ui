@@ -47,9 +47,9 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, string> = {
-  sm: 'h-8  px-[var(--spacing-4)]  text-[var(--font-size-sm)]  gap-1',
+  sm: 'h-8  px-[var(--spacing-4)]  text-sm  gap-1',
   md: 'h-10 px-[var(--spacing-6)]  text-[var(--font-size-base)]',
-  lg: 'h-12 px-[var(--spacing-8)]  text-[var(--font-size-lg)]',
+  lg: 'h-12 px-[var(--spacing-8)]  text-lg',
 };
 
 const SPINNER_SIZES: Record<Size, string> = {

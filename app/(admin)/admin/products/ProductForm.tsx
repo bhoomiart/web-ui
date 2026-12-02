@@ -152,7 +152,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
             type="button"
             onClick={() => setActiveTab(tab)}
             className={[
-              'px-[var(--spacing-4)] py-[var(--spacing-2-5)] text-[var(--font-size-sm)] font-semibold border-b-2 -mb-px transition-colors',
+              'px-[var(--spacing-4)] py-[var(--spacing-2-5)] text-sm font-semibold border-b-2 -mb-px transition-colors',
               activeTab === tab
                 ? 'border-[var(--color-brand-primary)] text-[var(--color-brand-primary)]'
                 : 'border-transparent text-[var(--color-earth-500)] hover:text-[var(--color-earth-800)]',
@@ -310,7 +310,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
       <div className={activeTab === 'Flags & Collections' ? 'block' : 'hidden'}>
         <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-[var(--spacing-6)] flex flex-col gap-[var(--spacing-6)]">
           <div>
-            <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-3)]">
+            <p className="text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-3)]">
               Product Labels
             </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-[var(--spacing-3)]">
@@ -419,11 +419,11 @@ export function ProductForm({ product, categories }: ProductFormProps) {
           <button
             type="button"
             onClick={() => queuedInputRef.current?.click()}
-            className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-50)]"
+            className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-sm font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-50)]"
           >
             Add images
           </button>
-          <p className="mt-[var(--spacing-2)] text-[var(--font-size-xs)] text-[var(--color-earth-400)]">
+          <p className="mt-[var(--spacing-2)] text-xs text-[var(--color-earth-400)]">
             The first image is the thumbnail. Images upload when you create the product. You can
             reorder them afterwards.
           </p>
@@ -435,7 +435,7 @@ export function ProductForm({ product, categories }: ProductFormProps) {
           role="alert"
           className="px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-error-light)] border border-[var(--color-error)]/20"
         >
-          <p className="text-[var(--font-size-sm)] text-[var(--color-error)]">{error}</p>
+          <p className="text-sm text-[var(--color-error)]">{error}</p>
         </div>
       )}
 
@@ -443,14 +443,14 @@ export function ProductForm({ product, categories }: ProductFormProps) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-6)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold shadow-[var(--shadow-button)] hover:opacity-90 disabled:opacity-60 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-6)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold shadow-[var(--shadow-button)] hover:opacity-90 disabled:opacity-60 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] focus-visible:ring-offset-2"
         >
           {pending ? 'Saving…' : isEdit ? 'Save Changes' : 'Create Product'}
         </button>
         <button
           type="button"
           onClick={() => router.back()}
-          className="px-[var(--spacing-5)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-50)] transition-colors"
+          className="px-[var(--spacing-5)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-sm font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-50)] transition-colors"
         >
           Cancel
         </button>

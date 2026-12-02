@@ -246,7 +246,7 @@ export function AdminSidebar({ mobileOpen, onMobileClose }: AdminSidebarProps) {
           />
           {!collapsed && (
             <span
-              className="text-[var(--font-size-sm)] font-semibold text-white/80 whitespace-nowrap"
+              className="text-sm font-semibold text-white/80 whitespace-nowrap"
               style={{ fontFamily: 'var(--font-playfair)' }}
             >
               Bhoomi Art
@@ -274,7 +274,7 @@ export function AdminSidebar({ mobileOpen, onMobileClose }: AdminSidebarProps) {
                       'flex items-center gap-[var(--spacing-3)]',
                       'px-[var(--spacing-3)] py-[var(--spacing-2-5)]',
                       'rounded-[var(--radius-md)]',
-                      'text-[var(--font-size-sm)] font-medium',
+                      'text-sm font-medium',
                       'transition-colors duration-[var(--duration-fast)]',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40',
                       active
@@ -307,7 +307,7 @@ export function AdminSidebar({ mobileOpen, onMobileClose }: AdminSidebarProps) {
                     'w-full flex items-center gap-[var(--spacing-3)]',
                     'px-[var(--spacing-3)] py-[var(--spacing-2-5)]',
                     'rounded-[var(--radius-md)]',
-                    'text-[var(--font-size-sm)] font-medium text-left',
+                    'text-sm font-medium text-left',
                     'transition-colors duration-[var(--duration-fast)]',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40',
                     groupActive
@@ -357,7 +357,7 @@ export function AdminSidebar({ mobileOpen, onMobileClose }: AdminSidebarProps) {
                               'flex items-center',
                               'px-[var(--spacing-3)] py-[var(--spacing-2)]',
                               'rounded-[var(--radius-md)]',
-                              'text-[var(--font-size-xs)] font-medium',
+                              'text-xs font-medium',
                               'transition-colors duration-[var(--duration-fast)]',
                               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40',
                               itemActive
@@ -408,7 +408,7 @@ export function AdminSidebar({ mobileOpen, onMobileClose }: AdminSidebarProps) {
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M11 19l-7-7 7-7M18 19l-7-7 7-7" />
           </svg>
-          {!collapsed && <span className="text-[var(--font-size-xs)]">Collapse</span>}
+          {!collapsed && <span className="text-xs">Collapse</span>}
         </button>
       </div>
     </div>

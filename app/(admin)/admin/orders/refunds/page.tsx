@@ -72,18 +72,18 @@ async function RefundsList() {
   if (refunds.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-[var(--color-earth-400)]">
-        <p className="text-[var(--font-size-sm)]">No refunds recorded yet.</p>
+        <p className="text-sm">No refunds recorded yet.</p>
       </div>
     );
   }
 
   return (
     <>
-      <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
+      <p className="text-xs text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
         {total} refund{total !== 1 ? 's' : ''}
       </p>
       <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-        <table className="w-full text-[var(--font-size-sm)]">
+        <table className="w-full text-sm">
           <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
             <tr>
               <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">

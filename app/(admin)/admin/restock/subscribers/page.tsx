@@ -42,7 +42,7 @@ function statusBadge(status: string) {
   };
   return (
     <span
-      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
       style={{ color: cfg.color, background: cfg.bg }}
     >
       {cfg.label}
@@ -84,7 +84,7 @@ export default async function RestockSubscribersPage({
         action={
           <Link
             href="/admin/restock/notifications"
-            className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold shadow-[var(--shadow-button)] hover:bg-[var(--color-earth-700)] transition-colors"
+            className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold shadow-[var(--shadow-button)] hover:bg-[var(--color-earth-700)] transition-colors"
           >
             Pending Notifications
           </Link>
@@ -103,7 +103,7 @@ export default async function RestockSubscribersPage({
                   ? '/admin/restock/subscribers'
                   : `/admin/restock/subscribers?status=${tab.key}`
               }
-              className={`px-[var(--spacing-4)] py-[var(--spacing-2)] text-[var(--font-size-sm)] font-semibold border-b-2 transition-colors -mb-px ${
+              className={`px-[var(--spacing-4)] py-[var(--spacing-2)] text-sm font-semibold border-b-2 transition-colors -mb-px ${
                 active
                   ? 'border-[var(--color-brand-primary)] text-[var(--color-brand-primary)]'
                   : 'border-transparent text-[var(--color-earth-500)] hover:text-[var(--color-earth-800)]'
@@ -153,18 +153,18 @@ async function SubscribersContent({ statusFilter }: { statusFilter: StatusFilter
             d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
           />
         </svg>
-        <p className="text-[var(--font-size-sm)]">No subscribers found.</p>
+        <p className="text-sm">No subscribers found.</p>
       </div>
     );
   }
 
   return (
     <>
-      <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
+      <p className="text-xs text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
         {total} subscriber{total !== 1 ? 's' : ''}
       </p>
       <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-        <table className="w-full text-[var(--font-size-sm)]">
+        <table className="w-full text-sm">
           <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
             <tr>
               <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -194,9 +194,7 @@ async function SubscribersContent({ statusFilter }: { statusFilter: StatusFilter
                 <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--color-earth-700)]">
                   <div>{sub.phone ?? '—'}</div>
                   {sub.email && (
-                    <div className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
-                      {sub.email}
-                    </div>
+                    <div className="text-xs text-[var(--color-earth-500)]">{sub.email}</div>
                   )}
                 </td>
                 <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--color-earth-500)] hidden md:table-cell">

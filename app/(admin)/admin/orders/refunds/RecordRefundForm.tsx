@@ -9,7 +9,7 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 
 const inputClass =
-  'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-white text-[var(--font-size-sm)] text-[var(--color-earth-800)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]/20';
+  'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-white text-sm text-[var(--color-earth-800)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]/20';
 
 export function RecordRefundForm() {
   const router = useRouter();
@@ -79,7 +79,7 @@ export function RecordRefundForm() {
     >
       {success && (
         <div
-          className="px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-md)] bg-[var(--color-success-light)] text-[var(--color-success)] text-[var(--font-size-sm)]"
+          className="px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-md)] bg-[var(--color-success-light)] text-[var(--color-success)] text-sm"
           role="status"
         >
           Refund recorded successfully.
@@ -100,7 +100,7 @@ export function RecordRefundForm() {
         <div key={id}>
           <label
             htmlFor={id}
-            className="block text-[var(--font-size-xs)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
+            className="block text-xs font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
           >
             {label}
           </label>
@@ -118,7 +118,7 @@ export function RecordRefundForm() {
       <div>
         <label
           htmlFor="refund_type"
-          className="block text-[var(--font-size-xs)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
+          className="block text-xs font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
         >
           Type
         </label>
@@ -136,7 +136,7 @@ export function RecordRefundForm() {
       <div>
         <label
           htmlFor="method"
-          className="block text-[var(--font-size-xs)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
+          className="block text-xs font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
         >
           Method
         </label>
@@ -157,7 +157,7 @@ export function RecordRefundForm() {
       <div>
         <label
           htmlFor="ref-notes"
-          className="block text-[var(--font-size-xs)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
+          className="block text-xs font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1)]"
         >
           Notes (optional)
         </label>
@@ -171,7 +171,7 @@ export function RecordRefundForm() {
       </div>
 
       {error && (
-        <p role="alert" className="text-[var(--font-size-xs)] text-[var(--color-error)]">
+        <p role="alert" className="text-xs text-[var(--color-error)]">
           {error}
         </p>
       )}
@@ -179,7 +179,7 @@ export function RecordRefundForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full h-10 flex items-center justify-center gap-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white font-semibold text-[var(--font-size-sm)] hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
+        className="w-full h-10 flex items-center justify-center gap-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white font-semibold text-sm hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
       >
         {loading ? (
           <span

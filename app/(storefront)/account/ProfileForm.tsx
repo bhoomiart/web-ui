@@ -10,9 +10,9 @@ import { useAuthStore } from '@/lib/store/authStore';
 import { useAuthModalStore } from '@/lib/store/authModalStore';
 
 const inputClass =
-  'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] bg-white text-[var(--font-size-sm)] text-[var(--color-earth-900)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-2 focus:ring-[var(--color-brand-primary)]/20';
+  'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] bg-white text-sm text-[var(--color-earth-900)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-2 focus:ring-[var(--color-brand-primary)]/20';
 const btnPrimary =
-  'px-[var(--spacing-5)] h-10 rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-bold hover:bg-[var(--color-earth-700)] disabled:opacity-60 transition-colors';
+  'px-[var(--spacing-5)] h-10 rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-bold hover:bg-[var(--color-earth-700)] disabled:opacity-60 transition-colors';
 
 interface Profile {
   email: string | null;
@@ -143,7 +143,7 @@ export function ProfileForm() {
         <div>
           <label
             htmlFor="profile-email"
-            className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-1"
+            className="block text-sm font-semibold text-[var(--color-earth-700)] mb-1"
           >
             Email
           </label>
@@ -154,14 +154,14 @@ export function ProfileForm() {
             disabled
             className={`${inputClass} bg-[var(--color-earth-50)] text-[var(--color-earth-600)]`}
           />
-          <p className="mt-1 text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
+          <p className="mt-1 text-xs text-[var(--color-earth-500)]">
             This is the email you sign in with.
           </p>
         </div>
         <div>
           <label
             htmlFor="profile-full_name"
-            className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-1"
+            className="block text-sm font-semibold text-[var(--color-earth-700)] mb-1"
           >
             Full name
           </label>
@@ -174,7 +174,7 @@ export function ProfileForm() {
             className={inputClass}
           />
           {fieldErr('full_name') && (
-            <p role="alert" className="mt-1 text-[var(--font-size-xs)] text-[var(--color-error)]">
+            <p role="alert" className="mt-1 text-xs text-[var(--color-error)]">
               {fieldErr('full_name')}
             </p>
           )}
@@ -182,7 +182,7 @@ export function ProfileForm() {
         <div>
           <label
             htmlFor="profile-phone"
-            className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-1"
+            className="block text-sm font-semibold text-[var(--color-earth-700)] mb-1"
           >
             Phone / WhatsApp
           </label>
@@ -198,7 +198,7 @@ export function ProfileForm() {
             className={inputClass}
           />
           {fieldErr('phone') && (
-            <p role="alert" className="mt-1 text-[var(--font-size-xs)] text-[var(--color-error)]">
+            <p role="alert" className="mt-1 text-xs text-[var(--color-error)]">
               {fieldErr('phone')}
             </p>
           )}
@@ -206,7 +206,7 @@ export function ProfileForm() {
         {message && !message.field && (
           <p
             role={message.ok ? 'status' : 'alert'}
-            className={`text-[var(--font-size-sm)] ${message.ok ? 'text-[var(--color-success)]' : 'text-[var(--color-error)]'}`}
+            className={`text-sm ${message.ok ? 'text-[var(--color-success)]' : 'text-[var(--color-error)]'}`}
           >
             {message.text}
           </p>
@@ -234,7 +234,7 @@ export function ProfileForm() {
             className="block bg-white rounded-[var(--radius-lg)] border border-[var(--color-earth-200)] p-[var(--spacing-4)] hover:border-[var(--color-brand-primary)] transition-colors"
           >
             <p className="font-semibold text-[var(--color-earth-900)]">{c.title}</p>
-            <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">{c.text}</p>
+            <p className="text-xs text-[var(--color-earth-500)]">{c.text}</p>
           </Link>
         ))}
       </div>

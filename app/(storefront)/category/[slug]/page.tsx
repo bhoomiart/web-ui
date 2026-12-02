@@ -109,7 +109,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                 <Link
                   key={sub.id}
                   href={`/category/${slug}/${sub.slug}`}
-                  className="group flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-3)] rounded-[var(--radius-full)] border border-[var(--color-earth-200)] bg-white hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)]"
+                  className="group flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-3)] rounded-[var(--radius-full)] border border-[var(--color-earth-200)] bg-white hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors text-sm font-semibold text-[var(--color-earth-700)]"
                 >
                   {sub.image_url && (
                     <Image
@@ -160,12 +160,12 @@ async function CategoryProducts({ categoryId }: { categoryId: string }) {
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-[var(--spacing-16)] text-center">
-        <p className="text-[var(--font-size-lg)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
+        <p className="text-lg font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
           No products in this category yet.
         </p>
         <Link
           href="/shop"
-          className="text-[var(--font-size-sm)] text-[var(--color-brand-primary)] hover:underline font-semibold"
+          className="text-sm text-[var(--color-brand-primary)] hover:underline font-semibold"
         >
           Browse all products →
         </Link>
@@ -175,7 +175,7 @@ async function CategoryProducts({ categoryId }: { categoryId: string }) {
 
   return (
     <section aria-label="Products">
-      <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mb-[var(--spacing-4)]">
+      <p className="text-xs text-[var(--color-earth-500)] mb-[var(--spacing-4)]">
         {products.length} product{products.length !== 1 ? 's' : ''}
       </p>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-[var(--spacing-4)] md:gap-[var(--spacing-6)]">

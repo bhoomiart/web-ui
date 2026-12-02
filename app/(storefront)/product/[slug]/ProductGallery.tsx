@@ -87,9 +87,7 @@ export function ProductGallery({ images, video, productName }: ProductGalleryPro
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </button>
-              <p className="text-[var(--font-size-sm)] text-[var(--color-earth-500)]">
-                Click to play video
-              </p>
+              <p className="text-sm text-[var(--color-earth-500)]">Click to play video</p>
             </div>
           )
         ) : activeImage ? (

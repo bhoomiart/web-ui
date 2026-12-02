@@ -199,11 +199,11 @@ export function OrderView({
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">Order</p>
+          <p className="text-xs text-[var(--color-earth-500)]">Order</p>
           <p className="font-mono font-bold text-[var(--color-earth-900)]">#{order.order_number}</p>
         </div>
         <span
-          className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+          className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-xs font-semibold"
           style={{
             color:
               order.status === 'delivered'
@@ -223,14 +223,14 @@ export function OrderView({
         </span>
       </div>
       {mixed && (
-        <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] -mt-[var(--spacing-3)]">
+        <p className="text-xs text-[var(--color-earth-500)] -mt-[var(--spacing-3)]">
           Items in this order are at different stages. See each item below.
         </p>
       )}
 
       {/* Items */}
       <div className="bg-white rounded-[var(--radius-xl)] border border-[var(--color-earth-200)] shadow-[var(--shadow-card)] overflow-hidden">
-        <table className="w-full text-[var(--font-size-sm)]">
+        <table className="w-full text-sm">
           <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
             <tr>
               <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -254,10 +254,7 @@ export function OrderView({
                   {item.snapshot?.name ?? '—'}
                 </td>
                 <td className="px-[var(--spacing-4)] py-[var(--spacing-3)]">
-                  <span
-                    className="text-[var(--font-size-xs)] font-semibold"
-                    style={{ color: lineColor(item.status) }}
-                  >
+                  <span className="text-xs font-semibold" style={{ color: lineColor(item.status) }}>
                     {lineLabel(item)}
                   </span>
                 </td>
@@ -302,10 +299,7 @@ export function OrderView({
               if (!product) return [];
               if (reviewed.has(product.id)) {
                 return [
-                  <p
-                    key={item.id}
-                    className="text-[var(--font-size-sm)] text-[var(--color-earth-600)]"
-                  >
+                  <p key={item.id} className="text-sm text-[var(--color-earth-600)]">
                     ✓ You reviewed <strong>{product.name}</strong>. Thank you!
                   </p>,
                 ];
@@ -335,21 +329,19 @@ export function OrderView({
               className="bg-[var(--color-earth-50)] rounded-[var(--radius-xl)] border border-[var(--color-earth-200)] p-[var(--spacing-4)] flex flex-col gap-[var(--spacing-2)]"
             >
               <div className="flex items-center justify-between gap-[var(--spacing-3)] flex-wrap">
-                <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)]">
+                <p className="text-sm font-semibold text-[var(--color-earth-900)]">
                   {lines.map((i) => `${i.snapshot?.name ?? 'Item'} × ${i.quantity}`).join(', ')}
                 </p>
-                <span className="text-[var(--font-size-xs)] font-semibold text-[var(--color-info)]">
+                <span className="text-xs font-semibold text-[var(--color-info)]">
                   {RETURN_STATUS_LABELS[info.status] ?? info.status.replace(/_/g, ' ')}
                 </span>
               </div>
-              <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
+              <p className="text-xs text-[var(--color-earth-500)]">
                 Requested {formatDate(info.createdAt)} · Reason:{' '}
                 {REASON_LABELS[info.reason] ?? info.reason.replace(/_/g, ' ')}
               </p>
               {info.description && (
-                <p className="text-[var(--font-size-sm)] text-[var(--color-earth-700)]">
-                  “{info.description}”
-                </p>
+                <p className="text-sm text-[var(--color-earth-700)]">“{info.description}”</p>
               )}
               {info.photos.length > 0 && (
                 <ul className="flex flex-wrap gap-[var(--spacing-2)]">
@@ -373,7 +365,7 @@ export function OrderView({
                     type="button"
                     onClick={() => cancelReturn(info.id)}
                     disabled={cancelling === info.id}
-                    className="px-[var(--spacing-4)] h-9 rounded-[var(--radius-button)] border border-[var(--color-error)] text-[var(--color-error)] text-[var(--font-size-xs)] font-semibold disabled:opacity-60"
+                    className="px-[var(--spacing-4)] h-9 rounded-[var(--radius-button)] border border-[var(--color-error)] text-[var(--color-error)] text-xs font-semibold disabled:opacity-60"
                   >
                     {cancelling === info.id ? 'Cancelling…' : 'Cancel return request'}
                   </button>
@@ -382,7 +374,7 @@ export function OrderView({
             </div>
           ))}
           {cancelError && (
-            <p role="alert" className="text-[var(--font-size-sm)] text-[var(--color-error)]">
+            <p role="alert" className="text-sm text-[var(--color-error)]">
               {cancelError}
             </p>
           )}
@@ -402,16 +394,14 @@ export function OrderView({
                   background: i === 0 ? 'var(--color-brand-primary)' : 'var(--color-earth-200)',
                 }}
               />
-              <p className="font-semibold text-[var(--font-size-sm)] text-[var(--color-earth-800)]">
+              <p className="font-semibold text-sm text-[var(--color-earth-800)]">
                 {itemName(entry.order_item_id) ? `${itemName(entry.order_item_id)}: ` : ''}
                 {STATUS_LABELS[entry.new_status] ?? entry.new_status.replace(/_/g, ' ')}
               </p>
               {entry.notes && (
-                <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mt-0.5">
-                  {entry.notes}
-                </p>
+                <p className="text-xs text-[var(--color-earth-500)] mt-0.5">{entry.notes}</p>
               )}
-              <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] mt-0.5">
+              <p className="text-xs text-[var(--color-earth-400)] mt-0.5">
                 {formatDate(entry.created_at)}
               </p>
             </li>
@@ -428,7 +418,7 @@ export function OrderView({
           href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '917019400775'}?text=${encodeURIComponent(`Hi! I have a question about order ${order.order_number}.`)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-forest-500)] text-white text-[var(--font-size-sm)] font-semibold hover:bg-[var(--color-forest-600)] transition-colors"
+          className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-forest-500)] text-white text-sm font-semibold hover:bg-[var(--color-forest-600)] transition-colors"
         >
           Chat on WhatsApp
         </a>

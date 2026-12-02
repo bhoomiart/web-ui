@@ -86,7 +86,7 @@ export default async function WhatsAppSettingsPage() {
       />
 
       <div
-        className="mb-[var(--spacing-5)] px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-info-light)] text-[var(--font-size-sm)]"
+        className="mb-[var(--spacing-5)] px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-info-light)] text-sm"
         style={{ color: 'var(--color-info)' }}
       >
         <strong>How templates work:</strong> Use variables like <code>{'{customerName}'}</code> and{' '}

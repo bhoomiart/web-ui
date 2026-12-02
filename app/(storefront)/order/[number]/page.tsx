@@ -51,11 +51,11 @@ export default async function OrderConfirmationPage({
       <p className="body-large text-[var(--color-earth-600)] mb-[var(--spacing-2)]">
         Your order summary has been prepared. Send the message in WhatsApp to reach Bhoomi Art.
       </p>
-      <p className="text-[var(--font-size-sm)] text-[var(--color-earth-500)] mb-[var(--spacing-2)]">
+      <p className="text-sm text-[var(--color-earth-500)] mb-[var(--spacing-2)]">
         Reference:{' '}
         <span className="font-mono font-bold text-[var(--color-earth-800)]">{number}</span>
       </p>
-      <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] mb-[var(--spacing-8)]">
+      <p className="text-xs text-[var(--color-earth-400)] mb-[var(--spacing-8)]">
         Your order is not confirmed until Bhoomi Art replies to confirm availability, delivery, and
         final price.
       </p>
@@ -85,7 +85,7 @@ export default async function OrderConfirmationPage({
       <div className="flex flex-col sm:flex-row gap-[var(--spacing-3)] justify-center">
         <Link
           href="/shop"
-          className="inline-flex items-center justify-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--color-earth-700)] font-semibold text-[var(--font-size-sm)] hover:border-[var(--color-earth-400)] transition-colors"
+          className="inline-flex items-center justify-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--color-earth-700)] font-semibold text-sm hover:border-[var(--color-earth-400)] transition-colors"
         >
           Continue Shopping
         </Link>

@@ -35,7 +35,7 @@ function statusBadge(status: string) {
   };
   return (
     <span
-      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
       style={{ color: cfg.color, background: cfg.bg }}
     >
       {cfg.label}
@@ -91,18 +91,18 @@ async function HistoryContent() {
             d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
           />
         </svg>
-        <p className="text-[var(--font-size-sm)]">No notifications sent yet.</p>
+        <p className="text-sm">No notifications sent yet.</p>
       </div>
     );
   }
 
   return (
     <>
-      <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
+      <p className="text-xs text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
         {total} notification{total !== 1 ? 's' : ''} recorded
       </p>
       <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-        <table className="w-full text-[var(--font-size-sm)]">
+        <table className="w-full text-sm">
           <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
             <tr>
               <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -136,9 +136,7 @@ async function HistoryContent() {
                   <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--color-earth-700)]">
                     <div>{sub?.phone ?? '—'}</div>
                     {sub?.email && (
-                      <div className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
-                        {sub.email}
-                      </div>
+                      <div className="text-xs text-[var(--color-earth-500)]">{sub.email}</div>
                     )}
                   </td>
                   <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--color-earth-500)] hidden md:table-cell capitalize">

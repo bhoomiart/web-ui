@@ -102,7 +102,7 @@ export default function CraftPage() {
               key={step.number}
               className="grid sm:grid-cols-[80px_1fr] gap-[var(--spacing-6)] items-start"
             >
-              <div className="text-[var(--font-size-5xl)] font-bold text-[var(--color-earth-200)] font-serif leading-none">
+              <div className="text-5xl font-bold text-[var(--color-earth-200)] font-serif leading-none">
                 {step.number}
               </div>
               <div>

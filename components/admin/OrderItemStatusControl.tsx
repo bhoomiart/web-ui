@@ -60,7 +60,7 @@ export function OrderItemStatusControl({
             value={next}
             onChange={(e) => setNext(e.target.value)}
             aria-label="Move this item to"
-            className="px-[var(--spacing-2)] py-1 rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-white text-[var(--font-size-xs)] text-[var(--color-earth-800)]"
+            className="px-[var(--spacing-2)] py-1 rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-white text-xs text-[var(--color-earth-800)]"
           >
             <option value="">Move to…</option>
             {options.map((s) => (
@@ -73,7 +73,7 @@ export function OrderItemStatusControl({
             type="button"
             onClick={apply}
             disabled={!next || loading}
-            className="px-[var(--spacing-2)] py-1 rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-xs)] font-semibold disabled:opacity-50"
+            className="px-[var(--spacing-2)] py-1 rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-xs font-semibold disabled:opacity-50"
           >
             {loading ? '…' : 'Apply'}
           </button>
@@ -82,13 +82,13 @@ export function OrderItemStatusControl({
       {options.length === 0 && isReturnOrRefundStatus(status) && (
         <Link
           href="/admin/orders/returns"
-          className="text-[var(--font-size-xs)] text-[var(--color-brand-primary)] hover:underline"
+          className="text-xs text-[var(--color-brand-primary)] hover:underline"
         >
           Manage in Returns
         </Link>
       )}
       {error && (
-        <p role="alert" className="text-[var(--font-size-xs)] text-[var(--color-error)]">
+        <p role="alert" className="text-xs text-[var(--color-error)]">
           {error}
         </p>
       )}

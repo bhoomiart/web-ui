@@ -415,10 +415,8 @@ export function AuthModal() {
               <path strokeLinecap="round" d="M7 9V6a3 3 0 016 0v3" />
             </svg>
             <div>
-              <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)]">
-                {reason}
-              </p>
-              <p className="text-[var(--font-size-xs)] text-[var(--color-earth-600)] mt-0.5">
+              <p className="text-sm font-semibold text-[var(--color-earth-900)]">{reason}</p>
+              <p className="text-xs text-[var(--color-earth-600)] mt-0.5">
                 Your cart is saved and will be waiting for you.
               </p>
             </div>
@@ -447,7 +445,7 @@ export function AuthModal() {
                   aria-selected={tab === id}
                   aria-controls="auth-panel"
                   onClick={() => switchTab(id)}
-                  className={`h-9 rounded-[var(--radius-sm)] text-[var(--font-size-sm)] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] ${
+                  className={`h-9 rounded-[var(--radius-sm)] text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] ${
                     tab === id
                       ? 'bg-white text-[var(--color-brand-primary)] shadow-[var(--shadow-sm)]'
                       : 'text-[var(--color-earth-600)] hover:text-[var(--color-earth-900)]'
@@ -474,7 +472,7 @@ export function AuthModal() {
                   type="button"
                   aria-pressed={method === id}
                   onClick={() => switchMethod(id)}
-                  className={`px-[var(--spacing-3)] py-1 rounded-[var(--radius-full)] border text-[var(--font-size-xs)] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] ${
+                  className={`px-[var(--spacing-3)] py-1 rounded-[var(--radius-full)] border text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] ${
                     method === id
                       ? 'border-[var(--color-earth-600)] bg-[var(--color-earth-600)] text-white'
                       : 'border-[var(--color-earth-200)] text-[var(--color-earth-600)] hover:border-[var(--color-brand-primary)]'
@@ -495,15 +493,13 @@ export function AuthModal() {
           {/* Messages */}
           <div aria-live="polite">
             {info && !error && (
-              <p className="mb-[var(--spacing-3)] text-[var(--font-size-sm)] text-[var(--color-earth-700)]">
-                {info}
-              </p>
+              <p className="mb-[var(--spacing-3)] text-sm text-[var(--color-earth-700)]">{info}</p>
             )}
           </div>
           {error && (
             <p
               role="alert"
-              className="mb-[var(--spacing-3)] rounded-[var(--radius-md)] border border-[var(--color-error)] bg-[var(--color-error-light)] px-[var(--spacing-3)] py-[var(--spacing-2)] text-[var(--font-size-sm)] text-[var(--color-error-dark)]"
+              className="mb-[var(--spacing-3)] rounded-[var(--radius-md)] border border-[var(--color-error)] bg-[var(--color-error-light)] px-[var(--spacing-3)] py-[var(--spacing-2)] text-sm text-[var(--color-error-dark)]"
             >
               {error}
             </p>
@@ -516,7 +512,7 @@ export function AuthModal() {
               noValidate
               className="flex flex-col gap-[var(--spacing-4)]"
             >
-              <p className="text-[var(--font-size-sm)] text-[var(--color-earth-600)]">
+              <p className="text-sm text-[var(--color-earth-600)]">
                 {tab === 'signin'
                   ? "We'll email you a sign-in code. No password needed."
                   : "New here? Enter your email and we'll create your account with a code."}
@@ -573,7 +569,7 @@ export function AuthModal() {
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="auth-password"
-                    className="block text-[var(--font-size-sm)] font-medium text-[var(--color-earth-700)] mb-1.5"
+                    className="block text-sm font-medium text-[var(--color-earth-700)] mb-1.5"
                   >
                     Password
                   </label>
@@ -583,7 +579,7 @@ export function AuthModal() {
                       clearMessages();
                       setStep('forgot');
                     }}
-                    className="text-[var(--font-size-xs)] font-semibold text-[var(--color-brand-primary)] hover:underline focus-visible:outline-none focus-visible:underline"
+                    className="text-xs font-semibold text-[var(--color-brand-primary)] hover:underline focus-visible:outline-none focus-visible:underline"
                   >
                     Forgot password?
                   </button>
@@ -635,7 +631,7 @@ export function AuthModal() {
               <div>
                 <label
                   htmlFor="auth-password"
-                  className="block text-[var(--font-size-sm)] font-medium text-[var(--color-earth-700)] mb-1.5"
+                  className="block text-sm font-medium text-[var(--color-earth-700)] mb-1.5"
                 >
                   Password
                   <span aria-hidden="true" className="ml-0.5 text-[var(--color-error)]">
@@ -655,7 +651,7 @@ export function AuthModal() {
                 {!fieldErrors.password && (
                   <p
                     id="auth-password-hint"
-                    className="mt-1.5 text-[var(--font-size-xs)] text-[var(--color-earth-600)]"
+                    className="mt-1.5 text-xs text-[var(--color-earth-600)]"
                   >
                     At least 8 characters, with letters and numbers. We&apos;ll email a code to
                     confirm your address.
@@ -691,12 +687,12 @@ export function AuthModal() {
                   error={fieldErrors.code}
                   disabled={busy}
                   placeholder="······"
-                  className="text-center text-[var(--font-size-2xl)] tracking-[0.5em] font-semibold"
+                  className="text-center text-2xl tracking-[0.5em] font-semibold"
                 />
               </FormField>
 
               {codeStale && (
-                <p className="text-[var(--font-size-xs)] text-[var(--color-warning-dark)]">
+                <p className="text-xs text-[var(--color-warning-dark)]">
                   This code may have expired. Send a new one if it doesn&apos;t work.
                 </p>
               )}
@@ -711,7 +707,7 @@ export function AuthModal() {
                 {purpose === 'recovery' ? 'Verify code' : 'Verify and continue'}
               </Button>
 
-              <div className="flex items-center justify-between text-[var(--font-size-sm)]">
+              <div className="flex items-center justify-between text-sm">
                 <button
                   type="button"
                   onClick={resendCode}
@@ -734,7 +730,7 @@ export function AuthModal() {
               </div>
 
               {purpose === 'signup' && (
-                <p className="text-[var(--font-size-xs)] text-[var(--color-earth-600)]">
+                <p className="text-xs text-[var(--color-earth-600)]">
                   No code after a minute? You may already have an account.{' '}
                   <button
                     type="button"
@@ -760,7 +756,7 @@ export function AuthModal() {
               noValidate
               className="flex flex-col gap-[var(--spacing-4)]"
             >
-              <p className="text-[var(--font-size-sm)] text-[var(--color-earth-600)]">
+              <p className="text-sm text-[var(--color-earth-600)]">
                 Enter your email and we&apos;ll send a code so you can choose a new password.
               </p>
               <FormField label="Email" htmlFor="auth-email" error={fieldErrors.email} required>
@@ -784,7 +780,7 @@ export function AuthModal() {
                   clearMessages();
                   setStep('form');
                 }}
-                className="text-center text-[var(--font-size-sm)] text-[var(--color-earth-600)] hover:text-[var(--color-earth-900)] focus-visible:outline-none focus-visible:underline"
+                className="text-center text-sm text-[var(--color-earth-600)] hover:text-[var(--color-earth-900)] focus-visible:outline-none focus-visible:underline"
               >
                 Back to sign in
               </button>
@@ -798,13 +794,13 @@ export function AuthModal() {
               noValidate
               className="flex flex-col gap-[var(--spacing-4)]"
             >
-              <p className="text-[var(--font-size-sm)] text-[var(--color-earth-600)]">
+              <p className="text-sm text-[var(--color-earth-600)]">
                 Code accepted. Choose a new password for your account.
               </p>
               <div>
                 <label
                   htmlFor="auth-password"
-                  className="block text-[var(--font-size-sm)] font-medium text-[var(--color-earth-700)] mb-1.5"
+                  className="block text-sm font-medium text-[var(--color-earth-700)] mb-1.5"
                 >
                   New password
                 </label>
@@ -822,7 +818,7 @@ export function AuthModal() {
                 {!fieldErrors.password && (
                   <p
                     id="auth-password-hint"
-                    className="mt-1.5 text-[var(--font-size-xs)] text-[var(--color-earth-600)]"
+                    className="mt-1.5 text-xs text-[var(--color-earth-600)]"
                   >
                     At least 8 characters, with letters and numbers.
                   </p>
@@ -835,7 +831,7 @@ export function AuthModal() {
           )}
         </div>
 
-        <p className="mt-[var(--spacing-5)] text-center text-[var(--font-size-xs)] text-[var(--color-earth-600)]">
+        <p className="mt-[var(--spacing-5)] text-center text-xs text-[var(--color-earth-600)]">
           By continuing you agree to our{' '}
           <Link
             href="/policies/terms"
@@ -901,13 +897,13 @@ function PasswordInput({
           onClick={onToggle}
           aria-label={show ? 'Hide password' : 'Show password'}
           aria-pressed={show}
-          className="absolute inset-y-0 right-0 px-[var(--spacing-3)] text-[var(--font-size-xs)] font-semibold text-[var(--color-earth-600)] hover:text-[var(--color-earth-900)] focus-visible:outline-none focus-visible:underline"
+          className="absolute inset-y-0 right-0 px-[var(--spacing-3)] text-xs font-semibold text-[var(--color-earth-600)] hover:text-[var(--color-earth-900)] focus-visible:outline-none focus-visible:underline"
         >
           {show ? 'Hide' : 'Show'}
         </button>
       </div>
       {error && (
-        <p role="alert" className="mt-1.5 text-[var(--font-size-xs)] text-[var(--color-error)]">
+        <p role="alert" className="mt-1.5 text-xs text-[var(--color-error)]">
           {error}
         </p>
       )}

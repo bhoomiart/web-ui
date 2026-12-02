@@ -17,7 +17,7 @@ interface Row {
 }
 
 const inputClass =
-  'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] bg-white text-[var(--font-size-sm)] text-[var(--color-earth-900)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-2 focus:ring-[var(--color-brand-primary)]/20';
+  'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] bg-white text-sm text-[var(--color-earth-900)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-2 focus:ring-[var(--color-brand-primary)]/20';
 
 const toRow = (r: Rate): Row => ({
   state: r.state,
@@ -99,11 +99,11 @@ export function ShippingRatesForm({ initial }: { initial: Rate[] }) {
     >
       {/* Bulk fill */}
       <fieldset className="flex flex-wrap items-end gap-[var(--spacing-4)] border border-[var(--color-earth-100)] rounded-[var(--radius-md)] p-[var(--spacing-4)]">
-        <legend className="px-[var(--spacing-2)] text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)]">
+        <legend className="px-[var(--spacing-2)] text-sm font-semibold text-[var(--color-earth-700)]">
           Fill all rows
         </legend>
         <div className="w-36">
-          <label htmlFor="bulk_fee" className="block text-[var(--font-size-xs)] mb-1">
+          <label htmlFor="bulk_fee" className="block text-xs mb-1">
             Fee (₹)
           </label>
           <input
@@ -115,7 +115,7 @@ export function ShippingRatesForm({ initial }: { initial: Rate[] }) {
           />
         </div>
         <div className="w-44">
-          <label htmlFor="bulk_free" className="block text-[var(--font-size-xs)] mb-1">
+          <label htmlFor="bulk_free" className="block text-xs mb-1">
             Free above (₹)
           </label>
           <input
@@ -129,7 +129,7 @@ export function ShippingRatesForm({ initial }: { initial: Rate[] }) {
         <button
           type="button"
           onClick={applyToAll}
-          className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] text-[var(--font-size-sm)] font-semibold hover:bg-[var(--color-earth-100)] transition-colors"
+          className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] text-sm font-semibold hover:bg-[var(--color-earth-100)] transition-colors"
         >
           Apply to all
         </button>
@@ -142,7 +142,7 @@ export function ShippingRatesForm({ initial }: { initial: Rate[] }) {
         <table className="w-full text-left">
           <caption className="sr-only">Shipping rate per delivery state</caption>
           <thead>
-            <tr className="text-[var(--font-size-xs)] uppercase tracking-wide text-[var(--color-earth-500)]">
+            <tr className="text-xs uppercase tracking-wide text-[var(--color-earth-500)]">
               <th scope="col" className="py-2 pr-4 font-semibold">
                 State
               </th>
@@ -163,7 +163,7 @@ export function ShippingRatesForm({ initial }: { initial: Rate[] }) {
               const label = isDefault ? 'Default (other states)' : r.state;
               return (
                 <tr key={r.state}>
-                  <th scope="row" className="py-2 pr-4 text-[var(--font-size-sm)] font-medium">
+                  <th scope="row" className="py-2 pr-4 text-sm font-medium">
                     {label}
                   </th>
                   <td className="py-2 pr-4">
@@ -206,17 +206,17 @@ export function ShippingRatesForm({ initial }: { initial: Rate[] }) {
         <button
           type="submit"
           disabled={saving}
-          className="px-[var(--spacing-6)] py-[var(--spacing-3)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white font-semibold text-[var(--font-size-sm)] hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-60"
+          className="px-[var(--spacing-6)] py-[var(--spacing-3)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white font-semibold text-sm hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-60"
         >
           {saving ? 'Saving…' : 'Save rates'}
         </button>
         {error && (
-          <p role="alert" className="text-[var(--font-size-sm)] text-[var(--color-error)]">
+          <p role="alert" className="text-sm text-[var(--color-error)]">
             {error}
           </p>
         )}
         {saved && (
-          <p role="status" className="text-[var(--font-size-sm)] text-[var(--color-success)]">
+          <p role="status" className="text-sm text-[var(--color-success)]">
             ✓ Saved
           </p>
         )}

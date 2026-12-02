@@ -72,7 +72,7 @@ export function AccountButton() {
         className={`flex items-center justify-center gap-[var(--spacing-2)] h-9 px-[var(--spacing-2)] sm:px-[var(--spacing-3)] rounded-[var(--radius-full)] text-[var(--color-earth-700)] hover:bg-[var(--color-earth-100)] hover:text-[var(--color-earth-900)] transition-colors duration-[var(--duration-fast)] ${ring}`}
       >
         <UserIcon />
-        <span className="hidden md:inline text-[var(--font-size-sm)] font-semibold">Sign in</span>
+        <span className="hidden md:inline text-sm font-semibold">Sign in</span>
       </button>
     );
   }
@@ -88,7 +88,7 @@ export function AccountButton() {
         aria-label={`Account menu for ${label}`}
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        className={`flex items-center justify-center w-9 h-9 rounded-[var(--radius-full)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-bold hover:bg-[var(--color-earth-700)] transition-colors ${ring}`}
+        className={`flex items-center justify-center w-9 h-9 rounded-[var(--radius-full)] bg-[var(--color-brand-primary)] text-white text-sm font-bold hover:bg-[var(--color-earth-700)] transition-colors ${ring}`}
       >
         {initial}
       </button>
@@ -100,8 +100,8 @@ export function AccountButton() {
           className="absolute right-0 mt-2 w-60 rounded-[var(--radius-md)] bg-white border border-[var(--color-earth-100)] shadow-[var(--shadow-lg)] py-1 z-[var(--z-index-dropdown)]"
         >
           <div className="px-[var(--spacing-4)] py-[var(--spacing-3)] border-b border-[var(--color-earth-100)]">
-            <p className="text-[var(--font-size-xs)] text-[var(--color-earth-600)]">Signed in as</p>
-            <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)] truncate">
+            <p className="text-xs text-[var(--color-earth-600)]">Signed in as</p>
+            <p className="text-sm font-semibold text-[var(--color-earth-900)] truncate">
               {user.email ?? label}
             </p>
           </div>
@@ -110,7 +110,7 @@ export function AccountButton() {
               role="menuitem"
               href="/admin/dashboard"
               onClick={() => setMenuOpen(false)}
-              className={`block px-[var(--spacing-4)] py-[var(--spacing-2)] text-[var(--font-size-sm)] font-semibold text-[var(--color-brand-primary)] hover:bg-[var(--color-earth-50)] ${ring}`}
+              className={`block px-[var(--spacing-4)] py-[var(--spacing-2)] text-sm font-semibold text-[var(--color-brand-primary)] hover:bg-[var(--color-earth-50)] ${ring}`}
             >
               {user.role === 'admin' ? 'Admin dashboard' : 'Staff dashboard'}
             </Link>
@@ -119,7 +119,7 @@ export function AccountButton() {
             role="menuitem"
             href="/account"
             onClick={() => setMenuOpen(false)}
-            className={`block px-[var(--spacing-4)] py-[var(--spacing-2)] text-[var(--font-size-sm)] text-[var(--color-earth-800)] hover:bg-[var(--color-earth-50)] ${ring}`}
+            className={`block px-[var(--spacing-4)] py-[var(--spacing-2)] text-sm text-[var(--color-earth-800)] hover:bg-[var(--color-earth-50)] ${ring}`}
           >
             My profile
           </Link>
@@ -127,7 +127,7 @@ export function AccountButton() {
             role="menuitem"
             href="/account/orders"
             onClick={() => setMenuOpen(false)}
-            className={`block px-[var(--spacing-4)] py-[var(--spacing-2)] text-[var(--font-size-sm)] text-[var(--color-earth-800)] hover:bg-[var(--color-earth-50)] ${ring}`}
+            className={`block px-[var(--spacing-4)] py-[var(--spacing-2)] text-sm text-[var(--color-earth-800)] hover:bg-[var(--color-earth-50)] ${ring}`}
           >
             My orders
           </Link>
@@ -135,7 +135,7 @@ export function AccountButton() {
             role="menuitem"
             href="/account/addresses"
             onClick={() => setMenuOpen(false)}
-            className={`block px-[var(--spacing-4)] py-[var(--spacing-2)] text-[var(--font-size-sm)] text-[var(--color-earth-800)] hover:bg-[var(--color-earth-50)] ${ring}`}
+            className={`block px-[var(--spacing-4)] py-[var(--spacing-2)] text-sm text-[var(--color-earth-800)] hover:bg-[var(--color-earth-50)] ${ring}`}
           >
             Saved addresses
           </Link>
@@ -144,7 +144,7 @@ export function AccountButton() {
             role="menuitem"
             onClick={signOut}
             disabled={signingOut}
-            className={`block w-full text-left px-[var(--spacing-4)] py-[var(--spacing-2)] text-[var(--font-size-sm)] text-[var(--color-earth-800)] hover:bg-[var(--color-earth-50)] disabled:opacity-60 ${ring}`}
+            className={`block w-full text-left px-[var(--spacing-4)] py-[var(--spacing-2)] text-sm text-[var(--color-earth-800)] hover:bg-[var(--color-earth-50)] disabled:opacity-60 ${ring}`}
           >
             {signingOut ? 'Signing out…' : 'Sign out'}
           </button>

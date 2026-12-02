@@ -46,13 +46,10 @@ function MetricCard({
 }) {
   const inner = (
     <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] px-[var(--spacing-5)] py-[var(--spacing-4)]">
-      <p className="text-[var(--font-size-xs)] font-semibold text-[var(--color-earth-500)] uppercase tracking-wide mb-[var(--spacing-1)]">
+      <p className="text-xs font-semibold text-[var(--color-earth-500)] uppercase tracking-wide mb-[var(--spacing-1)]">
         {label}
       </p>
-      <p
-        className="text-[var(--font-size-3xl)] font-bold"
-        style={{ color: color ?? 'var(--color-earth-900)' }}
-      >
+      <p className="text-3xl font-bold" style={{ color: color ?? 'var(--color-earth-900)' }}>
         {value}
       </p>
     </div>
@@ -82,7 +79,7 @@ export default async function InventoryPage() {
         action={
           <Link
             href="/admin/inventory/history"
-            className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] text-[var(--font-size-sm)] font-semibold hover:bg-[var(--color-earth-50)] transition-colors"
+            className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] text-sm font-semibold hover:bg-[var(--color-earth-50)] transition-colors"
           >
             View History
           </Link>
@@ -175,7 +172,7 @@ async function InventoryContent() {
           <Link
             key={link.href}
             href={link.href}
-            className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold bg-white border border-[var(--color-earth-200)] text-[var(--color-earth-600)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors"
+            className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-full)] text-xs font-semibold bg-white border border-[var(--color-earth-200)] text-[var(--color-earth-600)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors"
           >
             {link.label}
           </Link>
@@ -183,7 +180,7 @@ async function InventoryContent() {
       </div>
 
       {/* ── Color legend ── */}
-      <div className="flex items-center gap-[var(--spacing-4)] mb-[var(--spacing-4)] text-[var(--font-size-xs)]">
+      <div className="flex items-center gap-[var(--spacing-4)] mb-[var(--spacing-4)] text-xs">
         {[
           { color: 'var(--color-error)', label: 'Out of stock' },
           { color: 'var(--color-warning)', label: 'Low stock (≤ threshold)' },
@@ -211,11 +208,11 @@ async function InventoryContent() {
               d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"
             />
           </svg>
-          <p className="text-[var(--font-size-sm)]">No inventory records found.</p>
+          <p className="text-sm">No inventory records found.</p>
         </div>
       ) : (
         <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-          <table className="w-full text-[var(--font-size-sm)]">
+          <table className="w-full text-sm">
             <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
               <tr>
                 <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -263,7 +260,7 @@ async function InventoryContent() {
                     </td>
                     <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-right">
                       <span
-                        className="inline-flex items-center justify-center min-w-[2.5rem] px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-bold"
+                        className="inline-flex items-center justify-center min-w-[2.5rem] px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-bold"
                         style={{ color, background: bg }}
                       >
                         {row.available_stock ?? 0}
@@ -275,7 +272,7 @@ async function InventoryContent() {
                     <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] hidden xl:table-cell">
                       {row.tracking_enabled ? (
                         <span
-                          className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+                          className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
                           style={{
                             color: 'var(--color-success)',
                             background: 'var(--color-success-light)',
@@ -285,7 +282,7 @@ async function InventoryContent() {
                         </span>
                       ) : (
                         <span
-                          className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+                          className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
                           style={{
                             color: 'var(--color-earth-400)',
                             background: 'var(--color-earth-100)',
@@ -299,14 +296,12 @@ async function InventoryContent() {
                       {subCount > 0 ? (
                         <Link
                           href={`/admin/restock/subscribers?product=${row.product_id}`}
-                          className="text-[var(--color-brand-primary)] font-semibold hover:underline text-[var(--font-size-xs)]"
+                          className="text-[var(--color-brand-primary)] font-semibold hover:underline text-xs"
                         >
                           {subCount}
                         </Link>
                       ) : (
-                        <span className="text-[var(--color-earth-400)] text-[var(--font-size-xs)]">
-                          —
-                        </span>
+                        <span className="text-[var(--color-earth-400)] text-xs">—</span>
                       )}
                     </td>
                     <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-right whitespace-nowrap">

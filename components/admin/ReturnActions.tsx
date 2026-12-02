@@ -60,10 +60,10 @@ export function ReturnActions({ returnId, status }: { returnId: string; status: 
         onChange={(e) => setNotes(e.target.value)}
         placeholder="Note (optional)"
         aria-label="Note for this return"
-        className="w-44 px-[var(--spacing-2)] py-1 rounded-[var(--radius-md)] border border-[var(--color-earth-200)] text-[var(--font-size-xs)]"
+        className="w-44 px-[var(--spacing-2)] py-1 rounded-[var(--radius-md)] border border-[var(--color-earth-200)] text-xs"
       />
       {status === 'in_transit' && (
-        <label className="flex items-center gap-1 text-[var(--font-size-xs)] text-[var(--color-earth-700)]">
+        <label className="flex items-center gap-1 text-xs text-[var(--color-earth-700)]">
           <input type="checkbox" checked={restock} onChange={(e) => setRestock(e.target.checked)} />
           Add items back to stock
         </label>
@@ -75,7 +75,7 @@ export function ReturnActions({ returnId, status }: { returnId: string; status: 
             type="button"
             disabled={loading}
             onClick={() => go(a.status)}
-            className={`px-[var(--spacing-3)] py-1 rounded-[var(--radius-button)] text-[var(--font-size-xs)] font-semibold disabled:opacity-50 ${
+            className={`px-[var(--spacing-3)] py-1 rounded-[var(--radius-button)] text-xs font-semibold disabled:opacity-50 ${
               a.danger
                 ? 'border border-[var(--color-error)] text-[var(--color-error)]'
                 : 'bg-[var(--color-brand-primary)] text-white'
@@ -86,7 +86,7 @@ export function ReturnActions({ returnId, status }: { returnId: string; status: 
         ))}
       </div>
       {error && (
-        <p role="alert" className="text-[var(--font-size-xs)] text-[var(--color-error)]">
+        <p role="alert" className="text-xs text-[var(--color-error)]">
           {error}
         </p>
       )}

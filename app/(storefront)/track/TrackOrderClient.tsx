@@ -164,11 +164,11 @@ export function TrackOrderClient({
                   <span className="block font-mono font-bold text-[var(--color-earth-900)]">
                     #{o.order_number}
                   </span>
-                  <span className="block text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
+                  <span className="block text-xs text-[var(--color-earth-500)]">
                     {formatDate(o.created_at)} · {fmt(total)}
                   </span>
                 </span>
-                <span className="text-[var(--font-size-xs)] font-semibold text-[var(--color-info)]">
+                <span className="text-xs font-semibold text-[var(--color-info)]">
                   {STATUS_LABELS[o.status] ?? o.status.replace(/_/g, ' ')}
                 </span>
               </button>
@@ -216,7 +216,7 @@ export function TrackOrderClient({
         <div>
           <label
             htmlFor="track-phone"
-            className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
+            className="block text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
           >
             Phone Number{' '}
             <span aria-hidden="true" className="text-[var(--color-error)]">
@@ -237,7 +237,7 @@ export function TrackOrderClient({
         <div>
           <label
             htmlFor="track-order"
-            className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
+            className="block text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
           >
             Order Number{' '}
             <span aria-hidden="true" className="text-[var(--color-error)]">
@@ -255,7 +255,7 @@ export function TrackOrderClient({
         </div>
 
         {error && (
-          <p role="alert" className="text-[var(--font-size-sm)] text-[var(--color-error)]">
+          <p role="alert" className="text-sm text-[var(--color-error)]">
             {error}
           </p>
         )}

@@ -146,9 +146,7 @@ export function Modal({
         {/* Header */}
         {title && (
           <div className="flex items-center justify-between px-6 py-5 border-b border-[var(--color-earth-100)]">
-            <h2 className="text-[var(--font-size-lg)] font-semibold text-[var(--color-earth-900)]">
-              {title}
-            </h2>
+            <h2 className="text-lg font-semibold text-[var(--color-earth-900)]">{title}</h2>
             <button
               type="button"
               onClick={onClose}

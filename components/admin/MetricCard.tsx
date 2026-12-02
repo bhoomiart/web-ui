@@ -62,20 +62,14 @@ export function MetricCard({
         </div>
 
         {/* Value */}
-        <span className="text-[var(--font-size-3xl)] font-bold text-[var(--color-earth-900)] leading-none">
+        <span className="text-3xl font-bold text-[var(--color-earth-900)] leading-none">
           {value}
         </span>
       </div>
 
       <div>
-        <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)]">
-          {label}
-        </p>
-        {sublabel && (
-          <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mt-0.5">
-            {sublabel}
-          </p>
-        )}
+        <p className="text-sm font-semibold text-[var(--color-earth-700)]">{label}</p>
+        {sublabel && <p className="text-xs text-[var(--color-earth-500)] mt-0.5">{sublabel}</p>}
       </div>
     </div>
   );

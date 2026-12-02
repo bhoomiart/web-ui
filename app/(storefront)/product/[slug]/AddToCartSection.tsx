@@ -153,7 +153,7 @@ export function AddToCartSection({ product, variants, initialStock }: AddToCartS
       {/* Variant selector */}
       {activeVariants.length > 0 && (
         <div>
-          <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
+          <p className="text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
             Variant
           </p>
           <div className="flex flex-wrap gap-[var(--spacing-2)]" role="group" aria-label="Variant">
@@ -171,7 +171,7 @@ export function AddToCartSection({ product, variants, initialStock }: AddToCartS
                   }}
                   aria-pressed={selected}
                   title={out ? 'Out of stock' : undefined}
-                  className={`px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border text-[var(--font-size-sm)] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] ${
+                  className={`px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] ${
                     selected
                       ? 'border-[var(--color-brand-primary)] bg-[var(--color-brand-primary)] text-white'
                       : out
@@ -196,10 +196,7 @@ export function AddToCartSection({ product, variants, initialStock }: AddToCartS
 
       {/* Effective price when variant changes it */}
       {selectedVariant && selectedVariant.price_modifier !== 0 && effectivePrice != null && (
-        <p
-          className="text-[var(--font-size-2xl)] font-bold"
-          style={{ color: 'var(--color-brand-primary)' }}
-        >
+        <p className="text-2xl font-bold" style={{ color: 'var(--color-brand-primary)' }}>
           {fmt(effectivePrice)}
         </p>
       )}
@@ -211,7 +208,7 @@ export function AddToCartSection({ product, variants, initialStock }: AddToCartS
       >
         {soldOut && (
           <span
-            className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-bold uppercase tracking-wider"
+            className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-xs font-bold uppercase tracking-wider"
             style={{ color: 'var(--color-error)', background: 'var(--color-error-light)' }}
           >
             Out of Stock
@@ -219,7 +216,7 @@ export function AddToCartSection({ product, variants, initialStock }: AddToCartS
         )}
         {lowStock && (
           <span
-            className="inline-flex items-center gap-1 px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-bold"
+            className="inline-flex items-center gap-1 px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-xs font-bold"
             style={{ color: 'var(--color-warning-dark)', background: 'var(--color-warning-light)' }}
           >
             <span aria-hidden="true">●</span>
@@ -227,15 +224,13 @@ export function AddToCartSection({ product, variants, initialStock }: AddToCartS
           </span>
         )}
         {inCart > 0 && !soldOut && (
-          <span className="text-[var(--font-size-xs)] text-[var(--color-earth-600)]">
-            {inCart} in your cart
-          </span>
+          <span className="text-xs text-[var(--color-earth-600)]">{inCart} in your cart</span>
         )}
       </div>
 
       {/* Quantity */}
       <div>
-        <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
+        <p className="text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
           Quantity
         </p>
         <div className="inline-flex items-center border border-[var(--color-earth-200)] rounded-[var(--radius-md)] overflow-hidden">
@@ -285,12 +280,12 @@ export function AddToCartSection({ product, variants, initialStock }: AddToCartS
           </button>
         </div>
         {limited && quantity >= stepperMax && !soldOut && !allInCart && remaining > 0 && (
-          <p className="mt-[var(--spacing-1)] text-[var(--font-size-xs)] text-[var(--color-earth-600)]">
+          <p className="mt-[var(--spacing-1)] text-xs text-[var(--color-earth-600)]">
             That&apos;s all we have{inCart > 0 ? ' beyond what is in your cart' : ''}.
           </p>
         )}
         {allInCart && (
-          <p className="mt-[var(--spacing-1)] text-[var(--font-size-xs)] text-[var(--color-earth-600)]">
+          <p className="mt-[var(--spacing-1)] text-xs text-[var(--color-earth-600)]">
             You have all {available} available units in your cart.
           </p>
         )}
@@ -298,7 +293,7 @@ export function AddToCartSection({ product, variants, initialStock }: AddToCartS
 
       {/* Inline error from the server */}
       {error && (
-        <p role="alert" className="text-[var(--font-size-sm)] text-[var(--color-error)]">
+        <p role="alert" className="text-sm text-[var(--color-error)]">
           {error}
         </p>
       )}

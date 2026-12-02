@@ -23,7 +23,7 @@ export function AccountNav() {
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`flex items-center justify-between gap-[var(--spacing-2)] px-[var(--spacing-4)] py-[var(--spacing-2-5)] rounded-[var(--radius-md)] text-[var(--font-size-sm)] font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] ${
+                className={`flex items-center justify-between gap-[var(--spacing-2)] px-[var(--spacing-4)] py-[var(--spacing-2-5)] rounded-[var(--radius-md)] text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] ${
                   active
                     ? 'bg-[var(--color-brand-primary)] text-white'
                     : 'text-[var(--color-earth-700)] hover:bg-[var(--color-earth-100)]'

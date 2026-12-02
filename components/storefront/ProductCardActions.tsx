@@ -31,7 +31,7 @@ export interface QuickAddProduct {
 }
 
 const baseButton =
-  'w-full h-9 flex items-center justify-center gap-[var(--spacing-2)] rounded-[var(--radius-button)] border text-[var(--font-size-sm)] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] focus-visible:ring-offset-2';
+  'w-full h-9 flex items-center justify-center gap-[var(--spacing-2)] rounded-[var(--radius-button)] border text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] focus-visible:ring-offset-2';
 
 export function ProductCardActions({ product }: { product: QuickAddProduct }) {
   const addItem = useCartStore((s) => s.addItem);
@@ -104,10 +104,7 @@ export function ProductCardActions({ product }: { product: QuickAddProduct }) {
   return (
     <div className="mt-[var(--spacing-2)] flex flex-col gap-[var(--spacing-1)]">
       {lowStock && (
-        <p
-          className="text-[var(--font-size-xs)] font-semibold"
-          style={{ color: 'var(--color-warning-dark)' }}
-        >
+        <p className="text-xs font-semibold" style={{ color: 'var(--color-warning-dark)' }}>
           Only {available} left in stock
         </p>
       )}
@@ -152,7 +149,7 @@ export function ProductCardActions({ product }: { product: QuickAddProduct }) {
       </button>
 
       {error && (
-        <p role="alert" className="text-[var(--font-size-xs)] text-[var(--color-error)]">
+        <p role="alert" className="text-xs text-[var(--color-error)]">
           {error}
         </p>
       )}

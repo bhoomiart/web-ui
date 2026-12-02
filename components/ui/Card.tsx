@@ -95,7 +95,7 @@ export function CardTitle({ as: Tag = 'h3', className = '', children, ...rest }:
   return (
     <Tag
       className={
-        'font-sans text-[var(--font-size-lg)] font-semibold ' +
+        'font-sans text-lg font-semibold ' +
         'text-[var(--color-earth-900)] leading-snug ' +
         className
       }

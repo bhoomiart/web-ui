@@ -23,7 +23,7 @@ import { useCartUiStore } from '@/lib/store/cartUiStore';
 
 export const NAV_LINKS = [
   { label: 'Shop', href: '/shop' },
-  { label: 'Collections', href: '/collections' },
+  // { label: 'Collections', href: '/collections' },
   { label: 'About', href: '/about' },
   { label: 'Craft', href: '/craft' },
   { label: 'Custom', href: '/custom' },
@@ -73,10 +73,10 @@ export function Navbar() {
             {/* ── Logo ───────────────────────────────────────────────── */}
             <Link
               href="/"
-              className="flex items-center gap-[var(--spacing-2)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] rounded-[var(--radius-sm)]"
+              className="flex flex-col items-center gap-[var(--spacing-2)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] rounded-[var(--radius-sm)]"
               aria-label="Bhoomi Art — home"
             >
-              <Image
+              {/* <Image
                 src="/logo-icon.png"
                 alt=""
                 aria-hidden="true"
@@ -84,13 +84,21 @@ export function Navbar() {
                 height={36}
                 className="w-9 h-9 object-contain drop-shadow-sm"
                 priority
-              />
+              /> */}
               <Image
                 src="/Bhoomi_Art_Wordmark_HD.png"
                 alt="Bhoomi Art"
                 width={110}
                 height={32}
-                className="h-8 w-auto object-contain hidden sm:block"
+                className="h-8 w-auto object-contain"
+                priority
+              />
+              <Image
+                src="/Bhoomi_Art_Tagline_HD.png"
+                alt="The beauty of Mother Earth"
+                width={110}
+                height={32}
+                className="object-contain"
                 priority
               />
             </Link>
@@ -108,7 +116,7 @@ export function Navbar() {
                       href={href}
                       className={[
                         'relative px-[var(--spacing-3)] py-[var(--spacing-2)]',
-                        'text-[var(--font-size-sm)] font-semibold tracking-wide',
+                        'text-sm font-semibold tracking-wide',
                         'rounded-[var(--radius-sm)]',
                         'transition-colors duration-[var(--duration-fast)]',
                         'focus-visible:outline-none focus-visible:ring-2',

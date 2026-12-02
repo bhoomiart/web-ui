@@ -45,7 +45,7 @@ export function ReturnRequestForm({
   const [error, setError] = React.useState<string | null>(null);
 
   const field =
-    'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] bg-white text-[var(--font-size-sm)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-2 focus:ring-[var(--color-brand-primary)]/20';
+    'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] bg-white text-sm focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-2 focus:ring-[var(--color-brand-primary)]/20';
 
   function toggle(item: Item, on: boolean) {
     setSelected((s) => {
@@ -99,11 +99,11 @@ export function ReturnRequestForm({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] text-[var(--font-size-sm)] font-semibold hover:bg-[var(--color-earth-50)] transition-colors"
+          className="inline-flex items-center px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] text-sm font-semibold hover:bg-[var(--color-earth-50)] transition-colors"
         >
           Request a return
         </button>
-        <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mt-1">
+        <p className="text-xs text-[var(--color-earth-500)] mt-1">
           Choose which delivered items to return, and how many of each. Everything else stays as it
           is.
         </p>
@@ -118,14 +118,11 @@ export function ReturnRequestForm({
     >
       <h2 className="heading-5">Request a return</h2>
       <fieldset className="flex flex-col gap-[var(--spacing-2)]">
-        <legend className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-1">
+        <legend className="text-sm font-semibold text-[var(--color-earth-700)] mb-1">
           Items to return
         </legend>
         {items.map((item) => (
-          <label
-            key={item.id}
-            className="flex items-center gap-[var(--spacing-2)] text-[var(--font-size-sm)]"
-          >
+          <label key={item.id} className="flex items-center gap-[var(--spacing-2)] text-sm">
             <input
               type="checkbox"
               checked={item.id in selected}
@@ -156,7 +153,7 @@ export function ReturnRequestForm({
               <span className="text-[var(--color-earth-500)]">× {item.quantity}</span>
             )}
             {item.returnDeadline && (
-              <span className="text-[var(--font-size-xs)] text-[var(--color-earth-400)]">
+              <span className="text-xs text-[var(--color-earth-400)]">
                 until{' '}
                 {new Date(item.returnDeadline).toLocaleDateString('en-IN', {
                   day: '2-digit',
@@ -170,7 +167,7 @@ export function ReturnRequestForm({
       <div>
         <label
           htmlFor="return-reason"
-          className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-1"
+          className="block text-sm font-semibold text-[var(--color-earth-700)] mb-1"
         >
           Reason
         </label>
@@ -191,7 +188,7 @@ export function ReturnRequestForm({
       <div>
         <label
           htmlFor="return-description"
-          className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-1"
+          className="block text-sm font-semibold text-[var(--color-earth-700)] mb-1"
         >
           Details (optional)
         </label>
@@ -212,7 +209,7 @@ export function ReturnRequestForm({
         onBusyChange={setPhotosBusy}
       />
       {error && (
-        <p role="alert" className="text-[var(--font-size-sm)] text-[var(--color-error)]">
+        <p role="alert" className="text-sm text-[var(--color-error)]">
           {error}
         </p>
       )}
@@ -220,14 +217,14 @@ export function ReturnRequestForm({
         <button
           type="submit"
           disabled={loading}
-          className="px-[var(--spacing-5)] h-10 rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-bold hover:bg-[var(--color-earth-700)] disabled:opacity-60"
+          className="px-[var(--spacing-5)] h-10 rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-bold hover:bg-[var(--color-earth-700)] disabled:opacity-60"
         >
           {loading ? 'Submitting…' : 'Submit request'}
         </button>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="px-[var(--spacing-5)] h-10 rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--color-earth-700)] text-[var(--font-size-sm)] font-semibold"
+          className="px-[var(--spacing-5)] h-10 rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--color-earth-700)] text-sm font-semibold"
         >
           Cancel
         </button>

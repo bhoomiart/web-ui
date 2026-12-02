@@ -41,7 +41,7 @@ function reviewStatusBadge(status: string) {
   };
   return (
     <span
-      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
       style={{ color: cfg.color, background: cfg.bg }}
     >
       {cfg.label}
@@ -105,7 +105,7 @@ export default async function ReviewsPage({
             <Link
               key={tab.key}
               href={tabHref(tab)}
-              className={`px-[var(--spacing-4)] py-[var(--spacing-2)] text-[var(--font-size-sm)] font-semibold border-b-2 transition-colors -mb-px ${
+              className={`px-[var(--spacing-4)] py-[var(--spacing-2)] text-sm font-semibold border-b-2 transition-colors -mb-px ${
                 isActive
                   ? 'border-[var(--color-brand-primary)] text-[var(--color-brand-primary)]'
                   : 'border-transparent text-[var(--color-earth-500)] hover:text-[var(--color-earth-800)]'
@@ -132,11 +132,11 @@ export default async function ReviewsPage({
               d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.914a1 1 0 00.951-.69l1.519-4.674z"
             />
           </svg>
-          <p className="text-[var(--font-size-sm)]">No reviews found.</p>
+          <p className="text-sm">No reviews found.</p>
         </div>
       ) : (
         <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-          <table className="w-full text-[var(--font-size-sm)]">
+          <table className="w-full text-sm">
             <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
               <tr>
                 <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -184,9 +184,9 @@ export default async function ReviewsPage({
                       {review.customer_name}
                     </td>
                     <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--color-earth-500)] hidden lg:table-cell max-w-[200px]">
-                      <p className="truncate text-[var(--font-size-xs)]">{review.body ?? '—'}</p>
+                      <p className="truncate text-xs">{review.body ?? '—'}</p>
                       {review.admin_response && (
-                        <p className="truncate text-[var(--font-size-2xs)] text-[var(--color-info)] mt-0.5">
+                        <p className="truncate text-2xs text-[var(--color-info)] mt-0.5">
                           ↳ {review.admin_response}
                         </p>
                       )}
@@ -204,7 +204,7 @@ export default async function ReviewsPage({
                     <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] hidden lg:table-cell">
                       {review.is_verified_purchase ? (
                         <span
-                          className="inline-flex items-center gap-1 px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+                          className="inline-flex items-center gap-1 px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
                           style={{
                             color: 'var(--color-info)',
                             background: 'var(--color-info-light)',
@@ -220,9 +220,7 @@ export default async function ReviewsPage({
                           Verified
                         </span>
                       ) : (
-                        <span className="text-[var(--font-size-xs)] text-[var(--color-earth-400)]">
-                          —
-                        </span>
+                        <span className="text-xs text-[var(--color-earth-400)]">—</span>
                       )}
                     </td>
                     <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--color-earth-400)] hidden xl:table-cell whitespace-nowrap">

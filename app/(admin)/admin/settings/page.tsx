@@ -103,19 +103,19 @@ async function SettingsPageContent() {
             <div className="flex gap-[var(--spacing-2)]">
               <Link
                 href="/admin/settings/whatsapp"
-                className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-100)]"
+                className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-sm font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-100)]"
               >
                 WhatsApp templates
               </Link>
               <Link
                 href="/admin/settings/refund-policy"
-                className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-100)]"
+                className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-sm font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-100)]"
               >
                 Return &amp; refund policy
               </Link>
               <Link
                 href="/admin/settings/shipping"
-                className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-100)]"
+                className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-sm font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-100)]"
               >
                 Shipping rates
               </Link>
@@ -145,13 +145,13 @@ async function SettingsPageContent() {
               d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
             />
           </svg>
-          <p className="text-[var(--font-size-sm)]">No settings found.</p>
+          <p className="text-sm">No settings found.</p>
         </div>
       ) : (
         <div className="flex flex-col gap-[var(--spacing-8)]">
           {sections.map((section) => (
             <section key={section.label}>
-              <h2 className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-500)] uppercase tracking-widest mb-[var(--spacing-3)] px-1">
+              <h2 className="text-sm font-semibold text-[var(--color-earth-500)] uppercase tracking-widest mb-[var(--spacing-3)] px-1">
                 {section.label}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[var(--spacing-3)]">
@@ -160,20 +160,20 @@ async function SettingsPageContent() {
                     key={setting.key}
                     className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-[var(--spacing-4)]"
                   >
-                    <p className="text-[var(--font-size-xs)] font-mono text-[var(--color-earth-400)] mb-1 truncate">
+                    <p className="text-xs font-mono text-[var(--color-earth-400)] mb-1 truncate">
                       {setting.key}
                     </p>
-                    <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)] break-words mb-1">
+                    <p className="text-sm font-semibold text-[var(--color-earth-900)] break-words mb-1">
                       {setting.value || (
                         <span className="italic text-[var(--color-earth-300)]">empty</span>
                       )}
                     </p>
                     {setting.description && (
-                      <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] mt-1">
+                      <p className="text-xs text-[var(--color-earth-400)] mt-1">
                         {setting.description}
                       </p>
                     )}
-                    <p className="text-[var(--font-size-2xs)] text-[var(--color-earth-300)] mt-2">
+                    <p className="text-2xs text-[var(--color-earth-300)] mt-2">
                       Updated{' '}
                       {new Date(setting.updated_at).toLocaleDateString('en-IN', {
                         day: '2-digit',

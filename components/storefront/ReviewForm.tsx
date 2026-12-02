@@ -134,13 +134,13 @@ export function ReviewForm({
         className="rounded-[var(--radius-xl)] p-[var(--spacing-6)] text-center"
         style={{ background: 'var(--color-success-light)' }}
       >
-        <p className="text-[var(--font-size-2xl)] mb-[var(--spacing-2)]" aria-hidden="true">
+        <p className="text-2xl mb-[var(--spacing-2)]" aria-hidden="true">
           ⭐
         </p>
         <p className="font-semibold text-[var(--color-success)] mb-[var(--spacing-1)]">
           Thank you for your review!
         </p>
-        <p className="text-[var(--font-size-sm)] text-[var(--color-success)]">
+        <p className="text-sm text-[var(--color-success)]">
           It&apos;s pending approval and will appear here shortly.
         </p>
       </div>
@@ -160,7 +160,7 @@ export function ReviewForm({
       <form onSubmit={handleSubmit} noValidate>
         {/* Star picker */}
         <div className="mb-[var(--spacing-5)]">
-          <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
+          <p className="text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
             Your Rating{' '}
             <span aria-hidden="true" className="text-[var(--color-error)]">
               *
@@ -173,7 +173,7 @@ export function ReviewForm({
         <div className="mb-[var(--spacing-4)]">
           <label
             htmlFor={`review-name-${productId}`}
-            className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
+            className="block text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
           >
             Your Name{' '}
             <span aria-hidden="true" className="text-[var(--color-error)]">
@@ -195,7 +195,7 @@ export function ReviewForm({
         <div className="mb-[var(--spacing-5)]">
           <label
             htmlFor={`review-body-${productId}`}
-            className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
+            className="block text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
           >
             Your Review{' '}
             <span className="font-normal text-[var(--color-earth-400)]">(optional)</span>
@@ -221,10 +221,7 @@ export function ReviewForm({
         </div>
         {/* Error */}
         {state === 'error' && errorMsg && (
-          <p
-            role="alert"
-            className="mb-[var(--spacing-4)] text-[var(--font-size-sm)] text-[var(--color-error)]"
-          >
+          <p role="alert" className="mb-[var(--spacing-4)] text-sm text-[var(--color-error)]">
             {errorMsg}
           </p>
         )}
@@ -232,7 +229,7 @@ export function ReviewForm({
         <button
           type="submit"
           disabled={state === 'loading'}
-          className="w-full h-11 flex items-center justify-center gap-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white font-semibold text-[var(--font-size-sm)] hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] focus-visible:ring-offset-2"
+          className="w-full h-11 flex items-center justify-center gap-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white font-semibold text-sm hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] focus-visible:ring-offset-2"
         >
           {state === 'loading' ? (
             <span
@@ -244,7 +241,7 @@ export function ReviewForm({
           )}
         </button>
 
-        <p className="mt-[var(--spacing-3)] text-center text-[var(--font-size-xs)] text-[var(--color-earth-400)]">
+        <p className="mt-[var(--spacing-3)] text-center text-xs text-[var(--color-earth-400)]">
           Reviews are moderated before appearing publicly.
         </p>
       </form>

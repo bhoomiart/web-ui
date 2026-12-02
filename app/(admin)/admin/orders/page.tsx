@@ -41,7 +41,7 @@ function paymentBadge(status: string) {
   };
   return (
     <span
-      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
       style={{ color: cfg.color, background: cfg.bg }}
     >
       {cfg.label}
@@ -114,7 +114,7 @@ export default async function OrdersPage({
             name="q"
             defaultValue={search}
             placeholder="Search order #, name, phone…"
-            className="w-full pl-9 pr-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-white text-[var(--font-size-sm)] text-[var(--color-earth-800)] placeholder:text-[var(--color-earth-400)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary)] focus:border-transparent"
+            className="w-full pl-9 pr-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-white text-sm text-[var(--color-earth-800)] placeholder:text-[var(--color-earth-400)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary)] focus:border-transparent"
           />
         </div>
       </form>
@@ -127,7 +127,7 @@ export default async function OrdersPage({
             <Link
               key={tab.key}
               href={tabHref(tab)}
-              className={`px-[var(--spacing-4)] py-[var(--spacing-2)] text-[var(--font-size-sm)] font-semibold border-b-2 transition-colors -mb-px ${
+              className={`px-[var(--spacing-4)] py-[var(--spacing-2)] text-sm font-semibold border-b-2 transition-colors -mb-px ${
                 isActive
                   ? 'border-[var(--color-brand-primary)] text-[var(--color-brand-primary)]'
                   : 'border-transparent text-[var(--color-earth-500)] hover:text-[var(--color-earth-800)]'
@@ -154,11 +154,11 @@ export default async function OrdersPage({
               d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
             />
           </svg>
-          <p className="text-[var(--font-size-sm)]">No orders found.</p>
+          <p className="text-sm">No orders found.</p>
         </div>
       ) : (
         <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-          <table className="w-full text-[var(--font-size-sm)]">
+          <table className="w-full text-sm">
             <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
               <tr>
                 <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">

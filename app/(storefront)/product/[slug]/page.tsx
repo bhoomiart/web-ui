@@ -182,7 +182,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
             <div className="flex flex-wrap gap-[var(--spacing-2)]">
               {product.is_new_arrival && (
                 <span
-                  className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-bold uppercase tracking-wider"
+                  className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-xs font-bold uppercase tracking-wider"
                   style={{
                     color: 'var(--color-success)',
                     background: 'var(--color-success-light)',
@@ -193,7 +193,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
               )}
               {product.is_bestseller && (
                 <span
-                  className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-bold uppercase tracking-wider"
+                  className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-xs font-bold uppercase tracking-wider"
                   style={{
                     color: 'var(--color-brand-primary)',
                     background: 'var(--color-earth-100)',
@@ -204,7 +204,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
               )}
               {product.is_signature && (
                 <span
-                  className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-bold uppercase tracking-wider"
+                  className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-xs font-bold uppercase tracking-wider"
                   style={{
                     color: 'var(--color-brand-clay)',
                     background: 'var(--color-brand-sand)',
@@ -242,7 +242,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
                 </div>
                 <a
                   href="#reviews"
-                  className="text-[var(--font-size-sm)] text-[var(--color-brand-primary)] hover:underline"
+                  className="text-sm text-[var(--color-brand-primary)] hover:underline"
                 >
                   {ratingSummary.count} review{ratingSummary.count !== 1 ? 's' : ''}
                 </a>
@@ -252,10 +252,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
             {/* Price */}
             {product.price != null && (
               <div>
-                <p
-                  className="text-[var(--font-size-3xl)] font-bold"
-                  style={{ color: 'var(--color-brand-primary)' }}
-                >
+                <p className="text-3xl font-bold" style={{ color: 'var(--color-brand-primary)' }}>
                   {new Intl.NumberFormat('en-IN', {
                     style: 'currency',
                     currency: 'INR',
@@ -263,7 +260,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
                   }).format(product.price)}
                 </p>
                 {isMadeToOrder && product.preparation_time && (
-                  <p className="text-[var(--font-size-sm)] text-[var(--color-earth-500)] mt-[var(--spacing-1)]">
+                  <p className="text-sm text-[var(--color-earth-500)] mt-[var(--spacing-1)]">
                     Made to order · {product.preparation_time}
                   </p>
                 )}
@@ -310,14 +307,14 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
 
             {/* WhatsApp enquiry */}
             <div className="border-t border-[var(--color-earth-100)] pt-[var(--spacing-5)]">
-              <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
+              <p className="text-xs text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
                 Want to customise, ask a question, or enquire about this piece?
               </p>
               <a
                 href={`https://wa.me/${whatsapp}?text=${waMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-[var(--spacing-3)] px-[var(--spacing-5)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] border-2 font-semibold text-[var(--font-size-sm)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-[var(--spacing-3)] px-[var(--spacing-5)] py-[var(--spacing-2-5)] rounded-[var(--radius-button)] border-2 font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
                 style={{
                   borderColor: 'var(--color-forest-500)',
                   color: 'var(--color-forest-600)',
@@ -332,7 +329,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
 
             {/* Quick specs */}
             {(product.materials || product.dimensions) && (
-              <dl className="border-t border-[var(--color-earth-100)] pt-[var(--spacing-5)] grid grid-cols-2 gap-[var(--spacing-3)] text-[var(--font-size-sm)]">
+              <dl className="border-t border-[var(--color-earth-100)] pt-[var(--spacing-5)] grid grid-cols-2 gap-[var(--spacing-3)] text-sm">
                 {product.materials && (
                   <>
                     <dt className="font-semibold text-[var(--color-earth-600)]">Materials</dt>
@@ -444,12 +441,12 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
                         </svg>
                       ))}
                     </div>
-                    <span className="font-semibold text-[var(--font-size-sm)] text-[var(--color-earth-800)]">
+                    <span className="font-semibold text-sm text-[var(--color-earth-800)]">
                       {r.customer_name}
                     </span>
                     {r.is_verified_purchase && (
                       <span
-                        className="text-[var(--font-size-xs)] font-semibold"
+                        className="text-xs font-semibold"
                         style={{ color: 'var(--color-success)' }}
                       >
                         ✓ Verified Purchase
@@ -464,12 +461,10 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
                   {/* Admin response */}
                   {r.admin_response && (
                     <div className="mt-[var(--spacing-3)] pl-[var(--spacing-4)] border-l-2 border-[var(--color-earth-200)]">
-                      <p className="text-[var(--font-size-xs)] font-semibold text-[var(--color-earth-500)] mb-1">
+                      <p className="text-xs font-semibold text-[var(--color-earth-500)] mb-1">
                         Response from Bhoomi Art
                       </p>
-                      <p className="text-[var(--font-size-sm)] text-[var(--color-earth-700)]">
-                        {r.admin_response}
-                      </p>
+                      <p className="text-sm text-[var(--color-earth-700)]">{r.admin_response}</p>
                     </div>
                   )}
                   <p className="caption mt-[var(--spacing-2)]">
@@ -484,7 +479,7 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
             </div>
           )}
 
-          <p className="mt-[var(--spacing-8)] text-[var(--font-size-sm)] text-[var(--color-earth-500)]">
+          <p className="mt-[var(--spacing-8)] text-sm text-[var(--color-earth-500)]">
             Bought this piece? Once it is delivered you can review it from{' '}
             <Link
               href="/track"

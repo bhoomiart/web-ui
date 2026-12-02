@@ -43,11 +43,11 @@ export function ImageField({
 
   return (
     <div className="md:col-span-2">
-      <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]">
+      <p className="text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]">
         {label}
       </p>
       <div className="flex items-center gap-[var(--spacing-4)]">
-        <div className="w-24 h-24 rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-[var(--color-earth-50)] overflow-hidden flex items-center justify-center text-[var(--font-size-xs)] text-[var(--color-earth-400)]">
+        <div className="w-24 h-24 rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-[var(--color-earth-50)] overflow-hidden flex items-center justify-center text-xs text-[var(--color-earth-400)]">
           {value ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={value} alt={label} className="w-full h-full object-cover" />
@@ -72,7 +72,7 @@ export function ImageField({
             type="button"
             disabled={uploading}
             onClick={() => inputRef.current?.click()}
-            className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-50)] disabled:opacity-60"
+            className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-sm font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-50)] disabled:opacity-60"
           >
             {uploading ? 'Uploading…' : value ? 'Replace image' : 'Upload image'}
           </button>
@@ -80,18 +80,18 @@ export function ImageField({
             <button
               type="button"
               onClick={() => onChange(null)}
-              className="text-[var(--font-size-xs)] text-[var(--color-error)] hover:underline"
+              className="text-xs text-[var(--color-error)] hover:underline"
             >
               Remove image
             </button>
           )}
-          <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)]">
+          <p className="text-xs text-[var(--color-earth-400)]">
             JPG, PNG or WebP, up to 10 MB. Save the form to apply changes.
           </p>
         </div>
       </div>
       {error && (
-        <p role="alert" className="mt-1 text-[var(--font-size-xs)] text-[var(--color-error)]">
+        <p role="alert" className="mt-1 text-xs text-[var(--color-error)]">
           {error}
         </p>
       )}

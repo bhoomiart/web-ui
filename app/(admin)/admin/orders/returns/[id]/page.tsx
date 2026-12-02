@@ -37,7 +37,7 @@ export default async function ReturnDetailPage({ params }: { params: Promise<{ i
 
   const card =
     'bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-[var(--spacing-5)]';
-  const label = 'text-[var(--font-size-xs)] text-[var(--color-earth-400)] mb-1';
+  const label = 'text-xs text-[var(--color-earth-400)] mb-1';
 
   return (
     <div>
@@ -55,7 +55,7 @@ export default async function ReturnDetailPage({ params }: { params: Promise<{ i
         >
           <div className="flex items-center gap-[var(--spacing-3)]">
             <ReturnStatusBadge status={ret.status} />
-            <span className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
+            <span className="text-xs text-[var(--color-earth-500)]">
               Requested{' '}
               {new Date(ret.created_at).toLocaleString('en-IN', {
                 day: '2-digit',
@@ -71,7 +71,7 @@ export default async function ReturnDetailPage({ params }: { params: Promise<{ i
             {order && (
               <Link
                 href={`/admin/orders/${order.id}`}
-                className="text-[var(--font-size-sm)] font-semibold text-[var(--color-brand-primary)] hover:underline"
+                className="text-sm font-semibold text-[var(--color-brand-primary)] hover:underline"
               >
                 View order
               </Link>
@@ -82,24 +82,24 @@ export default async function ReturnDetailPage({ params }: { params: Promise<{ i
         <div className={`${card} grid grid-cols-1 sm:grid-cols-2 gap-[var(--spacing-4)]`}>
           <div>
             <p className={label}>Customer</p>
-            <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)]">
+            <p className="text-sm font-semibold text-[var(--color-earth-900)]">
               {order?.customer_name ?? '—'}
             </p>
-            <p className="text-[var(--font-size-sm)] text-[var(--color-earth-600)]">
+            <p className="text-sm text-[var(--color-earth-600)]">
               {order?.phone}
               {order?.email ? ` · ${order.email}` : ''}
             </p>
           </div>
           <div>
             <p className={label}>Reason</p>
-            <p className="text-[var(--font-size-sm)] capitalize text-[var(--color-earth-800)]">
+            <p className="text-sm capitalize text-[var(--color-earth-800)]">
               {ret.reason.replace(/_/g, ' ')}
             </p>
           </div>
           <div className="sm:col-span-2">
             <p className={label}>Items to return</p>
             {items.map((ri) => (
-              <p key={ri.id} className="text-[var(--font-size-sm)] text-[var(--color-earth-800)]">
+              <p key={ri.id} className="text-sm text-[var(--color-earth-800)]">
                 {ri.order_items?.snapshot?.name ?? 'Item'}
                 {ri.order_items?.snapshot?.variant_name
                   ? ` (${ri.order_items.snapshot.variant_name})`
@@ -111,7 +111,7 @@ export default async function ReturnDetailPage({ params }: { params: Promise<{ i
           {ret.description && (
             <div className="sm:col-span-2">
               <p className={label}>Customer’s details</p>
-              <p className="text-[var(--font-size-sm)] text-[var(--color-earth-800)] whitespace-pre-wrap">
+              <p className="text-sm text-[var(--color-earth-800)] whitespace-pre-wrap">
                 {ret.description}
               </p>
             </div>
@@ -119,7 +119,7 @@ export default async function ReturnDetailPage({ params }: { params: Promise<{ i
           {ret.admin_notes && (
             <div className="sm:col-span-2">
               <p className={label}>Staff notes</p>
-              <p className="text-[var(--font-size-sm)] text-[var(--color-earth-800)] whitespace-pre-wrap">
+              <p className="text-sm text-[var(--color-earth-800)] whitespace-pre-wrap">
                 {ret.admin_notes}
               </p>
             </div>
@@ -129,7 +129,7 @@ export default async function ReturnDetailPage({ params }: { params: Promise<{ i
         <div className={card}>
           <h2 className="heading-6 mb-[var(--spacing-3)]">Customer photos</h2>
           {photos.length === 0 ? (
-            <p className="text-[var(--font-size-sm)] text-[var(--color-earth-500)]">
+            <p className="text-sm text-[var(--color-earth-500)]">
               The customer did not attach any photos.
             </p>
           ) : (

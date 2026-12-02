@@ -44,7 +44,7 @@ function paymentBadge(status: string) {
   };
   return (
     <span
-      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
       style={{ color: cfg.color, background: cfg.bg }}
     >
       {cfg.label}
@@ -101,12 +101,12 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
           <p className="text-[var(--font-size-base)] font-semibold text-[var(--color-earth-600)] mb-2">
             Order not found
           </p>
-          <p className="text-[var(--font-size-sm)] mb-6">
+          <p className="text-sm mb-6">
             The order you&apos;re looking for doesn&apos;t exist or was removed.
           </p>
           <Link
             href="/admin/orders"
-            className="text-[var(--font-size-sm)] font-semibold text-[var(--color-brand-primary)] hover:underline"
+            className="text-sm font-semibold text-[var(--color-brand-primary)] hover:underline"
           >
             ← Back to Orders
           </Link>
@@ -157,7 +157,7 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
           <section>
             <h2 className="heading-5 mb-[var(--spacing-3)]">Items</h2>
             <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-              <table className="w-full text-[var(--font-size-sm)]">
+              <table className="w-full text-sm">
                 <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
                   <tr>
                     <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -200,7 +200,7 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
                                 {snap.name ?? '—'}
                               </p>
                               {snap.sku && (
-                                <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)]">
+                                <p className="text-xs text-[var(--color-earth-400)]">
                                   SKU: {snap.sku}
                                 </p>
                               )}
@@ -249,7 +249,7 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
             <h2 className="heading-5 mb-[var(--spacing-3)]">Status History</h2>
             <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-[var(--spacing-5)]">
               {history.length === 0 ? (
-                <p className="text-[var(--font-size-sm)] text-[var(--color-earth-400)]">
+                <p className="text-sm text-[var(--color-earth-400)]">
                   No status history available.
                 </p>
               ) : (
@@ -266,7 +266,7 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
                       />
                       <div className="flex flex-wrap items-center gap-[var(--spacing-2)] mb-1">
                         {entry.order_item_id && (
-                          <span className="text-[var(--font-size-xs)] font-semibold text-[var(--color-earth-700)]">
+                          <span className="text-xs font-semibold text-[var(--color-earth-700)]">
                             {parseSnapshot(
                               items.find((i) => i.id === entry.order_item_id)?.snapshot ?? null
                             ).name ?? 'Item'}
@@ -275,7 +275,7 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
                         )}
                         <OrderStatusBadge status={entry.new_status} />
                         {entry.previous_status && (
-                          <span className="text-[var(--font-size-xs)] text-[var(--color-earth-400)]">
+                          <span className="text-xs text-[var(--color-earth-400)]">
                             from{' '}
                             <span className="font-medium">
                               {entry.previous_status.replace(/_/g, ' ')}
@@ -284,11 +284,9 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
                         )}
                       </div>
                       {entry.notes && (
-                        <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mb-1">
-                          {entry.notes}
-                        </p>
+                        <p className="text-xs text-[var(--color-earth-500)] mb-1">{entry.notes}</p>
                       )}
-                      <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)]">
+                      <p className="text-xs text-[var(--color-earth-400)]">
                         {new Date(entry.created_at).toLocaleString('en-IN', {
                           day: '2-digit',
                           month: 'short',
@@ -321,26 +319,20 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
           {/* Customer info */}
           <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-[var(--spacing-5)]">
             <h3 className="heading-6 mb-[var(--spacing-4)]">Customer</h3>
-            <dl className="flex flex-col gap-[var(--spacing-2)] text-[var(--font-size-sm)]">
+            <dl className="flex flex-col gap-[var(--spacing-2)] text-sm">
               <div>
-                <dt className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] mb-0.5">
-                  Name
-                </dt>
+                <dt className="text-xs text-[var(--color-earth-400)] mb-0.5">Name</dt>
                 <dd className="font-semibold text-[var(--color-earth-900)]">
                   {order.customer_name}
                 </dd>
               </div>
               <div>
-                <dt className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] mb-0.5">
-                  Phone
-                </dt>
+                <dt className="text-xs text-[var(--color-earth-400)] mb-0.5">Phone</dt>
                 <dd className="text-[var(--color-earth-700)]">{order.phone}</dd>
               </div>
               {order.email && (
                 <div>
-                  <dt className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] mb-0.5">
-                    Email
-                  </dt>
+                  <dt className="text-xs text-[var(--color-earth-400)] mb-0.5">Email</dt>
                   <dd className="text-[var(--color-earth-700)] break-all">{order.email}</dd>
                 </div>
               )}
@@ -351,7 +343,7 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
           {(order.address_line1 || order.city) && (
             <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-[var(--spacing-5)]">
               <h3 className="heading-6 mb-[var(--spacing-3)]">Shipping Address</h3>
-              <address className="text-[var(--font-size-sm)] text-[var(--color-earth-700)] not-italic leading-relaxed">
+              <address className="text-sm text-[var(--color-earth-700)] not-italic leading-relaxed">
                 {order.address_line1 && <p>{order.address_line1}</p>}
                 {order.address_line2 && <p>{order.address_line2}</p>}
                 {(order.city || order.state) && (
@@ -369,23 +361,15 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
               <h3 className="heading-6 mb-[var(--spacing-3)]">Notes</h3>
               {order.notes && (
                 <div className="mb-[var(--spacing-3)]">
-                  <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] mb-1">
-                    Customer note
-                  </p>
-                  <p className="text-[var(--font-size-sm)] text-[var(--color-earth-700)]">
-                    {order.notes}
-                  </p>
+                  <p className="text-xs text-[var(--color-earth-400)] mb-1">Customer note</p>
+                  <p className="text-sm text-[var(--color-earth-700)]">{order.notes}</p>
                 </div>
               )}
               {(order.customization || order.customization_photos?.length > 0) && (
                 <div>
-                  <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] mb-1">
-                    Customization
-                  </p>
+                  <p className="text-xs text-[var(--color-earth-400)] mb-1">Customization</p>
                   {order.customization && (
-                    <p className="text-[var(--font-size-sm)] text-[var(--color-earth-700)]">
-                      {order.customization}
-                    </p>
+                    <p className="text-sm text-[var(--color-earth-700)]">{order.customization}</p>
                   )}
                   <CustomerPhotos paths={order.customization_photos} />
                 </div>

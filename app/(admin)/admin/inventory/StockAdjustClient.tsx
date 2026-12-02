@@ -39,7 +39,7 @@ export function StockAdjustClient({
         onClick={() => setOpen(true)}
         className={
           'inline-flex items-center gap-1 px-[var(--spacing-3)] py-[var(--spacing-1)] ' +
-          'rounded-[var(--radius-sm)] text-[var(--font-size-xs)] font-semibold ' +
+          'rounded-[var(--radius-sm)] text-xs font-semibold ' +
           'border border-[var(--color-earth-200)] text-[var(--color-earth-700)] ' +
           'bg-white hover:border-[var(--color-brand-primary)] ' +
           'hover:text-[var(--color-brand-primary)] ' +

@@ -461,7 +461,7 @@ function ProductRow({
           </div>
           <Link
             href={viewAllHref}
-            className="hidden sm:inline-flex items-center gap-[var(--spacing-1)] text-[var(--font-size-sm)] font-semibold text-[var(--color-brand-primary)] hover:underline"
+            className="hidden sm:inline-flex items-center gap-[var(--spacing-1)] text-sm font-semibold text-[var(--color-brand-primary)] hover:underline"
           >
             View all
             <svg
@@ -486,7 +486,7 @@ function ProductRow({
         <div className="mt-[var(--spacing-8)] text-center sm:hidden">
           <Link
             href={viewAllHref}
-            className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-6)] py-[var(--spacing-3)] rounded-[var(--radius-button)] border border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] font-semibold hover:bg-[var(--color-earth-50)] transition-colors text-[var(--font-size-sm)]"
+            className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-6)] py-[var(--spacing-3)] rounded-[var(--radius-button)] border border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] font-semibold hover:bg-[var(--color-earth-50)] transition-colors text-sm"
           >
             View all
           </Link>
@@ -682,7 +682,7 @@ function CraftsmanshipSection() {
               },
             ].map((step) => (
               <div key={step.n} className="flex gap-[var(--spacing-4)]">
-                <span className="text-[var(--font-size-2xl)] font-bold text-[var(--color-earth-200)] shrink-0 font-serif leading-none">
+                <span className="text-2xl font-bold text-[var(--color-earth-200)] shrink-0 font-serif leading-none">
                   {step.n}
                 </span>
                 <div>
@@ -696,7 +696,7 @@ function CraftsmanshipSection() {
           </div>
           <Link
             href="/craft"
-            className="mt-[var(--spacing-8)] inline-flex items-center gap-[var(--spacing-2)] text-[var(--font-size-sm)] font-semibold text-[var(--color-brand-primary)] hover:underline"
+            className="mt-[var(--spacing-8)] inline-flex items-center gap-[var(--spacing-2)] text-sm font-semibold text-[var(--color-brand-primary)] hover:underline"
           >
             Read the full story →
           </Link>
@@ -728,7 +728,7 @@ function CraftsmanshipSection() {
               </svg>
             </div>
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-[var(--spacing-4)] text-center p-[var(--spacing-8)]">
-              <p className="text-[var(--font-size-5xl)] opacity-30">🏺</p>
+              <p className="text-5xl opacity-30">🏺</p>
               <p className="heading-5 text-[var(--color-earth-600)]">Art from the Earth</p>
             </div>
           </div>

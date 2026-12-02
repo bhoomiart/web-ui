@@ -56,7 +56,7 @@ export function BreadcrumbNav({ items, className = '' }: BreadcrumbNavProps) {
           className={[
             'flex flex-wrap items-center gap-[var(--spacing-1)]',
             'list-none m-0 p-0',
-            'text-[var(--font-size-sm)]',
+            'text-sm',
           ].join(' ')}
           role="list"
         >

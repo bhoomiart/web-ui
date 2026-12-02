@@ -42,10 +42,7 @@ export function LoginForm() {
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-[var(--spacing-5)]">
       <div className="flex flex-col gap-[var(--spacing-1-5)]">
-        <label
-          htmlFor="email"
-          className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)]"
-        >
+        <label htmlFor="email" className="text-sm font-semibold text-[var(--color-earth-700)]">
           Email address
         </label>
         <input
@@ -55,15 +52,12 @@ export function LoginForm() {
           required
           autoComplete="email"
           placeholder="admin@example.com"
-          className="w-full px-[var(--spacing-3)] py-[var(--spacing-2-5)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] text-[var(--color-earth-900)] placeholder:text-[var(--color-earth-300)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary)] focus:border-transparent transition-shadow"
+          className="w-full px-[var(--spacing-3)] py-[var(--spacing-2-5)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] text-sm text-[var(--color-earth-900)] placeholder:text-[var(--color-earth-300)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary)] focus:border-transparent transition-shadow"
         />
       </div>
 
       <div className="flex flex-col gap-[var(--spacing-1-5)]">
-        <label
-          htmlFor="password"
-          className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)]"
-        >
+        <label htmlFor="password" className="text-sm font-semibold text-[var(--color-earth-700)]">
           Password
         </label>
         <input
@@ -73,7 +67,7 @@ export function LoginForm() {
           required
           autoComplete="current-password"
           placeholder="••••••••"
-          className="w-full px-[var(--spacing-3)] py-[var(--spacing-2-5)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] text-[var(--color-earth-900)] placeholder:text-[var(--color-earth-300)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary)] focus:border-transparent transition-shadow"
+          className="w-full px-[var(--spacing-3)] py-[var(--spacing-2-5)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] text-sm text-[var(--color-earth-900)] placeholder:text-[var(--color-earth-300)] bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-primary)] focus:border-transparent transition-shadow"
         />
       </div>
 
@@ -82,7 +76,7 @@ export function LoginForm() {
           role="alert"
           className="px-[var(--spacing-3)] py-[var(--spacing-2-5)] rounded-[var(--radius-md)] bg-[var(--color-error-light)] border border-[var(--color-error)]/20"
         >
-          <p className="text-[var(--font-size-sm)] text-[var(--color-error)]">{error}</p>
+          <p className="text-sm text-[var(--color-error)]">{error}</p>
         </div>
       )}
 
@@ -90,7 +84,7 @@ export function LoginForm() {
         type="submit"
         disabled={pending}
         aria-busy={pending}
-        className="w-full flex items-center justify-center gap-[var(--spacing-2)] px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] focus-visible:ring-offset-2"
+        className="w-full flex items-center justify-center gap-[var(--spacing-2)] px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] focus-visible:ring-offset-2"
       >
         {pending ? (
           <>

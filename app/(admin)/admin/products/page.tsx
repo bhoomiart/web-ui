@@ -36,7 +36,7 @@ function statusBadge(status: string) {
   };
   return (
     <span
-      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
       style={{ color: cfg.color, background: cfg.bg }}
     >
       {cfg.label}
@@ -69,7 +69,7 @@ function availabilityBadge(type: string) {
   };
   return (
     <span
-      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
       style={{ color: cfg.color, background: cfg.bg }}
     >
       {cfg.label}
@@ -125,7 +125,7 @@ export default async function ProductsPage({
         action={
           <Link
             href="/admin/products/new"
-            className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold shadow-[var(--shadow-button)] hover:bg-[var(--color-earth-700)] transition-colors"
+            className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold shadow-[var(--shadow-button)] hover:bg-[var(--color-earth-700)] transition-colors"
           >
             + Add Product
           </Link>
@@ -140,7 +140,7 @@ export default async function ProductsPage({
             <Link
               key={tab.key}
               href={tab.key === 'all' ? '/admin/products' : `/admin/products?status=${tab.key}`}
-              className={`px-[var(--spacing-4)] py-[var(--spacing-2)] text-[var(--font-size-sm)] font-semibold border-b-2 transition-colors -mb-px ${
+              className={`px-[var(--spacing-4)] py-[var(--spacing-2)] text-sm font-semibold border-b-2 transition-colors -mb-px ${
                 active
                   ? 'border-[var(--color-brand-primary)] text-[var(--color-brand-primary)]'
                   : 'border-transparent text-[var(--color-earth-500)] hover:text-[var(--color-earth-800)]'
@@ -167,17 +167,17 @@ export default async function ProductsPage({
               d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"
             />
           </svg>
-          <p className="text-[var(--font-size-sm)]">No products found.</p>
+          <p className="text-sm">No products found.</p>
           <Link
             href="/admin/products/new"
-            className="mt-3 text-[var(--font-size-sm)] font-semibold text-[var(--color-brand-primary)] hover:underline"
+            className="mt-3 text-sm font-semibold text-[var(--color-brand-primary)] hover:underline"
           >
             Add your first product →
           </Link>
         </div>
       ) : (
         <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-          <table className="w-full text-[var(--font-size-sm)]">
+          <table className="w-full text-sm">
             <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
               <tr>
                 <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)] w-14">
@@ -261,7 +261,7 @@ export default async function ProductsPage({
                   <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-right">
                     <Link
                       href={`/admin/products/${product.id}/edit`}
-                      className="text-[var(--color-brand-primary)] hover:underline font-medium text-[var(--font-size-xs)]"
+                      className="text-[var(--color-brand-primary)] hover:underline font-medium text-xs"
                     >
                       Edit
                     </Link>

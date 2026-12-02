@@ -181,7 +181,7 @@ export function ReviewOrderClient() {
           {(blockingItems.length > 0 || adjustedItems.length > 0) && (
             <div
               role="alert"
-              className="rounded-[var(--radius-lg)] border border-[var(--color-warning)] bg-[var(--color-warning-light)] p-[var(--spacing-4)] text-[var(--font-size-sm)]"
+              className="rounded-[var(--radius-lg)] border border-[var(--color-warning)] bg-[var(--color-warning-light)] p-[var(--spacing-4)] text-sm"
               style={{ color: 'var(--color-warning-dark)' }}
             >
               {blockingItems.length > 0 ? (
@@ -210,7 +210,7 @@ export function ReviewOrderClient() {
               <h2 className="heading-5">
                 Your Items
                 {syncing && (
-                  <span className="ml-[var(--spacing-2)] inline-flex items-center gap-1 text-[var(--font-size-xs)] font-normal text-[var(--color-earth-500)]">
+                  <span className="ml-[var(--spacing-2)] inline-flex items-center gap-1 text-xs font-normal text-[var(--color-earth-500)]">
                     <span
                       aria-hidden="true"
                       className="w-3 h-3 rounded-full border-2 border-[var(--color-earth-200)] border-t-[var(--color-brand-primary)] animate-spin"
@@ -221,7 +221,7 @@ export function ReviewOrderClient() {
               </h2>
               <Link
                 href="/shop"
-                className="text-[var(--font-size-sm)] text-[var(--color-brand-primary)] hover:underline"
+                className="text-sm text-[var(--color-brand-primary)] hover:underline"
               >
                 Continue shopping
               </Link>
@@ -273,7 +273,7 @@ export function ReviewOrderClient() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-[var(--spacing-2)]">
                         <div>
-                          <p className="font-semibold text-[var(--color-earth-900)] text-[var(--font-size-sm)] leading-snug">
+                          <p className="font-semibold text-[var(--color-earth-900)] text-sm leading-snug">
                             <Link
                               href={`/product/${item.slug}`}
                               className="hover:text-[var(--color-brand-primary)] hover:underline transition-colors"
@@ -282,12 +282,12 @@ export function ReviewOrderClient() {
                             </Link>
                           </p>
                           {item.variantName && (
-                            <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mt-0.5">
+                            <p className="text-xs text-[var(--color-earth-500)] mt-0.5">
                               {item.variantName}
                             </p>
                           )}
                         </div>
-                        <p className="font-semibold text-[var(--color-earth-900)] text-[var(--font-size-sm)] whitespace-nowrap flex-shrink-0">
+                        <p className="font-semibold text-[var(--color-earth-900)] text-sm whitespace-nowrap flex-shrink-0">
                           {isBlocked ? (
                             <span className="text-[var(--color-error)]">Unavailable</span>
                           ) : (
@@ -297,12 +297,12 @@ export function ReviewOrderClient() {
                       </div>
 
                       <div className="flex items-center gap-[var(--spacing-3)] mt-[var(--spacing-1-5)]">
-                        <span className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
+                        <span className="text-xs text-[var(--color-earth-500)]">
                           Qty: {item.quantity} × {fmt(item.price)}
                         </span>
                         {isAdjusted && item.message && (
                           <span
-                            className="text-[var(--font-size-xs)] font-semibold"
+                            className="text-xs font-semibold"
                             style={{ color: 'var(--color-warning-dark)' }}
                           >
                             {item.message}
@@ -310,7 +310,7 @@ export function ReviewOrderClient() {
                         )}
                         {item.status === 'low_stock' && item.availableQty != null && (
                           <span
-                            className="text-[var(--font-size-xs)] font-semibold"
+                            className="text-xs font-semibold"
                             style={{ color: 'var(--color-warning-dark)' }}
                           >
                             Only {item.availableQty} left
@@ -328,7 +328,7 @@ export function ReviewOrderClient() {
           <div className="rounded-[var(--radius-xl)] border border-[var(--color-earth-200)] bg-white p-[var(--spacing-5)] shadow-[var(--shadow-card)]">
             <label
               htmlFor="order-note"
-              className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]"
+              className="block text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]"
             >
               Add a note (optional)
             </label>
@@ -341,7 +341,7 @@ export function ReviewOrderClient() {
               placeholder="Any special requests, customisation details, or questions for Bhoomi Art…"
               className="w-full px-[var(--spacing-4)] py-[var(--spacing-2-5)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] bg-white text-[var(--font-size-base)] text-[var(--color-earth-900)] placeholder:text-[var(--color-earth-400)] focus:outline-none focus:ring-2 focus:border-[var(--color-brand-primary)] focus:ring-[var(--color-brand-primary)]/20 resize-none"
             />
-            <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] mt-1 text-right">
+            <p className="text-xs text-[var(--color-earth-400)] mt-1 text-right">
               {note.length}/500
             </p>
           </div>
@@ -352,7 +352,7 @@ export function ReviewOrderClient() {
           <div className="rounded-[var(--radius-xl)] border border-[var(--color-earth-200)] bg-white p-[var(--spacing-5)] shadow-[var(--shadow-card)]">
             <h2 className="heading-5 mb-[var(--spacing-4)]">Order Summary</h2>
 
-            <dl className="flex flex-col gap-[var(--spacing-2)] text-[var(--font-size-sm)] mb-[var(--spacing-4)]">
+            <dl className="flex flex-col gap-[var(--spacing-2)] text-sm mb-[var(--spacing-4)]">
               {purchasableItems.map((item) => (
                 <div key={item.key} className="flex justify-between gap-2">
                   <dt className="text-[var(--color-earth-600)] truncate">
@@ -376,23 +376,20 @@ export function ReviewOrderClient() {
             </dl>
 
             <div className="border-t border-[var(--color-earth-100)] pt-[var(--spacing-3)] flex justify-between items-center">
-              <span className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)]">
+              <span className="text-sm font-semibold text-[var(--color-earth-700)]">
                 Estimated Total
               </span>
-              <span
-                className="text-[var(--font-size-xl)] font-bold"
-                style={{ color: 'var(--color-brand-primary)' }}
-              >
+              <span className="text-xl font-bold" style={{ color: 'var(--color-brand-primary)' }}>
                 {fmt(subtotal)}
               </span>
             </div>
-            <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] mt-1">
+            <p className="text-xs text-[var(--color-earth-400)] mt-1">
               Delivery charges confirmed separately via WhatsApp.
             </p>
           </div>
 
           {/* Disclaimer */}
-          <div className="rounded-[var(--radius-lg)] bg-[var(--color-earth-50)] border border-[var(--color-earth-200)] p-[var(--spacing-4)] text-[var(--font-size-xs)] text-[var(--color-earth-600)] leading-relaxed">
+          <div className="rounded-[var(--radius-lg)] bg-[var(--color-earth-50)] border border-[var(--color-earth-200)] p-[var(--spacing-4)] text-xs text-[var(--color-earth-600)] leading-relaxed">
             <strong className="font-semibold text-[var(--color-earth-800)]">
               Your order is not confirmed yet.
             </strong>{' '}
@@ -401,7 +398,7 @@ export function ReviewOrderClient() {
           </div>
 
           {validationError && (
-            <p role="alert" className="text-[var(--font-size-sm)] text-[var(--color-error)]">
+            <p role="alert" className="text-sm text-[var(--color-error)]">
               {validationError}
             </p>
           )}
@@ -446,7 +443,7 @@ export function ReviewOrderClient() {
           </button>
 
           {/* Fallback contact link */}
-          <p className="text-center text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
+          <p className="text-center text-xs text-[var(--color-earth-500)]">
             Can&apos;t open WhatsApp?{' '}
             <Link href="/contact" className="text-[var(--color-brand-primary)] hover:underline">
               Contact us here

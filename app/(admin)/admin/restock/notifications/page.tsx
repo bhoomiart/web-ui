@@ -42,7 +42,7 @@ export default async function PendingNotificationsPage() {
         action={
           <Link
             href="/admin/restock/history"
-            className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] text-[var(--font-size-sm)] font-semibold hover:bg-[var(--color-earth-50)] transition-colors"
+            className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] text-sm font-semibold hover:bg-[var(--color-earth-50)] transition-colors"
           >
             View History
           </Link>
@@ -50,7 +50,7 @@ export default async function PendingNotificationsPage() {
       />
 
       <div
-        className="mb-[var(--spacing-5)] px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-info-light)] text-[var(--font-size-sm)]"
+        className="mb-[var(--spacing-5)] px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-info-light)] text-sm"
         style={{ color: 'var(--color-info)' }}
       >
         <strong>How this works:</strong> Click <em>Open WhatsApp</em> to send the message manually,
@@ -101,12 +101,12 @@ async function NotificationsContent() {
             d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
           />
         </svg>
-        <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)]">
+        <p className="text-sm font-semibold text-[var(--color-earth-700)]">
           No pending notifications — all subscribers have been contacted.
         </p>
         <Link
           href="/admin/restock/history"
-          className="mt-3 text-[var(--font-size-sm)] text-[var(--color-brand-primary)] hover:underline font-semibold"
+          className="mt-3 text-sm text-[var(--color-brand-primary)] hover:underline font-semibold"
         >
           View notification history →
         </Link>
@@ -137,12 +137,12 @@ async function NotificationsContent() {
             <div className="px-[var(--spacing-5)] py-[var(--spacing-4)] bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)] flex items-center justify-between gap-[var(--spacing-4)]">
               <div>
                 <p className="font-semibold text-[var(--color-earth-900)]">{productName}</p>
-                <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
+                <p className="text-xs text-[var(--color-earth-500)]">
                   {subs.length} subscriber{subs.length !== 1 ? 's' : ''} waiting
                 </p>
               </div>
               <span
-                className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-bold"
+                className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-bold"
                 style={{ color: 'var(--color-error)', background: 'var(--color-error-light)' }}
               >
                 Out of Stock
@@ -150,7 +150,7 @@ async function NotificationsContent() {
             </div>
 
             {/* Subscriber rows */}
-            <table className="w-full text-[var(--font-size-sm)]">
+            <table className="w-full text-sm">
               <thead className="border-b border-[var(--color-earth-100)]">
                 <tr>
                   <th className="text-left px-[var(--spacing-5)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -176,9 +176,7 @@ async function NotificationsContent() {
                           {sub.phone ?? '—'}
                         </div>
                         {sub.email && (
-                          <div className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
-                            {sub.email}
-                          </div>
+                          <div className="text-xs text-[var(--color-earth-500)]">{sub.email}</div>
                         )}
                       </td>
                       <td className="px-[var(--spacing-5)] py-[var(--spacing-3)] text-[var(--color-earth-500)] hidden md:table-cell capitalize">

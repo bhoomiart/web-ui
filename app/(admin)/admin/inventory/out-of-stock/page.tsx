@@ -29,7 +29,7 @@ export default async function OutOfStockPage() {
         action={
           <Link
             href="/admin/restock/notifications"
-            className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold shadow-[var(--shadow-button)] hover:bg-[var(--color-earth-700)] transition-colors"
+            className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold shadow-[var(--shadow-button)] hover:bg-[var(--color-earth-700)] transition-colors"
           >
             Manage Notifications
           </Link>
@@ -90,12 +90,12 @@ async function OutOfStockContent() {
             d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
           />
         </svg>
-        <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)]">
+        <p className="text-sm font-semibold text-[var(--color-earth-700)]">
           No products are out of stock.
         </p>
         <Link
           href="/admin/inventory"
-          className="mt-3 text-[var(--font-size-sm)] text-[var(--color-brand-primary)] hover:underline font-semibold"
+          className="mt-3 text-sm text-[var(--color-brand-primary)] hover:underline font-semibold"
         >
           ← Back to Inventory
         </Link>
@@ -106,14 +106,11 @@ async function OutOfStockContent() {
   return (
     <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
       <div className="px-[var(--spacing-4)] py-[var(--spacing-3)] bg-[var(--color-error-light)] border-b border-[var(--color-error)]">
-        <p
-          className="text-[var(--font-size-sm)] font-semibold"
-          style={{ color: 'var(--color-error)' }}
-        >
+        <p className="text-sm font-semibold" style={{ color: 'var(--color-error)' }}>
           {filtered.length} product{filtered.length !== 1 ? 's' : ''} out of stock
         </p>
       </div>
-      <table className="w-full text-[var(--font-size-sm)]">
+      <table className="w-full text-sm">
         <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
           <tr>
             <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -138,7 +135,7 @@ async function OutOfStockContent() {
                     {row.products?.name ?? '—'}
                   </span>
                   <span
-                    className="ml-[var(--spacing-2)] inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-bold"
+                    className="ml-[var(--spacing-2)] inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-bold"
                     style={{ color: 'var(--color-error)', background: 'var(--color-error-light)' }}
                   >
                     0

@@ -66,7 +66,7 @@ function Field({
     <div>
       <label
         htmlFor={htmlFor}
-        className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
+        className="block text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
       >
         {label}{' '}
         {required && (
@@ -77,11 +77,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p
-          id={`${htmlFor}-error`}
-          className="mt-1 text-[var(--font-size-xs)] text-[var(--color-error)]"
-          role="alert"
-        >
+        <p id={`${htmlFor}-error`} className="mt-1 text-xs text-[var(--color-error)]" role="alert">
           {error}
         </p>
       )}
@@ -462,7 +458,7 @@ export function CheckoutPageClient({
                 {blocking.length > 0 && (
                   <div
                     role="alert"
-                    className="rounded-[var(--radius-lg)] border border-[var(--color-error)] bg-[var(--color-error-light)] p-[var(--spacing-4)] text-[var(--font-size-sm)] text-[var(--color-error-dark)]"
+                    className="rounded-[var(--radius-lg)] border border-[var(--color-error)] bg-[var(--color-error-light)] p-[var(--spacing-4)] text-sm text-[var(--color-error-dark)]"
                   >
                     <p className="font-semibold">
                       {blocking.length === 1
@@ -537,7 +533,7 @@ export function CheckoutPageClient({
                   <h2 className="heading-5 mb-[var(--spacing-5)]">Delivery Address</h2>
                   {signedIn && addresses.length > 0 && (
                     <fieldset className="mb-[var(--spacing-5)] flex flex-col gap-[var(--spacing-2)]">
-                      <legend className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
+                      <legend className="text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
                         Saved addresses
                       </legend>
                       {addresses.map((a) => (
@@ -556,7 +552,7 @@ export function CheckoutPageClient({
                             onChange={() => pickAddress(a)}
                             className="mt-1"
                           />
-                          <span className="text-[var(--font-size-sm)] text-[var(--color-earth-700)] leading-relaxed">
+                          <span className="text-sm text-[var(--color-earth-700)] leading-relaxed">
                             <span className="font-semibold text-[var(--color-earth-900)]">
                               {a.full_name}
                               {a.label ? ` · ${a.label}` : ''}
@@ -570,7 +566,7 @@ export function CheckoutPageClient({
                         </label>
                       ))}
                       <label
-                        className={`flex items-center gap-[var(--spacing-3)] p-[var(--spacing-3)] rounded-[var(--radius-md)] border cursor-pointer text-[var(--font-size-sm)] ${
+                        className={`flex items-center gap-[var(--spacing-3)] p-[var(--spacing-3)] rounded-[var(--radius-md)] border cursor-pointer text-sm ${
                           selectedId === 'new'
                             ? 'border-[var(--color-brand-primary)] bg-[var(--color-earth-50)]'
                             : 'border-[var(--color-earth-200)]'
@@ -671,14 +667,14 @@ export function CheckoutPageClient({
                     </div>
                   )}
                   {signedIn && addresses.length > 0 && (
-                    <p className="mt-[var(--spacing-3)] text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
+                    <p className="mt-[var(--spacing-3)] text-xs text-[var(--color-earth-500)]">
                       <Link href="/account/addresses" className="underline">
                         Manage saved addresses
                       </Link>
                     </p>
                   )}
                   {signedIn && selectedId === 'new' && (
-                    <label className="mt-[var(--spacing-4)] flex items-center gap-[var(--spacing-2)] text-[var(--font-size-sm)] text-[var(--color-earth-700)]">
+                    <label className="mt-[var(--spacing-4)] flex items-center gap-[var(--spacing-2)] text-sm text-[var(--color-earth-700)]">
                       <input
                         type="checkbox"
                         checked={saveAddress}
@@ -747,7 +743,7 @@ export function CheckoutPageClient({
                 <button
                   type="button"
                   onClick={() => setCartOpen(true)}
-                  className="text-[var(--font-size-sm)] font-semibold text-[var(--color-brand-primary)] hover:underline focus-visible:outline-none focus-visible:underline"
+                  className="text-sm font-semibold text-[var(--color-brand-primary)] hover:underline focus-visible:outline-none focus-visible:underline"
                 >
                   Edit cart
                 </button>
@@ -780,19 +776,19 @@ export function CheckoutPageClient({
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)] truncate">
+                        <p className="text-sm font-semibold text-[var(--color-earth-900)] truncate">
                           {item.name}
                         </p>
                         {item.variantName && (
-                          <p className="text-[var(--font-size-xs)] text-[var(--color-earth-600)]">
+                          <p className="text-xs text-[var(--color-earth-600)]">
                             {item.variantName}
                           </p>
                         )}
-                        <p className="text-[var(--font-size-xs)] text-[var(--color-earth-600)]">
+                        <p className="text-xs text-[var(--color-earth-600)]">
                           Qty: {item.quantity} × {fmt(item.price)}
                         </p>
                         {bad && (
-                          <p className="text-[var(--font-size-xs)] font-semibold text-[var(--color-error)]">
+                          <p className="text-xs font-semibold text-[var(--color-error)]">
                             {item.status === 'out_of_stock'
                               ? 'Out of Stock'
                               : 'No longer available'}
@@ -801,14 +797,14 @@ export function CheckoutPageClient({
                         {(item.status === 'adjusted' || item.status === 'low_stock') &&
                           item.message && (
                             <p
-                              className="text-[var(--font-size-xs)] font-semibold"
+                              className="text-xs font-semibold"
                               style={{ color: 'var(--color-warning-dark)' }}
                             >
                               {item.message}
                             </p>
                           )}
                       </div>
-                      <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-800)] shrink-0">
+                      <p className="text-sm font-semibold text-[var(--color-earth-800)] shrink-0">
                         {bad ? '—' : fmt(item.price * item.quantity)}
                       </p>
                     </li>
@@ -816,7 +812,7 @@ export function CheckoutPageClient({
                 })}
               </ul>
 
-              <dl className="border-t border-[var(--color-earth-100)] pt-[var(--spacing-4)] text-[var(--font-size-sm)]">
+              <dl className="border-t border-[var(--color-earth-100)] pt-[var(--spacing-4)] text-sm">
                 <div className="flex justify-between mb-[var(--spacing-1)]">
                   <dt className="text-[var(--color-earth-600)]">Subtotal</dt>
                   <dd className="font-semibold text-[var(--color-earth-800)]">{fmt(subtotal)}</dd>
@@ -848,7 +844,7 @@ export function CheckoutPageClient({
                 {shippingKnown &&
                   totals!.freeShippingRemaining != null &&
                   totals!.freeShippingRemaining > 0 && (
-                    <p className="text-[var(--font-size-xs)] text-[var(--color-forest-500)] mb-[var(--spacing-1)]">
+                    <p className="text-xs text-[var(--color-forest-500)] mb-[var(--spacing-1)]">
                       Add {fmt(totals!.freeShippingRemaining)} more for free shipping.
                     </p>
                   )}
@@ -862,7 +858,7 @@ export function CheckoutPageClient({
               {serverError && (
                 <div
                   role="alert"
-                  className="mt-[var(--spacing-4)] px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-error-light)] text-[var(--color-error-dark)] text-[var(--font-size-sm)]"
+                  className="mt-[var(--spacing-4)] px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-error-light)] text-[var(--color-error-dark)] text-sm"
                 >
                   <p>{serverError.text}</p>
                   {serverError.cart && (
@@ -901,12 +897,12 @@ export function CheckoutPageClient({
                   )}
                 </button>
               ) : (
-                <p className="mt-[var(--spacing-5)] text-center text-[var(--font-size-sm)] text-[var(--color-earth-600)]">
+                <p className="mt-[var(--spacing-5)] text-center text-sm text-[var(--color-earth-600)]">
                   {signedIn ? 'Loading your saved cart…' : 'Sign in to place your order.'}
                 </p>
               )}
 
-              <p className="mt-[var(--spacing-3)] text-center text-[var(--font-size-xs)] text-[var(--color-earth-600)]">
+              <p className="mt-[var(--spacing-3)] text-center text-xs text-[var(--color-earth-600)]">
                 By placing your order you agree to our{' '}
                 <Link
                   href="/policies/returns"

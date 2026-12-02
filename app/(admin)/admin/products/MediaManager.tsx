@@ -138,12 +138,10 @@ export function MediaManager({ productId, media: initialMedia }: MediaManagerPro
             d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
           />
         </svg>
-        <p className="text-[var(--font-size-sm)] text-[var(--color-earth-500)]">
+        <p className="text-sm text-[var(--color-earth-500)]">
           {uploading ? 'Uploading…' : 'Click or drag images / videos here'}
         </p>
-        <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)]">
-          JPG, PNG, WebP, MP4 · Max 50MB
-        </p>
+        <p className="text-xs text-[var(--color-earth-400)]">JPG, PNG, WebP, MP4 · Max 50MB</p>
       </div>
 
       <input
@@ -163,7 +161,7 @@ export function MediaManager({ productId, media: initialMedia }: MediaManagerPro
           role="alert"
           className="mt-[var(--spacing-3)] px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-md)] bg-[var(--color-error-light)]"
         >
-          <p className="text-[var(--font-size-xs)] text-[var(--color-error)]">{error}</p>
+          <p className="text-xs text-[var(--color-error)]">{error}</p>
         </div>
       )}
 
@@ -234,7 +232,7 @@ export function MediaManager({ productId, media: initialMedia }: MediaManagerPro
       )}
 
       {media.length > 1 && (
-        <p className="mt-[var(--spacing-2)] text-[var(--font-size-xs)] text-[var(--color-earth-400)]">
+        <p className="mt-[var(--spacing-2)] text-xs text-[var(--color-earth-400)]">
           Drag to reorder. First image is the product thumbnail.
         </p>
       )}

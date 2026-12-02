@@ -77,7 +77,7 @@ export function NotifyActions({
   if (step === 'done') {
     return (
       <span
-        className="inline-flex items-center gap-1 text-[var(--font-size-xs)] font-semibold"
+        className="inline-flex items-center gap-1 text-xs font-semibold"
         style={{ color: 'var(--color-success)' }}
       >
         <svg
@@ -105,7 +105,7 @@ export function NotifyActions({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setStep('opened')}
-            className={`inline-flex items-center gap-1 px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-sm)] text-[var(--font-size-xs)] font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] ${
+            className={`inline-flex items-center gap-1 px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-sm)] text-xs font-semibold border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] ${
               step === 'opened'
                 ? 'border-[var(--color-success)] text-[var(--color-success)] bg-[var(--color-success-light)]'
                 : 'border-[var(--color-earth-200)] text-[var(--color-earth-700)] bg-white hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)]'
@@ -125,7 +125,7 @@ export function NotifyActions({
           <button
             type="button"
             onClick={handleMarkSent}
-            className="inline-flex items-center gap-1 px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-sm)] text-[var(--font-size-xs)] font-semibold bg-[var(--color-brand-primary)] text-white border border-[var(--color-brand-primary)] hover:bg-[var(--color-earth-700)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
+            className="inline-flex items-center gap-1 px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-sm)] text-xs font-semibold bg-[var(--color-brand-primary)] text-white border border-[var(--color-brand-primary)] hover:bg-[var(--color-earth-700)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
             aria-label={`Confirm notification sent for ${productName}`}
           >
             ✓ Mark Sent
@@ -133,13 +133,11 @@ export function NotifyActions({
         )}
 
         {step === 'loading' && (
-          <span className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">Saving…</span>
+          <span className="text-xs text-[var(--color-earth-500)]">Saving…</span>
         )}
       </div>
 
-      {step === 'error' && (
-        <span className="text-[var(--font-size-xs)] text-[var(--color-error)]">{errorMsg}</span>
-      )}
+      {step === 'error' && <span className="text-xs text-[var(--color-error)]">{errorMsg}</span>}
     </div>
   );
 }

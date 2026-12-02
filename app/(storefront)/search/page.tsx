@@ -77,7 +77,7 @@ export default async function SearchPage({
               <Link
                 key={suggestion}
                 href={`/search?q=${encodeURIComponent(suggestion)}`}
-                className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-full)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] text-[var(--color-earth-600)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors"
+                className="px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-full)] border border-[var(--color-earth-200)] text-sm text-[var(--color-earth-600)] hover:border-[var(--color-brand-primary)] hover:text-[var(--color-brand-primary)] transition-colors"
               >
                 {suggestion}
               </Link>
@@ -106,7 +106,7 @@ async function SearchResults({ query }: { query: string }) {
           <circle cx="11" cy="11" r="7" />
           <path strokeLinecap="round" d="M21 21l-4.35-4.35" />
         </svg>
-        <p className="text-[var(--font-size-lg)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
+        <p className="text-lg font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
           No results for &ldquo;{query}&rdquo;
         </p>
         <p className="body-small mb-[var(--spacing-6)]">
@@ -126,7 +126,7 @@ async function SearchResults({ query }: { query: string }) {
 
   return (
     <>
-      <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mb-[var(--spacing-4)]">
+      <p className="text-xs text-[var(--color-earth-500)] mb-[var(--spacing-4)]">
         {results.length} result{results.length !== 1 ? 's' : ''}
       </p>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-[var(--spacing-4)] md:gap-[var(--spacing-6)]">

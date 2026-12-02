@@ -128,22 +128,22 @@ export function OrderActionsPanel({
   }
 
   const inputClass =
-    'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-white text-[var(--font-size-sm)] text-[var(--color-earth-800)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]/20';
+    'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-white text-sm text-[var(--color-earth-800)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-1 focus:ring-[var(--color-brand-primary)]/20';
   const btnPrimary =
-    'flex items-center justify-center gap-[var(--spacing-1)] px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-xs)] font-semibold hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]';
+    'flex items-center justify-center gap-[var(--spacing-1)] px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-xs font-semibold hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]';
 
   return (
     <div className="flex flex-col gap-[var(--spacing-5)]">
       {/* Status update */}
       <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-[var(--spacing-5)]">
         <h3 className="heading-6 mb-[var(--spacing-1)]">Order Status</h3>
-        <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mb-[var(--spacing-4)]">
+        <p className="text-xs text-[var(--color-earth-500)] mb-[var(--spacing-4)]">
           Follows the items. Use the buttons here to move all items at once, or change one item in
           the table.
         </p>
 
         <div className="flex items-center justify-between mb-[var(--spacing-4)]">
-          <span className="text-[var(--font-size-sm)] text-[var(--color-earth-500)]">Current</span>
+          <span className="text-sm text-[var(--color-earth-500)]">Current</span>
           <OrderStatusBadge status={currentStatus} />
         </div>
 
@@ -189,7 +189,7 @@ export function OrderActionsPanel({
               <button
                 type="button"
                 onClick={() => openWhatsApp(selectedStatus)}
-                className="flex items-center justify-center gap-[var(--spacing-1)] px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-forest-500)] text-[var(--color-forest-500)] text-[var(--font-size-xs)] font-semibold hover:bg-[var(--color-forest-50)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-forest-500)]"
+                className="flex items-center justify-center gap-[var(--spacing-1)] px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-forest-500)] text-[var(--color-forest-500)] text-xs font-semibold hover:bg-[var(--color-forest-50)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-forest-500)]"
               >
                 <svg
                   aria-hidden="true"
@@ -204,25 +204,19 @@ export function OrderActionsPanel({
             )}
           </div>
         ) : (
-          <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)] italic">
+          <p className="text-xs text-[var(--color-earth-400)] italic">
             No item can be moved by hand right now. Returns and refunds are handled on their own
             pages.
           </p>
         )}
 
         {error && (
-          <p
-            role="alert"
-            className="mt-[var(--spacing-2)] text-[var(--font-size-xs)] text-[var(--color-error)]"
-          >
+          <p role="alert" className="mt-[var(--spacing-2)] text-xs text-[var(--color-error)]">
             {error}
           </p>
         )}
         {success && (
-          <p
-            role="status"
-            className="mt-[var(--spacing-2)] text-[var(--font-size-xs)] text-[var(--color-success)]"
-          >
+          <p role="status" className="mt-[var(--spacing-2)] text-xs text-[var(--color-success)]">
             {success}
           </p>
         )}
@@ -263,14 +257,14 @@ export function OrderActionsPanel({
       {/* WhatsApp contact */}
       <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-[var(--spacing-5)]">
         <h3 className="heading-6 mb-[var(--spacing-3)]">Contact Customer</h3>
-        <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
+        <p className="text-xs text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
           Opens WhatsApp with a pre-filled message.
         </p>
         <div className="flex flex-col gap-[var(--spacing-2)]">
           <button
             type="button"
             onClick={() => openWhatsApp()}
-            className="flex items-center gap-[var(--spacing-2)] px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-forest-400)] text-[var(--color-forest-500)] text-[var(--font-size-xs)] font-semibold hover:bg-[var(--color-forest-50)] transition-colors text-left"
+            className="flex items-center gap-[var(--spacing-2)] px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-forest-400)] text-[var(--color-forest-500)] text-xs font-semibold hover:bg-[var(--color-forest-50)] transition-colors text-left"
           >
             <svg
               aria-hidden="true"

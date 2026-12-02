@@ -75,7 +75,7 @@ export function RestockSubscribeForm({
         className="flex flex-col items-center justify-center gap-[var(--spacing-3)] p-[var(--spacing-6)] rounded-[var(--radius-xl)] text-center"
         style={{ background: 'var(--color-success-light)' }}
       >
-        <span className="text-[var(--font-size-3xl)]" aria-hidden="true">
+        <span className="text-3xl" aria-hidden="true">
           🔔
         </span>
         <p className="font-semibold text-[var(--color-success)]">{message}</p>
@@ -90,7 +90,7 @@ export function RestockSubscribeForm({
     >
       <div className="flex items-center gap-[var(--spacing-3)] mb-[var(--spacing-4)]">
         <span
-          className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-bold uppercase tracking-wider"
+          className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-full)] text-xs font-bold uppercase tracking-wider"
           style={{ color: 'var(--color-error)', background: 'var(--color-error-light)' }}
         >
           Out of Stock
@@ -100,7 +100,7 @@ export function RestockSubscribeForm({
       <p className="font-semibold text-[var(--color-earth-800)] mb-[var(--spacing-1)]">
         Notify Me When Available
       </p>
-      <p className="text-[var(--font-size-sm)] text-[var(--color-earth-500)] mb-[var(--spacing-5)]">
+      <p className="text-sm text-[var(--color-earth-500)] mb-[var(--spacing-5)]">
         Leave your WhatsApp number and we&apos;ll message you when &ldquo;{productName}&rdquo; is
         back in stock.
       </p>
@@ -109,7 +109,7 @@ export function RestockSubscribeForm({
         <div>
           <label
             htmlFor="restock-phone"
-            className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
+            className="block text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
           >
             WhatsApp Number{' '}
             <span aria-hidden="true" className="text-[var(--color-error)]">
@@ -133,7 +133,7 @@ export function RestockSubscribeForm({
         <div>
           <label
             htmlFor="restock-email"
-            className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
+            className="block text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-1-5)]"
           >
             Email (optional)
           </label>
@@ -149,11 +149,7 @@ export function RestockSubscribeForm({
         </div>
 
         {state === 'error' && (
-          <p
-            id="restock-error"
-            role="alert"
-            className="text-[var(--font-size-sm)] text-[var(--color-error)]"
-          >
+          <p id="restock-error" role="alert" className="text-sm text-[var(--color-error)]">
             {message}
           </p>
         )}
@@ -161,7 +157,7 @@ export function RestockSubscribeForm({
         <button
           type="submit"
           disabled={state === 'loading'}
-          className="w-full h-11 flex items-center justify-center gap-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white font-semibold text-[var(--font-size-sm)] hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] focus-visible:ring-offset-2"
+          className="w-full h-11 flex items-center justify-center gap-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white font-semibold text-sm hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] focus-visible:ring-offset-2"
         >
           {state === 'loading' ? (
             <span

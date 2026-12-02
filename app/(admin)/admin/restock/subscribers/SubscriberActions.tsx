@@ -56,7 +56,7 @@ export function SubscriberActions({
   }
 
   if (currentStatus === 'unsubscribed') {
-    return <span className="text-[var(--font-size-xs)] text-[var(--color-earth-400)]">—</span>;
+    return <span className="text-xs text-[var(--color-earth-400)]">—</span>;
   }
 
   return (
@@ -65,14 +65,12 @@ export function SubscriberActions({
         type="button"
         onClick={handleUnsubscribe}
         disabled={loading}
-        className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-sm)] text-[var(--font-size-xs)] font-semibold border border-[var(--color-earth-200)] text-[var(--color-earth-500)] bg-white hover:border-[var(--color-error)] hover:text-[var(--color-error)] transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
+        className="inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-sm)] text-xs font-semibold border border-[var(--color-earth-200)] text-[var(--color-earth-500)] bg-white hover:border-[var(--color-error)] hover:text-[var(--color-error)] transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
         aria-label={`Unsubscribe ${phone ?? ''} from ${productName}`}
       >
         {loading ? 'Saving…' : 'Unsubscribe'}
       </button>
-      {error && (
-        <span className="text-[var(--font-size-xs)] text-[var(--color-error)]">{error}</span>
-      )}
+      {error && <span className="text-xs text-[var(--color-error)]">{error}</span>}
     </div>
   );
 }

@@ -54,7 +54,7 @@ export default async function ReturnsPage({
           <AdminOnly>
             <Link
               href="/admin/orders/refunds"
-              className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] text-[var(--font-size-sm)] font-semibold hover:bg-[var(--color-earth-50)] transition-colors"
+              className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-brand-primary)] text-[var(--color-brand-primary)] text-sm font-semibold hover:bg-[var(--color-earth-50)] transition-colors"
             >
               View Refunds
             </Link>
@@ -70,7 +70,7 @@ export default async function ReturnsPage({
             <Link
               key={tab.key}
               href={`/admin/orders/returns?status=${tab.key}`}
-              className={`px-[var(--spacing-4)] py-[var(--spacing-2)] text-[var(--font-size-sm)] font-semibold border-b-2 transition-colors -mb-px ${
+              className={`px-[var(--spacing-4)] py-[var(--spacing-2)] text-sm font-semibold border-b-2 transition-colors -mb-px ${
                 active
                   ? 'border-[var(--color-brand-primary)] text-[var(--color-brand-primary)]'
                   : 'border-transparent text-[var(--color-earth-500)] hover:text-[var(--color-earth-800)]'
@@ -105,18 +105,18 @@ async function ReturnsContent({ statusFilter }: { statusFilter: StatusFilter }) 
   if (returns.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-[var(--color-earth-400)]">
-        <p className="text-[var(--font-size-sm)]">No return requests found.</p>
+        <p className="text-sm">No return requests found.</p>
       </div>
     );
   }
 
   return (
     <>
-      <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
+      <p className="text-xs text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
         {total} request{total !== 1 ? 's' : ''}
       </p>
       <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-        <table className="w-full text-[var(--font-size-sm)]">
+        <table className="w-full text-sm">
           <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
             <tr>
               <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -179,7 +179,7 @@ async function ReturnsContent({ statusFilter }: { statusFilter: StatusFilter }) 
                     ))}
                     <CustomerPhotos paths={r.photos} />
                     {r.description && (
-                      <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mt-1">
+                      <p className="text-xs text-[var(--color-earth-500)] mt-1">
                         “{r.description}”
                       </p>
                     )}
@@ -201,14 +201,14 @@ async function ReturnsContent({ statusFilter }: { statusFilter: StatusFilter }) 
                     <ReturnActions returnId={r.id} status={r.status} />
                     <Link
                       href={`/admin/orders/returns/${r.id}`}
-                      className="block text-[var(--font-size-xs)] font-semibold text-[var(--color-brand-primary)] hover:underline"
+                      className="block text-xs font-semibold text-[var(--color-brand-primary)] hover:underline"
                     >
                       View details
                     </Link>
                     {order && (
                       <Link
                         href={`/admin/orders/${order.id}`}
-                        className="text-[var(--font-size-xs)] font-semibold text-[var(--color-brand-primary)] hover:underline"
+                        className="text-xs font-semibold text-[var(--color-brand-primary)] hover:underline"
                       >
                         View Order
                       </Link>

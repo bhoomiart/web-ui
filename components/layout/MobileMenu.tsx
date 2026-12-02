@@ -139,7 +139,7 @@ export function MobileMenu({ id, open, onClose, currentPath }: MobileMenuProps) 
               className="w-8 h-8 object-contain"
             />
             <span
-              className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-800)]"
+              className="text-sm font-semibold text-[var(--color-earth-800)]"
               style={{ fontFamily: 'var(--font-playfair)' }}
             >
               Bhoomi Art
@@ -234,7 +234,7 @@ export function MobileMenu({ id, open, onClose, currentPath }: MobileMenuProps) 
                 'px-[var(--spacing-4)] py-[var(--spacing-3)]',
                 'rounded-[var(--radius-button)]',
                 'bg-[var(--color-forest-500)] text-white',
-                'text-[var(--font-size-sm)] font-semibold',
+                'text-sm font-semibold',
                 'transition-opacity duration-[var(--duration-fast)] hover:opacity-90',
                 'focus-visible:outline-none focus-visible:ring-2',
                 'focus-visible:ring-[var(--color-forest-500)]',

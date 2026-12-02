@@ -134,7 +134,7 @@ async function DashboardContent() {
               <h2 className="heading-5">Recent Orders</h2>
               <Link
                 href="/admin/orders"
-                className="text-[var(--font-size-xs)] font-semibold text-[var(--color-brand-primary)] hover:underline"
+                className="text-xs font-semibold text-[var(--color-brand-primary)] hover:underline"
               >
                 View all →
               </Link>
@@ -150,10 +150,10 @@ async function DashboardContent() {
                     className="flex items-center justify-between gap-[var(--spacing-3)] px-[var(--spacing-5)] py-[var(--spacing-3)] hover:bg-[var(--color-earth-50)] transition-colors duration-[var(--duration-fast)]"
                   >
                     <div className="min-w-0">
-                      <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)] truncate">
+                      <p className="text-sm font-semibold text-[var(--color-earth-900)] truncate">
                         {order.customer_name}
                       </p>
-                      <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
+                      <p className="text-xs text-[var(--color-earth-500)]">
                         #{order.order_number} · {(order.order_items as unknown[]).length} item
                         {(order.order_items as unknown[]).length !== 1 ? 's' : ''}
                       </p>
@@ -173,7 +173,7 @@ async function DashboardContent() {
               <h2 className="heading-5">Low Stock</h2>
               <Link
                 href="/admin/inventory/low-stock"
-                className="text-[var(--font-size-xs)] font-semibold text-[var(--color-brand-primary)] hover:underline"
+                className="text-xs font-semibold text-[var(--color-brand-primary)] hover:underline"
               >
                 View all →
               </Link>
@@ -190,18 +190,18 @@ async function DashboardContent() {
                       className="flex items-center justify-between gap-[var(--spacing-3)] px-[var(--spacing-5)] py-[var(--spacing-3)]"
                     >
                       <div className="min-w-0">
-                        <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-900)] truncate">
+                        <p className="text-sm font-semibold text-[var(--color-earth-900)] truncate">
                           {product?.name ?? 'Unknown'}
                         </p>
                         {product?.sku && (
-                          <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)]">
+                          <p className="text-xs text-[var(--color-earth-500)]">
                             SKU: {product.sku}
                           </p>
                         )}
                       </div>
                       <div className="shrink-0 text-right">
                         <span
-                          className="text-[var(--font-size-sm)] font-bold"
+                          className="text-sm font-bold"
                           style={{
                             color:
                               (item.available_stock ?? 0) <= 2
@@ -211,7 +211,7 @@ async function DashboardContent() {
                         >
                           {item.available_stock ?? 0}
                         </span>
-                        <p className="text-[var(--font-size-xs)] text-[var(--color-earth-400)]">
+                        <p className="text-xs text-[var(--color-earth-400)]">
                           / {item.low_stock_threshold}
                         </p>
                       </div>
@@ -238,10 +238,7 @@ function DashboardSkeleton() {
 function EmptySlot({ text, color }: { text: string; color?: string }) {
   return (
     <div className="flex items-center justify-center py-[var(--spacing-12)]">
-      <p
-        className="text-[var(--font-size-sm)]"
-        style={{ color: color ?? 'var(--color-earth-400)' }}
-      >
+      <p className="text-sm" style={{ color: color ?? 'var(--color-earth-400)' }}>
         {text}
       </p>
     </div>

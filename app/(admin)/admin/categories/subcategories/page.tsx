@@ -81,7 +81,7 @@ async function SubcategoriesPageContent() {
           <AdminOnly>
             <Link
               href="/admin/categories/subcategories/new"
-              className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold shadow-[var(--shadow-button)] hover:bg-[var(--color-earth-700)] transition-colors"
+              className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold shadow-[var(--shadow-button)] hover:bg-[var(--color-earth-700)] transition-colors"
             >
               + Add Subcategory
             </Link>
@@ -91,17 +91,17 @@ async function SubcategoriesPageContent() {
 
       {subcategories.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 text-[var(--color-earth-400)]">
-          <p className="text-[var(--font-size-sm)]">No subcategories found.</p>
+          <p className="text-sm">No subcategories found.</p>
         </div>
       ) : (
         <div className="flex flex-col gap-[var(--spacing-6)]">
           {groupList.map((group) => (
             <section key={group.parentId}>
-              <h2 className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-500)] uppercase tracking-widest mb-[var(--spacing-2)] px-1">
+              <h2 className="text-sm font-semibold text-[var(--color-earth-500)] uppercase tracking-widest mb-[var(--spacing-2)] px-1">
                 {group.parentName}
               </h2>
               <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-                <table className="w-full text-[var(--font-size-sm)]">
+                <table className="w-full text-sm">
                   <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
                     <tr>
                       <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -128,13 +128,13 @@ async function SubcategoriesPageContent() {
                         <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-900)]">
                           {sub.name}
                         </td>
-                        <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--color-earth-400)] font-mono text-[var(--font-size-xs)] hidden md:table-cell">
+                        <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--color-earth-400)] font-mono text-xs hidden md:table-cell">
                           {sub.slug}
                         </td>
                         <td className="px-[var(--spacing-4)] py-[var(--spacing-3)]">
                           {sub.is_visible ? (
                             <span
-                              className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+                              className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
                               style={{
                                 color: 'var(--color-success)',
                                 background: 'var(--color-success-light)',
@@ -144,7 +144,7 @@ async function SubcategoriesPageContent() {
                             </span>
                           ) : (
                             <span
-                              className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+                              className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
                               style={{
                                 color: 'var(--color-earth-500)',
                                 background: 'var(--color-earth-100)',
@@ -161,7 +161,7 @@ async function SubcategoriesPageContent() {
                           <AdminOnly>
                             <Link
                               href={`/admin/categories/subcategories/${sub.id}/edit`}
-                              className="text-[var(--color-brand-primary)] hover:underline font-medium text-[var(--font-size-xs)]"
+                              className="text-[var(--color-brand-primary)] hover:underline font-medium text-xs"
                             >
                               Edit
                             </Link>

@@ -24,7 +24,7 @@ export default async function PagesAdminPage() {
           <AdminOnly>
             <Link
               href="/admin/pages/new"
-              className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold shadow-[var(--shadow-button)] hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold shadow-[var(--shadow-button)] hover:opacity-90 transition-opacity"
             >
               + Add Page
             </Link>
@@ -56,11 +56,11 @@ async function PagesContent() {
   if (rows.length === 0) {
     return (
       <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] flex flex-col items-center justify-center py-16">
-        <p className="text-[var(--font-size-sm)] text-[var(--color-earth-400)]">No pages yet.</p>
+        <p className="text-sm text-[var(--color-earth-400)]">No pages yet.</p>
         <AdminOnly>
           <Link
             href="/admin/pages/new"
-            className="mt-3 text-[var(--font-size-sm)] font-semibold text-[var(--color-brand-primary)] hover:underline"
+            className="mt-3 text-sm font-semibold text-[var(--color-brand-primary)] hover:underline"
           >
             Create your first page →
           </Link>
@@ -71,7 +71,7 @@ async function PagesContent() {
 
   return (
     <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-      <table className="w-full text-[var(--font-size-sm)]">
+      <table className="w-full text-sm">
         <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
           <tr>
             <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -95,12 +95,12 @@ async function PagesContent() {
               <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-900)]">
                 {page.title}
               </td>
-              <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--color-earth-400)] font-mono text-[var(--font-size-xs)] hidden md:table-cell">
+              <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--color-earth-400)] font-mono text-xs hidden md:table-cell">
                 /{page.slug}
               </td>
               <td className="px-[var(--spacing-4)] py-[var(--spacing-3)]">
                 <span
-                  className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+                  className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
                   style={{
                     color: page.is_published ? 'var(--color-success)' : 'var(--color-warning)',
                     background: page.is_published
@@ -122,7 +122,7 @@ async function PagesContent() {
                 <AdminOnly>
                   <Link
                     href={`/admin/pages/${page.id}/edit`}
-                    className="text-[var(--color-brand-primary)] hover:underline font-medium text-[var(--font-size-xs)]"
+                    className="text-[var(--color-brand-primary)] hover:underline font-medium text-xs"
                   >
                     Edit
                   </Link>

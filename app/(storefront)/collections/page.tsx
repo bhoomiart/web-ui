@@ -71,12 +71,12 @@ async function CollectionsGrid() {
   if (!collections || collections.length === 0) {
     return (
       <div className="text-center py-[var(--spacing-16)]">
-        <p className="text-[var(--font-size-lg)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
+        <p className="text-lg font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
           No collections yet.
         </p>
         <Link
           href="/shop"
-          className="text-[var(--font-size-sm)] text-[var(--color-brand-primary)] hover:underline font-semibold"
+          className="text-sm text-[var(--color-brand-primary)] hover:underline font-semibold"
         >
           Browse all products →
         </Link>
@@ -112,7 +112,7 @@ async function CollectionsGrid() {
                   {c.description}
                 </p>
               )}
-              <span className="mt-[var(--spacing-3)] text-[var(--font-size-sm)] font-semibold text-white">
+              <span className="mt-[var(--spacing-3)] text-sm font-semibold text-white">
                 View collection →
               </span>
             </div>

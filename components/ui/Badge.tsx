@@ -14,7 +14,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 const BASE =
   'inline-flex items-center gap-1.5 ' +
   'rounded-[var(--radius-badge)] border px-2.5 py-0.5 ' +
-  'text-[var(--font-size-xs)] font-semibold leading-none ';
+  'text-xs font-semibold leading-none ';
 
 const VARIANTS: Record<BadgeVariant, string> = {
   default:

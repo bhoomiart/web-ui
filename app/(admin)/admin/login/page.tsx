@@ -36,14 +36,12 @@ export default function LoginPage() {
             priority
           />
           <h1
-            className="text-[var(--font-size-xl)] font-bold text-[var(--color-earth-900)]"
+            className="text-xl font-bold text-[var(--color-earth-900)]"
             style={{ fontFamily: 'var(--font-playfair)' }}
           >
             Bhoomi Art
           </h1>
-          <p className="text-[var(--font-size-sm)] text-[var(--color-earth-500)] mt-1">
-            Admin Dashboard
-          </p>
+          <p className="text-sm text-[var(--color-earth-500)] mt-1">Admin Dashboard</p>
         </div>
 
         {/* Login card */}
@@ -52,7 +50,7 @@ export default function LoginPage() {
           <LoginForm />
         </div>
 
-        <p className="text-center text-[var(--font-size-xs)] text-[var(--color-earth-400)] mt-[var(--spacing-6)]">
+        <p className="text-center text-xs text-[var(--color-earth-400)] mt-[var(--spacing-6)]">
           Rooted in Earth · Shaped by Hand · Born with Love
         </p>
       </div>

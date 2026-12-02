@@ -113,12 +113,8 @@ export function PhotoUploader({
 
   return (
     <div>
-      <p className="block text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-1">
-        {label}
-      </p>
-      {hint && (
-        <p className="text-[var(--font-size-xs)] text-[var(--color-earth-500)] mb-2">{hint}</p>
-      )}
+      <p className="block text-sm font-semibold text-[var(--color-earth-700)] mb-1">{label}</p>
+      {hint && <p className="text-xs text-[var(--color-earth-500)] mb-2">{hint}</p>}
       <ul className="flex flex-wrap gap-[var(--spacing-2)] mb-2">
         {entries.map((e) => (
           <li
@@ -128,7 +124,7 @@ export function PhotoUploader({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={e.preview} alt={e.name} className="w-full h-full object-cover" />
             {e.status === 'uploading' && (
-              <span className="absolute inset-0 flex items-center justify-center bg-white/70 text-[var(--font-size-xs)]">
+              <span className="absolute inset-0 flex items-center justify-center bg-white/70 text-xs">
                 Uploading…
               </span>
             )}
@@ -136,7 +132,7 @@ export function PhotoUploader({
               <span
                 role="alert"
                 title={e.error}
-                className="absolute inset-0 flex items-center justify-center bg-white/80 text-[var(--font-size-xs)] text-[var(--color-error)] text-center p-1"
+                className="absolute inset-0 flex items-center justify-center bg-white/80 text-xs text-[var(--color-error)] text-center p-1"
               >
                 {e.error}
               </span>
@@ -166,14 +162,14 @@ export function PhotoUploader({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="px-[var(--spacing-4)] h-9 rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--color-earth-700)] text-[var(--font-size-sm)] font-semibold hover:bg-[var(--color-earth-50)]"
+            className="px-[var(--spacing-4)] h-9 rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--color-earth-700)] text-sm font-semibold hover:bg-[var(--color-earth-50)]"
           >
             Add photos
           </button>
         </>
       )}
       {message && (
-        <p role="alert" className="text-[var(--font-size-xs)] text-[var(--color-error)] mt-1">
+        <p role="alert" className="text-xs text-[var(--color-error)] mt-1">
           {message}
         </p>
       )}

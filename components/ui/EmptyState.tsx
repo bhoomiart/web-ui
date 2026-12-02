@@ -37,13 +37,9 @@ export function EmptyState({ icon, title, description, action, className = '' }:
       )}
 
       <div className="flex flex-col gap-[var(--spacing-2)]">
-        <p className="text-[var(--font-size-lg)] font-semibold text-[var(--color-earth-800)]">
-          {title}
-        </p>
+        <p className="text-lg font-semibold text-[var(--color-earth-800)]">{title}</p>
         {description && (
-          <p className="text-[var(--font-size-sm)] text-[var(--color-earth-500)] max-w-sm">
-            {description}
-          </p>
+          <p className="text-sm text-[var(--color-earth-500)] max-w-sm">{description}</p>
         )}
       </div>
 

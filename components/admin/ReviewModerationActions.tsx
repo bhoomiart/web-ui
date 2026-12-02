@@ -54,7 +54,7 @@ export function ReviewModerationActions({
   }
 
   const btnBase =
-    'inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-sm)] text-[var(--font-size-xs)] font-semibold border transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]';
+    'inline-flex items-center px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-sm)] text-xs font-semibold border transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]';
 
   return (
     <div className="flex flex-col items-end gap-1.5">
@@ -107,20 +107,20 @@ export function ReviewModerationActions({
             onChange={(e) => setAdminResponse(e.target.value)}
             rows={2}
             placeholder="Your response (visible to customers)…"
-            className="w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-white text-[var(--font-size-xs)] text-[var(--color-earth-800)] focus:outline-none focus:border-[var(--color-brand-primary)] resize-none"
+            className="w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-white text-xs text-[var(--color-earth-800)] focus:outline-none focus:border-[var(--color-brand-primary)] resize-none"
           />
           <button
             type="button"
             onClick={() => moderate(currentStatus as 'approved' | 'rejected' | 'hidden')}
             disabled={loading}
-            className="self-end px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-sm)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-xs)] font-semibold hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-50"
+            className="self-end px-[var(--spacing-3)] py-[var(--spacing-1)] rounded-[var(--radius-sm)] bg-[var(--color-brand-primary)] text-white text-xs font-semibold hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-50"
           >
             {loading ? 'Saving…' : 'Save Response'}
           </button>
         </div>
       )}
 
-      {error && <p className="text-[var(--font-size-xs)] text-[var(--color-error)]">{error}</p>}
+      {error && <p className="text-xs text-[var(--color-error)]">{error}</p>}
     </div>
   );
 }

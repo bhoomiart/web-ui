@@ -50,7 +50,7 @@ function changeTypeBadge(type: string) {
   const cfg = colorMap[type] ?? { color: 'var(--color-earth-500)', bg: 'var(--color-earth-100)' };
   return (
     <span
-      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold whitespace-nowrap"
+      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold whitespace-nowrap"
       style={{ color: cfg.color, background: cfg.bg }}
     >
       {label}
@@ -69,7 +69,7 @@ export default async function InventoryHistoryPage() {
         action={
           <Link
             href="/api/admin/inventory/history/export"
-            className="inline-flex items-center px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-100)] transition-colors"
+            className="inline-flex items-center px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-sm font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-100)] transition-colors"
           >
             Export CSV
           </Link>
@@ -122,14 +122,14 @@ async function HistoryContent() {
             d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
           />
         </svg>
-        <p className="text-[var(--font-size-sm)]">No inventory movements recorded yet.</p>
+        <p className="text-sm">No inventory movements recorded yet.</p>
       </div>
     );
   }
 
   return (
     <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-      <table className="w-full text-[var(--font-size-sm)]">
+      <table className="w-full text-sm">
         <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
           <tr>
             <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">

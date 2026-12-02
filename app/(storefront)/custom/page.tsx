@@ -93,10 +93,7 @@ export default function CustomPage() {
               key={type.title}
               className="bg-white rounded-[var(--radius-xl)] border border-[var(--color-earth-200)] p-[var(--spacing-6)] shadow-[var(--shadow-card)]"
             >
-              <span
-                className="text-[var(--font-size-3xl)] mb-[var(--spacing-4)] block"
-                aria-hidden="true"
-              >
+              <span className="text-3xl mb-[var(--spacing-4)] block" aria-hidden="true">
                 {type.emoji}
               </span>
               <h3 className="heading-5 mb-[var(--spacing-2)]">{type.title}</h3>
@@ -127,7 +124,7 @@ export default function CustomPage() {
               },
             ].map((step) => (
               <div key={step.n} className="flex gap-[var(--spacing-4)]">
-                <span className="text-[var(--font-size-4xl)] font-bold text-[var(--color-earth-200)] font-serif leading-none shrink-0">
+                <span className="text-4xl font-bold text-earth-200 font-serif leading-none shrink-0">
                   {step.n}
                 </span>
                 <div>

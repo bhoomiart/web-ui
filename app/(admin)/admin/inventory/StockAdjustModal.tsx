@@ -153,7 +153,7 @@ export function StockAdjustModal({
 
   return (
     <Modal open={open} onClose={onClose} title={`Adjust Stock — ${productName}`} size="md">
-      <div className="text-[var(--font-size-sm)] text-[var(--color-earth-500)] mb-[var(--spacing-5)]">
+      <div className="text-sm text-[var(--color-earth-500)] mb-[var(--spacing-5)]">
         Current available stock:{' '}
         <span className="font-semibold text-[var(--color-earth-800)]">{availableStock}</span>
       </div>
@@ -161,7 +161,7 @@ export function StockAdjustModal({
       <form onSubmit={handleSubmit} noValidate>
         {/* Add / Remove toggle */}
         <div className="mb-[var(--spacing-5)]">
-          <p className="text-[var(--font-size-sm)] font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
+          <p className="text-sm font-semibold text-[var(--color-earth-700)] mb-[var(--spacing-2)]">
             Adjustment type
           </p>
           <div className="flex gap-[var(--spacing-3)]">
@@ -174,9 +174,7 @@ export function StockAdjustModal({
                 onChange={() => dispatch({ type: 'set_mode', value: 'add' })}
                 className="accent-[var(--color-brand-primary)]"
               />
-              <span className="text-[var(--font-size-sm)] text-[var(--color-earth-700)]">
-                Add stock
-              </span>
+              <span className="text-sm text-[var(--color-earth-700)]">Add stock</span>
             </label>
             <label className="flex items-center gap-[var(--spacing-2)] cursor-pointer">
               <input
@@ -187,9 +185,7 @@ export function StockAdjustModal({
                 onChange={() => dispatch({ type: 'set_mode', value: 'remove' })}
                 className="accent-[var(--color-brand-primary)]"
               />
-              <span className="text-[var(--font-size-sm)] text-[var(--color-earth-700)]">
-                Remove stock
-              </span>
+              <span className="text-sm text-[var(--color-earth-700)]">Remove stock</span>
             </label>
           </div>
         </div>
@@ -247,7 +243,7 @@ export function StockAdjustModal({
         {error && (
           <div
             role="alert"
-            className="mb-[var(--spacing-4)] px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-error-light)] text-[var(--color-error)] text-[var(--font-size-sm)]"
+            className="mb-[var(--spacing-4)] px-[var(--spacing-4)] py-[var(--spacing-3)] rounded-[var(--radius-md)] bg-[var(--color-error-light)] text-[var(--color-error)] text-sm"
           >
             {error}
           </div>

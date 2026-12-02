@@ -24,7 +24,7 @@ export default async function CollectionsPage() {
           <AdminOnly>
             <Link
               href="/admin/collections/new"
-              className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold shadow-[var(--shadow-button)] hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold shadow-[var(--shadow-button)] hover:opacity-90 transition-opacity"
             >
               + Add Collection
             </Link>
@@ -59,14 +59,14 @@ async function CollectionsContent() {
   if (rows.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-[var(--color-earth-400)]">
-        <p className="text-[var(--font-size-sm)]">No collections yet.</p>
+        <p className="text-sm">No collections yet.</p>
       </div>
     );
   }
 
   return (
     <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-      <table className="w-full text-[var(--font-size-sm)]">
+      <table className="w-full text-sm">
         <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
           <tr>
             <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)]">
@@ -95,7 +95,7 @@ async function CollectionsContent() {
               </td>
               <td className="px-[var(--spacing-4)] py-[var(--spacing-3)]">
                 <span
-                  className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+                  className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
                   style={{
                     color: c.is_visible ? 'var(--color-success)' : 'var(--color-earth-500)',
                     background: c.is_visible
@@ -113,7 +113,7 @@ async function CollectionsContent() {
                 <AdminOnly>
                   <Link
                     href={`/admin/collections/${c.id}/edit`}
-                    className="text-[var(--color-brand-primary)] hover:underline font-medium text-[var(--font-size-xs)]"
+                    className="text-[var(--color-brand-primary)] hover:underline font-medium text-xs"
                   >
                     Edit
                   </Link>

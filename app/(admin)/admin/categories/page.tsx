@@ -62,7 +62,7 @@ async function CategoriesPageContent() {
           <AdminOnly>
             <Link
               href="/admin/categories/new"
-              className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-[var(--font-size-sm)] font-semibold shadow-[var(--shadow-button)] hover:bg-[var(--color-earth-700)] transition-colors"
+              className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-5)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold shadow-[var(--shadow-button)] hover:bg-[var(--color-earth-700)] transition-colors"
             >
               + Add Category
             </Link>
@@ -72,11 +72,11 @@ async function CategoriesPageContent() {
 
       {rows.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 text-[var(--color-earth-400)]">
-          <p className="text-[var(--font-size-sm)]">No categories found.</p>
+          <p className="text-sm">No categories found.</p>
         </div>
       ) : (
         <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden">
-          <table className="w-full text-[var(--font-size-sm)]">
+          <table className="w-full text-sm">
             <thead className="bg-[var(--color-earth-50)] border-b border-[var(--color-earth-100)]">
               <tr>
                 <th className="text-left px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-600)] w-14">
@@ -130,13 +130,13 @@ async function CategoriesPageContent() {
                   <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] font-semibold text-[var(--color-earth-900)]">
                     {cat.name}
                   </td>
-                  <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--color-earth-400)] font-mono text-[var(--font-size-xs)] hidden md:table-cell">
+                  <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-[var(--color-earth-400)] font-mono text-xs hidden md:table-cell">
                     {cat.slug}
                   </td>
                   <td className="px-[var(--spacing-4)] py-[var(--spacing-3)]">
                     {cat.is_visible ? (
                       <span
-                        className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+                        className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
                         style={{
                           color: 'var(--color-success)',
                           background: 'var(--color-success-light)',
@@ -146,7 +146,7 @@ async function CategoriesPageContent() {
                       </span>
                     ) : (
                       <span
-                        className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-[var(--font-size-xs)] font-semibold"
+                        className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
                         style={{
                           color: 'var(--color-earth-500)',
                           background: 'var(--color-earth-100)',
@@ -160,7 +160,7 @@ async function CategoriesPageContent() {
                     {cat.display_order}
                   </td>
                   <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-right hidden lg:table-cell">
-                    <span className="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-[var(--spacing-2)] rounded-[var(--radius-full)] bg-[var(--color-earth-100)] text-[var(--color-earth-600)] text-[var(--font-size-xs)] font-semibold">
+                    <span className="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-[var(--spacing-2)] rounded-[var(--radius-full)] bg-[var(--color-earth-100)] text-[var(--color-earth-600)] text-xs font-semibold">
                       {cat.subcategoryCount}
                     </span>
                   </td>
@@ -168,7 +168,7 @@ async function CategoriesPageContent() {
                     <AdminOnly>
                       <Link
                         href={`/admin/categories/${cat.id}/edit`}
-                        className="text-[var(--color-brand-primary)] hover:underline font-medium text-[var(--font-size-xs)]"
+                        className="text-[var(--color-brand-primary)] hover:underline font-medium text-xs"
                       >
                         Edit
                       </Link>

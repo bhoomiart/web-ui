@@ -179,13 +179,11 @@ function ToastMessage({ toast, onDismiss }: { toast: ToastItem; onDismiss: (id: 
       <span className="mt-0.5 shrink-0">{icon}</span>
 
       <div className="min-w-0 flex-1">
-        <p className="text-[var(--font-size-sm)] font-semibold leading-snug text-[var(--color-earth-900)]">
+        <p className="text-sm font-semibold leading-snug text-[var(--color-earth-900)]">
           {toast.title}
         </p>
         {toast.message && (
-          <p className="mt-0.5 text-[var(--font-size-xs)] text-[var(--color-earth-600)]">
-            {toast.message}
-          </p>
+          <p className="mt-0.5 text-xs text-[var(--color-earth-600)]">{toast.message}</p>
         )}
       </div>
 
