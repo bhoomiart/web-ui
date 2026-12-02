@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { getProductBySlug, getProductRecommendations } from '@/lib/db/products';
 import { Suspense } from 'react';
 import { io } from 'next/cache';
+import { connection } from 'next/server';
 import { listProductReviews, getProductRatingSummary } from '@/lib/db/reviews';
 import { getStockForProducts } from '@/lib/cart/stock';
 import type { StockInfo } from '@/lib/cart/types';
@@ -33,6 +34,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  await connection();
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) return { title: 'Product Not Found' };

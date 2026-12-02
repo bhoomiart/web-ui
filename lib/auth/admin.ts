@@ -17,6 +17,7 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
+import { connection } from 'next/server';
 
 export interface AuthenticatedActor {
   id: string;
@@ -30,6 +31,7 @@ export interface AuthenticatedActor {
  * Throws (and redirects to /admin/login) if not.
  */
 export async function requireAdmin(): Promise<AuthenticatedActor> {
+  await connection();
   const supabase = await createClient();
 
   const {
@@ -63,6 +65,7 @@ export async function requireAdmin(): Promise<AuthenticatedActor> {
  * Throws (and redirects) if not.
  */
 export async function requireStaff(): Promise<AuthenticatedActor> {
+  await connection();
   const supabase = await createClient();
 
   const {
@@ -96,6 +99,7 @@ export async function requireStaff(): Promise<AuthenticatedActor> {
  * Returns null if unauthenticated.
  */
 export async function getCurrentUser() {
+  await connection();
   const supabase = await createClient();
   const {
     data: { user },
