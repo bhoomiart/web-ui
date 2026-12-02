@@ -34,15 +34,19 @@ export async function PATCH(request: NextRequest, { params }: Params) {
   const { id } = await params;
   const body = (await request.json()) as {
     display_order?: number;
-    items?: Array<{ id: string; display_order: number }>;
+    image_role?: string | null;
+    items?: Array<{ id: string; display_order: number; image_role?: string | null }>;
   };
   const admin = createAdminClient();
 
   // Bulk reorder: ignore the [id] param, use the items array
   if (body.items) {
     await Promise.all(
-      body.items.map(({ id: itemId, display_order }) =>
-        admin.from('product_media').update({ display_order }).eq('id', itemId)
+      body.items.map(({ id: itemId, display_order, image_role }) =>
+        admin
+          .from('product_media')
+          .update({ display_order, ...(image_role !== undefined ? { image_role } : {}) })
+          .eq('id', itemId)
       )
     );
     return NextResponse.json({ ok: true });
@@ -51,7 +55,10 @@ export async function PATCH(request: NextRequest, { params }: Params) {
   // Single item update
   const { error } = await admin
     .from('product_media')
-    .update({ display_order: body.display_order })
+    .update({
+      ...(body.display_order !== undefined ? { display_order: body.display_order } : {}),
+      ...(body.image_role !== undefined ? { image_role: body.image_role } : {}),
+    })
     .eq('id', id);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

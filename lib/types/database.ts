@@ -742,6 +742,7 @@ export type Database = {
           alt_text: string | null;
           display_order: number;
           id: string;
+          image_role: string | null;
           media_type: Database['public']['Enums']['media_type'];
           product_id: string;
           url: string;
@@ -750,6 +751,7 @@ export type Database = {
           alt_text?: string | null;
           display_order?: number;
           id?: string;
+          image_role?: string | null;
           media_type?: Database['public']['Enums']['media_type'];
           product_id: string;
           url: string;
@@ -758,6 +760,7 @@ export type Database = {
           alt_text?: string | null;
           display_order?: number;
           id?: string;
+          image_role?: string | null;
           media_type?: Database['public']['Enums']['media_type'];
           product_id?: string;
           url?: string;
@@ -983,11 +986,17 @@ export type Database = {
       };
       products: {
         Row: {
+          art_type: string | null;
           availability_type: Database['public']['Enums']['availability_type'];
           canonical_url: string | null;
           care_instructions: string | null;
+          color: string | null;
+          compare_at_price: number | null;
           created_at: string;
           dimensions: Json | null;
+          dispatch_timeline: string | null;
+          finish: string | null;
+          hsn_code: string | null;
           id: string;
           is_bestseller: boolean;
           is_featured: boolean;
@@ -997,6 +1006,8 @@ export type Database = {
           materials: string | null;
           name: string;
           og_image_url: string | null;
+          package_content: string | null;
+          package_dimensions: Json | null;
           preparation_time: string | null;
           price: number | null;
           seo_description: string | null;
@@ -1009,13 +1020,21 @@ export type Database = {
           status: Database['public']['Enums']['product_status'];
           story_content: string | null;
           updated_at: string;
+          vendor: string | null;
+          weight_grams: number | null;
         };
         Insert: {
+          art_type?: string | null;
           availability_type?: Database['public']['Enums']['availability_type'];
           canonical_url?: string | null;
           care_instructions?: string | null;
+          color?: string | null;
+          compare_at_price?: number | null;
           created_at?: string;
           dimensions?: Json | null;
+          dispatch_timeline?: string | null;
+          finish?: string | null;
+          hsn_code?: string | null;
           id?: string;
           is_bestseller?: boolean;
           is_featured?: boolean;
@@ -1025,6 +1044,8 @@ export type Database = {
           materials?: string | null;
           name: string;
           og_image_url?: string | null;
+          package_content?: string | null;
+          package_dimensions?: Json | null;
           preparation_time?: string | null;
           price?: number | null;
           seo_description?: string | null;
@@ -1037,13 +1058,21 @@ export type Database = {
           status?: Database['public']['Enums']['product_status'];
           story_content?: string | null;
           updated_at?: string;
+          vendor?: string | null;
+          weight_grams?: number | null;
         };
         Update: {
+          art_type?: string | null;
           availability_type?: Database['public']['Enums']['availability_type'];
           canonical_url?: string | null;
           care_instructions?: string | null;
+          color?: string | null;
+          compare_at_price?: number | null;
           created_at?: string;
           dimensions?: Json | null;
+          dispatch_timeline?: string | null;
+          finish?: string | null;
+          hsn_code?: string | null;
           id?: string;
           is_bestseller?: boolean;
           is_featured?: boolean;
@@ -1053,6 +1082,8 @@ export type Database = {
           materials?: string | null;
           name?: string;
           og_image_url?: string | null;
+          package_content?: string | null;
+          package_dimensions?: Json | null;
           preparation_time?: string | null;
           price?: number | null;
           seo_description?: string | null;
@@ -1065,6 +1096,8 @@ export type Database = {
           status?: Database['public']['Enums']['product_status'];
           story_content?: string | null;
           updated_at?: string;
+          vendor?: string | null;
+          weight_grams?: number | null;
         };
         Relationships: [];
       };

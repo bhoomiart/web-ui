@@ -9,7 +9,6 @@ import { requireStaff } from '@/lib/auth/admin';
 import { AdminPageHeader } from '@/components/layout/AdminPageHeader';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { ProductForm } from '../../ProductForm';
-import { MediaManager } from '../../MediaManager';
 
 export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
   await requireStaff();
@@ -21,7 +20,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
     admin.from('categories').select('id, name').order('display_order', { ascending: true }),
     admin
       .from('product_media')
-      .select('*')
+      .select('id, url, media_type, alt_text, display_order, image_role')
       .eq('product_id', id)
       .order('display_order', { ascending: true }),
   ]);
@@ -44,16 +43,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
         ]}
       />
 
-      <div className="flex flex-col gap-[var(--spacing-8)]">
-        {/* Product fields form */}
-        <ProductForm product={product} categories={categories} />
-
-        {/* Media manager */}
-        <section>
-          <h2 className="heading-5 mb-[var(--spacing-4)]">Images & Media</h2>
-          <MediaManager productId={product.id} media={media} />
-        </section>
-      </div>
+      <ProductForm product={product} categories={categories} media={media} />
     </div>
   );
 }

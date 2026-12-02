@@ -1,10 +1,9 @@
 'use client';
 
 /**
- * ProductGallery (A5-T4-2, A5-T4-3)
- *
- * Image gallery with thumbnail strip and selected-image zoom.
- * Video loads on user interaction (not on page load) per A8-T3-6.
+ * ProductGallery — redesigned with prev/next arrow buttons,
+ * image counter, thumbnail strip, keyboard navigation, and
+ * lazy video loading.
  */
 
 import Image from 'next/image';
@@ -25,15 +24,46 @@ interface ProductGalleryProps {
 }
 
 export function ProductGallery({ images, video, productName }: ProductGalleryProps) {
-  const [activeIndex, setActiveIndex] = React.useState(0);
-  const [videoReady, setVideoReady] = React.useState(false);
-  const [isVideoActive, setIsVideoActive] = React.useState(false);
-
-  const hasImages = images.length > 0;
   const hasVideo = video != null;
-  const totalItems = images.length + (hasVideo ? 1 : 0);
 
-  if (!hasImages && !hasVideo) {
+  // Build a unified slide list: images first, video last
+  const slides: Array<{ type: 'image'; item: MediaItem } | { type: 'video'; item: MediaItem }> = [
+    ...images.map((img) => ({ type: 'image' as const, item: img })),
+    ...(hasVideo ? [{ type: 'video' as const, item: video! }] : []),
+  ];
+  const total = slides.length;
+
+  const [active, setActive] = React.useState(0);
+  const [videoReady, setVideoReady] = React.useState(false);
+  const thumbsRef = React.useRef<HTMLDivElement>(null);
+
+  // Scroll the active thumbnail into view
+  React.useEffect(() => {
+    const container = thumbsRef.current;
+    if (!container) return;
+    const thumb = container.children[active] as HTMLElement | undefined;
+    thumb?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }, [active]);
+
+  function goTo(index: number) {
+    if (slides[index]?.type !== 'video') setVideoReady(false);
+    setActive(index);
+  }
+
+  function prev() {
+    goTo((active - 1 + total) % total);
+  }
+  function next() {
+    goTo((active + 1) % total);
+  }
+
+  // Keyboard left/right on the main area
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if (e.key === 'ArrowLeft') prev();
+    else if (e.key === 'ArrowRight') next();
+  }
+
+  if (total === 0) {
     return (
       <div className="aspect-square rounded-[var(--radius-xl)] bg-[var(--color-earth-100)] flex items-center justify-center">
         <svg
@@ -54,115 +84,177 @@ export function ProductGallery({ images, video, productName }: ProductGalleryPro
     );
   }
 
-  const isVideoSlide = isVideoActive && hasVideo;
-  const activeImage = images[activeIndex] ?? null;
+  const currentSlide = slides[active];
 
   return (
-    <div className="flex flex-col gap-[var(--spacing-4)]">
-      {/* Main image / video */}
-      <div className="relative aspect-square rounded-[var(--radius-xl)] overflow-hidden bg-[var(--color-earth-100)]">
-        {isVideoSlide ? (
-          videoReady ? (
-            <video
-              src={video!.url}
-              controls
-              autoPlay
-              className="absolute inset-0 w-full h-full object-cover"
-              aria-label={`${productName} video`}
-            />
-          ) : (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-[var(--spacing-4)]">
-              <button
-                type="button"
-                onClick={() => setVideoReady(true)}
-                className="w-16 h-16 rounded-full bg-[var(--color-brand-primary)] text-white flex items-center justify-center hover:bg-[var(--color-earth-700)] transition-colors shadow-[var(--shadow-button)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
-                aria-label="Play product video"
-              >
-                <svg
-                  aria-hidden="true"
-                  className="w-7 h-7 ml-1"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </button>
-              <p className="text-sm text-[var(--color-earth-500)]">Click to play video</p>
-            </div>
-          )
-        ) : activeImage ? (
+    <div className="flex flex-col gap-[var(--spacing-3)]">
+      {/* ── Main slide ─────────────────────────────────────────────── */}
+      <div
+        className="relative aspect-square rounded-[var(--radius-xl)] overflow-hidden bg-[var(--color-earth-100)] select-none outline-none"
+        tabIndex={0}
+        role="region"
+        aria-label="Product image gallery"
+        onKeyDown={handleKeyDown}
+      >
+        {/* Active slide content */}
+        {currentSlide.type === 'image' ? (
           <Image
-            src={activeImage.url}
-            alt={activeImage.alt_text ?? productName}
+            key={currentSlide.item.url}
+            src={currentSlide.item.url}
+            alt={currentSlide.item.alt_text ?? productName}
             fill
-            className="object-cover"
-            priority={activeIndex === 0}
+            className="object-cover transition-opacity duration-300"
+            priority={active === 0}
             sizes="(max-width: 768px) 100vw, 50vw"
           />
-        ) : null}
-      </div>
-
-      {/* Thumbnails */}
-      {totalItems > 1 && (
-        <div
-          className="flex gap-[var(--spacing-2)] overflow-x-auto pb-1"
-          role="tablist"
-          aria-label="Product images"
-        >
-          {images.map((img, i) => (
-            <button
-              key={img.url}
-              type="button"
-              role="tab"
-              aria-selected={!isVideoActive && activeIndex === i}
-              aria-label={`Image ${i + 1}`}
-              onClick={() => {
-                setActiveIndex(i);
-                setIsVideoActive(false);
-                setVideoReady(false);
-              }}
-              className={`relative shrink-0 w-16 h-16 rounded-[var(--radius-md)] overflow-hidden border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] ${
-                !isVideoActive && activeIndex === i
-                  ? 'border-[var(--color-brand-primary)]'
-                  : 'border-transparent hover:border-[var(--color-earth-300)]'
-              }`}
-            >
-              <Image
-                src={img.url}
-                alt={img.alt_text ?? `${productName} image ${i + 1}`}
-                fill
-                className="object-cover"
-                sizes="64px"
-              />
-            </button>
-          ))}
-
-          {/* Video thumbnail */}
-          {hasVideo && (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={isVideoActive}
-              aria-label="Product video"
-              onClick={() => {
-                setIsVideoActive(true);
-              }}
-              className={`relative shrink-0 w-16 h-16 rounded-[var(--radius-md)] overflow-hidden border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] bg-[var(--color-earth-200)] flex items-center justify-center ${
-                isVideoActive
-                  ? 'border-[var(--color-brand-primary)]'
-                  : 'border-transparent hover:border-[var(--color-earth-300)]'
-              }`}
-            >
+        ) : videoReady ? (
+          <video
+            src={currentSlide.item.url}
+            controls
+            autoPlay
+            className="absolute inset-0 w-full h-full object-cover"
+            aria-label={`${productName} video`}
+          />
+        ) : (
+          /* Video click-to-load placeholder */
+          <button
+            type="button"
+            onClick={() => setVideoReady(true)}
+            className="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-[var(--spacing-4)] bg-[var(--color-earth-900)]/10 hover:bg-[var(--color-earth-900)]/20 transition-colors"
+            aria-label="Play product video"
+          >
+            <span className="w-16 h-16 rounded-full bg-[var(--color-brand-primary)] text-white flex items-center justify-center shadow-[var(--shadow-button)] hover:bg-[var(--color-earth-700)] transition-colors">
               <svg
                 aria-hidden="true"
-                className="w-6 h-6 text-[var(--color-brand-primary)]"
+                className="w-7 h-7 ml-1"
                 viewBox="0 0 24 24"
                 fill="currentColor"
               >
                 <path d="M8 5v14l11-7z" />
               </svg>
+            </span>
+            <span className="text-sm font-semibold text-[var(--color-earth-700)]">Play video</span>
+          </button>
+        )}
+
+        {/* Image counter badge — top right */}
+        {total > 1 && (
+          <span
+            aria-live="polite"
+            aria-atomic="true"
+            className="absolute top-3 right-3 px-2.5 py-1 rounded-[var(--radius-full)] text-xs font-semibold bg-black/50 text-white backdrop-blur-sm pointer-events-none"
+          >
+            {active + 1} / {total}
+          </span>
+        )}
+
+        {/* Prev / Next arrow buttons */}
+        {total > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous image"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 shadow-md flex items-center justify-center hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
+            >
+              <svg
+                aria-hidden="true"
+                className="w-4 h-4 text-[var(--color-earth-800)]"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 15l-5-5 5-5" />
+              </svg>
             </button>
-          )}
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next image"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 shadow-md flex items-center justify-center hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
+            >
+              <svg
+                aria-hidden="true"
+                className="w-4 h-4 text-[var(--color-earth-800)]"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M7 5l5 5-5 5" />
+              </svg>
+            </button>
+          </>
+        )}
+
+        {/* Dot indicators — mobile only, bottom centre */}
+        {total > 1 && total <= 8 && (
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 md:hidden">
+            {slides.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={`Go to image ${i + 1}`}
+                className={`w-1.5 h-1.5 rounded-full transition-all ${
+                  i === active ? 'bg-white scale-125' : 'bg-white/50'
+                }`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* ── Thumbnail strip ─────────────────────────────────────────── */}
+      {total > 1 && (
+        <div
+          ref={thumbsRef}
+          className="flex gap-[var(--spacing-2)] overflow-x-auto pb-1 scrollbar-hide"
+          role="tablist"
+          aria-label="Product image thumbnails"
+        >
+          {slides.map((slide, i) => {
+            const isActive = i === active;
+            return (
+              <button
+                key={slide.type === 'image' ? slide.item.url : 'video'}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={slide.type === 'video' ? 'Video' : `Image ${i + 1}`}
+                onClick={() => goTo(i)}
+                className={[
+                  'relative shrink-0 w-16 h-16 rounded-[var(--radius-md)] overflow-hidden border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]',
+                  isActive
+                    ? 'border-[var(--color-brand-primary)] opacity-100 scale-105'
+                    : 'border-transparent opacity-70 hover:opacity-100 hover:border-[var(--color-earth-300)]',
+                ].join(' ')}
+              >
+                {slide.type === 'image' ? (
+                  <Image
+                    src={slide.item.url}
+                    alt={slide.item.alt_text ?? `${productName} image ${i + 1}`}
+                    fill
+                    className="object-cover"
+                    sizes="64px"
+                  />
+                ) : (
+                  /* Video thumbnail */
+                  <span className="w-full h-full flex items-center justify-center bg-[var(--color-earth-200)]">
+                    <svg
+                      aria-hidden="true"
+                      className="w-6 h-6 text-[var(--color-brand-primary)]"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       )}
     </div>

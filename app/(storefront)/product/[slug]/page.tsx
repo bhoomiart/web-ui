@@ -23,6 +23,7 @@ import { ProductGallery } from './ProductGallery';
 import { AddToCartSection } from './AddToCartSection';
 import { ProductViewTracker } from './ProductViewTracker';
 import { RestockSubscribeForm } from './RestockSubscribeForm';
+import { ProductDetailTabs } from './ProductDetailTabs';
 import type { Metadata } from 'next';
 
 // ─── Metadata ─────────────────────────────────────────────────────────────────
@@ -215,10 +216,9 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
               )}
             </div>
 
-            {/* Name + SKU */}
+            {/* Name */}
             <div>
-              <h1 className="heading-2 mb-[var(--spacing-2)]">{product.name}</h1>
-              {product.sku && <p className="caption">SKU: {product.sku}</p>}
+              <h1 className="heading-2 mb-[var(--spacing-1)]">{product.name}</h1>
             </div>
 
             {/* Rating */}
@@ -251,17 +251,84 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
 
             {/* Price */}
             {product.price != null && (
-              <div>
-                <p className="text-3xl font-bold" style={{ color: 'var(--color-brand-primary)' }}>
-                  {new Intl.NumberFormat('en-IN', {
-                    style: 'currency',
-                    currency: 'INR',
-                    maximumFractionDigits: 0,
-                  }).format(product.price)}
-                </p>
+              <div className="flex flex-col gap-[var(--spacing-2)]">
+                {/* When there's a compare-at price: show both labeled clearly */}
+                {product.compare_at_price != null && product.compare_at_price > product.price ? (
+                  <div className="flex flex-col gap-[var(--spacing-1)]">
+                    {/* Offer price — primary */}
+                    <div className="flex items-center gap-[var(--spacing-3)] flex-wrap">
+                      <div className="flex flex-col">
+                        <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--color-success)]">
+                          Offer Price
+                        </span>
+                        <span
+                          className="text-3xl font-bold leading-tight"
+                          style={{ color: 'var(--color-brand-primary)' }}
+                        >
+                          {new Intl.NumberFormat('en-IN', {
+                            style: 'currency',
+                            currency: 'INR',
+                            maximumFractionDigits: 0,
+                          }).format(product.price)}
+                        </span>
+                      </div>
+
+                      {/* Discount badge */}
+                      <span
+                        className="self-end mb-1 inline-flex items-center px-[var(--spacing-2-5)] py-1 rounded-[var(--radius-sm)] text-xs font-bold uppercase tracking-wider"
+                        style={{
+                          background: 'var(--color-success-light)',
+                          color: 'var(--color-success)',
+                        }}
+                      >
+                        {Math.round(
+                          ((product.compare_at_price - product.price) / product.compare_at_price) *
+                            100
+                        )}
+                        % off
+                      </span>
+                    </div>
+
+                    {/* MRP — secondary, labeled */}
+                    <div className="flex items-center gap-[var(--spacing-2)]">
+                      <span className="text-xs font-semibold text-[var(--color-earth-500)]">
+                        MRP:
+                      </span>
+                      <span className="text-base text-[var(--color-earth-400)] line-through">
+                        {new Intl.NumberFormat('en-IN', {
+                          style: 'currency',
+                          currency: 'INR',
+                          maximumFractionDigits: 0,
+                        }).format(product.compare_at_price)}
+                      </span>
+                      <span className="text-xs text-[var(--color-earth-400)]">
+                        (incl. all taxes)
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  /* No compare-at price: just show the price */
+                  <span
+                    className="text-3xl font-bold"
+                    style={{ color: 'var(--color-brand-primary)' }}
+                  >
+                    {new Intl.NumberFormat('en-IN', {
+                      style: 'currency',
+                      currency: 'INR',
+                      maximumFractionDigits: 0,
+                    }).format(product.price)}
+                  </span>
+                )}
+
+                {/* Dispatch / prep time below the price */}
                 {isMadeToOrder && product.preparation_time && (
-                  <p className="text-sm text-[var(--color-earth-500)] mt-[var(--spacing-1)]">
+                  <p className="text-sm text-[var(--color-earth-500)]">
                     Made to order · {product.preparation_time}
+                  </p>
+                )}
+                {!isMadeToOrder && product.dispatch_timeline && (
+                  <p className="text-sm text-[var(--color-earth-500)]">
+                    🚚 {product.dispatch_timeline}
                   </p>
                 )}
               </div>
@@ -327,92 +394,119 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
               </a>
             </div>
 
-            {/* Quick specs */}
-            {(product.materials || product.dimensions) && (
-              <dl className="border-t border-[var(--color-earth-100)] pt-[var(--spacing-5)] grid grid-cols-2 gap-[var(--spacing-3)] text-sm">
-                {product.materials && (
-                  <>
-                    <dt className="font-semibold text-[var(--color-earth-600)]">Materials</dt>
-                    <dd className="text-[var(--color-earth-700)]">{product.materials}</dd>
-                  </>
-                )}
-              </dl>
-            )}
+            {/* Product Information table */}
+            {/* Removed — full table is in the accordion below the fold */}
+
+            {/* Handcrafted disclaimer — shown for every product */}
+            <div className="rounded-[var(--radius-md)] border border-[var(--color-earth-200)] bg-[var(--color-earth-50)] px-[var(--spacing-4)] py-[var(--spacing-3)] text-xs text-[var(--color-earth-600)] leading-relaxed">
+              <strong className="font-semibold text-[var(--color-earth-800)]">Please note:</strong>{' '}
+              These are handcrafted products. Slight variations in colour, dimensions, weight,
+              shape, and other characteristics may occur. Such variations are natural and are part
+              of the uniqueness of each handcrafted product.
+            </div>
           </div>
         </div>
 
-        {/* Long description accordion */}
-        {(product.long_description || product.care_instructions || product.story_content) && (
-          <section
-            aria-label="Product details"
-            className="mt-[var(--spacing-16)] border-t border-[var(--color-earth-100)]"
-          >
-            <h2 className="sr-only">Product Details</h2>
-            <div className="divide-y divide-[var(--color-earth-100)]">
-              {product.long_description && (
-                <details className="py-[var(--spacing-5)] group">
-                  <summary className="flex items-center justify-between cursor-pointer heading-5 list-none">
-                    Description
-                    <svg
-                      aria-hidden="true"
-                      className="w-5 h-5 text-[var(--color-earth-400)] transition-transform group-open:rotate-180"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 8l4 4 4-4" />
-                    </svg>
-                  </summary>
-                  <div className="mt-[var(--spacing-4)] body-base text-[var(--color-earth-700)] whitespace-pre-wrap">
-                    {product.long_description}
-                  </div>
-                </details>
-              )}
-              {product.care_instructions && (
-                <details className="py-[var(--spacing-5)] group">
-                  <summary className="flex items-center justify-between cursor-pointer heading-5 list-none">
-                    Care Instructions
-                    <svg
-                      aria-hidden="true"
-                      className="w-5 h-5 text-[var(--color-earth-400)] transition-transform group-open:rotate-180"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 8l4 4 4-4" />
-                    </svg>
-                  </summary>
-                  <div className="mt-[var(--spacing-4)] body-base text-[var(--color-earth-700)] whitespace-pre-wrap">
-                    {product.care_instructions}
-                  </div>
-                </details>
-              )}
-              {product.story_content && (
-                <details className="py-[var(--spacing-5)] group">
-                  <summary className="flex items-center justify-between cursor-pointer heading-5 list-none">
-                    The Story Behind This Piece
-                    <svg
-                      aria-hidden="true"
-                      className="w-5 h-5 text-[var(--color-earth-400)] transition-transform group-open:rotate-180"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 8l4 4 4-4" />
-                    </svg>
-                  </summary>
-                  <div className="mt-[var(--spacing-4)] body-base text-[var(--color-earth-700)] whitespace-pre-wrap italic">
-                    {product.story_content}
-                  </div>
-                </details>
-              )}
-            </div>
-          </section>
-        )}
+        {/* ── Product detail tabs ─────────────────────────────────── */}
+        {(() => {
+          const tabs = [];
 
+          // Always show Product Info if any spec field is populated
+          const hasInfo = !!(
+            product.vendor ||
+            product.sku ||
+            product.art_type ||
+            product.materials ||
+            product.color ||
+            product.dimensions ||
+            product.finish ||
+            product.package_content ||
+            product.weight_grams != null ||
+            product.package_dimensions ||
+            product.hsn_code ||
+            product.specifications ||
+            product.dispatch_timeline ||
+            product.preparation_time
+          );
+          if (hasInfo) {
+            tabs.push({
+              id: 'info',
+              label: 'Product Info',
+              content: <ProductInfoTable product={product} />,
+            });
+          }
+
+          if (product.long_description) {
+            tabs.push({
+              id: 'description',
+              label: 'Description',
+              content: (
+                <div className="body-base text-[var(--color-earth-700)] whitespace-pre-wrap max-w-2xl">
+                  {product.long_description}
+                </div>
+              ),
+            });
+          }
+
+          if (product.dispatch_timeline || product.preparation_time) {
+            tabs.push({
+              id: 'shipping',
+              label: 'Shipping',
+              content: (
+                <div className="body-base text-[var(--color-earth-700)] max-w-2xl space-y-[var(--spacing-2)]">
+                  {product.dispatch_timeline && (
+                    <p className="flex items-center gap-[var(--spacing-2)]">
+                      <span aria-hidden="true">🚚</span> {product.dispatch_timeline}
+                    </p>
+                  )}
+                  {product.preparation_time && (
+                    <p className="flex items-center gap-[var(--spacing-2)]">
+                      <span aria-hidden="true">🕐</span> Made to order preparation time:{' '}
+                      {product.preparation_time}
+                    </p>
+                  )}
+                  <p className="text-sm text-[var(--color-earth-500)] pt-[var(--spacing-1)]">
+                    Packed carefully in protective, eco-conscious packaging to ensure safe transit.
+                  </p>
+                </div>
+              ),
+            });
+          }
+
+          if (product.care_instructions) {
+            tabs.push({
+              id: 'care',
+              label: 'Care Guide',
+              content: (
+                <div className="body-base text-[var(--color-earth-700)] whitespace-pre-wrap max-w-2xl">
+                  {product.care_instructions}
+                </div>
+              ),
+            });
+          }
+
+          if (product.story_content) {
+            tabs.push({
+              id: 'story',
+              label: 'Our Story',
+              content: (
+                <div className="body-base text-[var(--color-earth-700)] whitespace-pre-wrap italic max-w-2xl">
+                  {product.story_content}
+                </div>
+              ),
+            });
+          }
+
+          if (tabs.length === 0) return null;
+          return (
+            <section
+              aria-label="Product details"
+              className="mt-[var(--spacing-14)] border-t border-[var(--color-earth-100)]"
+            >
+              <ProductDetailTabs tabs={tabs} />
+            </section>
+          );
+        })()}
         {/* Customer Reviews */}
         <section id="reviews" aria-labelledby="reviews-heading" className="mt-[var(--spacing-16)]">
           <h2 id="reviews-heading" className="heading-3 mb-[var(--spacing-8)]">
@@ -526,6 +620,95 @@ async function ProductDetailContent({ params }: { params: Promise<{ slug: string
         )}
       </div>
     </>
+  );
+}
+
+// ─── Product Information Table ─────────────────────────────────────────────────
+
+type ProductForTable = {
+  vendor: string | null;
+  sku: string | null;
+  art_type: string | null;
+  materials: string | null;
+  color: string | null;
+  dimensions: unknown;
+  finish: string | null;
+  package_content: string | null;
+  weight_grams: number | null;
+  package_dimensions: unknown;
+  hsn_code: string | null;
+  specifications: unknown;
+  dispatch_timeline: string | null;
+  preparation_time: string | null;
+  availability_type: string;
+};
+
+function formatDim(val: unknown): string | null {
+  if (!val) return null;
+  if (typeof val === 'string') return val;
+  const v = val as Record<string, unknown>;
+  if (v.w !== undefined && v.b !== undefined && v.h !== undefined)
+    return `${v.w} × ${v.b} × ${v.h} cm`;
+  if (v.l !== undefined && v.b !== undefined && v.h !== undefined)
+    return `${v.l} × ${v.b} × ${v.h} cm`;
+  if (v.raw) return String(v.raw);
+  return null;
+}
+
+function ProductInfoTable({ product }: { product: ProductForTable }) {
+  const rows: { label: string; value: string }[] = [];
+
+  if (product.vendor) rows.push({ label: 'Vendor', value: product.vendor });
+  if (product.sku) rows.push({ label: 'SKU', value: product.sku });
+  if (product.art_type) rows.push({ label: 'Art Type', value: product.art_type });
+  if (product.materials) rows.push({ label: 'Material', value: product.materials });
+  if (product.color) rows.push({ label: 'Color', value: product.color });
+
+  const dim = formatDim(product.dimensions);
+  if (dim) rows.push({ label: 'Product Size (W×B×H)', value: dim });
+
+  if (product.finish) rows.push({ label: 'Finish', value: product.finish });
+  if (product.package_content)
+    rows.push({ label: 'Package Content', value: product.package_content });
+
+  if (product.weight_grams != null) {
+    const kg = (product.weight_grams / 1000).toFixed(2).replace(/\.?0+$/, '');
+    rows.push({ label: 'Weight', value: `${kg} Kg (${product.weight_grams}g)` });
+  }
+
+  const pkgDim = formatDim(product.package_dimensions);
+  if (pkgDim) rows.push({ label: 'Package Dimensions', value: pkgDim });
+
+  if (product.hsn_code) rows.push({ label: 'HSN Code', value: product.hsn_code });
+
+  // Availability / dispatch
+  if (product.availability_type === 'ready_to_ship' && product.dispatch_timeline) {
+    rows.push({ label: 'Dispatch', value: product.dispatch_timeline });
+  }
+  if (product.availability_type === 'made_to_order' && product.preparation_time) {
+    rows.push({ label: 'Preparation Time', value: product.preparation_time });
+  }
+
+  // Extra specifications from JSONB
+  if (product.specifications && typeof product.specifications === 'object') {
+    for (const [k, v] of Object.entries(product.specifications as Record<string, unknown>)) {
+      if (k !== 'raw' && v != null) rows.push({ label: k, value: String(v) });
+    }
+  }
+
+  if (rows.length === 0) return null;
+
+  return (
+    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-[var(--spacing-8)] gap-y-[var(--spacing-4)]">
+      {rows.map(({ label, value }) => (
+        <div key={label} className="flex flex-col gap-0.5">
+          <dt className="text-[11px] font-semibold text-[var(--color-earth-500)] uppercase tracking-wider">
+            {label}
+          </dt>
+          <dd className="text-sm font-medium text-[var(--color-earth-800)]">{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 

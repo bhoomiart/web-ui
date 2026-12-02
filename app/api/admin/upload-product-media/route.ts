@@ -31,6 +31,7 @@ export async function POST(request: NextRequest) {
   const form = await request.formData();
   const file = form.get('file') as File | null;
   const productId = form.get('productId') as string | null;
+  const imageRole = (form.get('imageRole') as string | null) || null;
 
   if (!file || !productId) {
     return NextResponse.json({ error: 'file and productId are required.' }, { status: 400 });
@@ -82,6 +83,7 @@ export async function POST(request: NextRequest) {
       url: publicUrl,
       media_type: isVideo ? 'video' : 'image',
       display_order: nextOrder,
+      image_role: imageRole,
     })
     .select('id')
     .single();
@@ -90,5 +92,5 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: dbError.message }, { status: 500 });
   }
 
-  return NextResponse.json({ url: publicUrl, id: mediaRow.id });
+  return NextResponse.json({ url: publicUrl, id: mediaRow.id, image_role: imageRole });
 }
