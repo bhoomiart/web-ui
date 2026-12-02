@@ -41,6 +41,74 @@ export async function getInventoryWithProduct() {
   return data ?? [];
 }
 
+/**
+ * Returns active ready_to_ship products that have no base-product inventory
+ * row (variant_id IS NULL). These products will appear out-of-stock on the
+ * storefront but are invisible on the admin inventory page.
+ * Used to show a "needs inventory setup" warning on /admin/inventory.
+ */
+export async function getReadyToShipProductsWithoutInventory() {
+  const supabase = await createClient();
+
+  const { data: products, error: prodError } = await supabase
+    .from('products')
+    .select('id, name, slug, status, availability_type')
+    .eq('status', 'active')
+    .eq('availability_type', 'ready_to_ship');
+
+  if (prodError) throw new Error(`getReadyToShipProductsWithoutInventory: ${prodError.message}`);
+  if (!products || products.length === 0) return [];
+
+  const ids = products.map((p) => p.id);
+
+  const { data: inventoryRows, error: invError } = await supabase
+    .from('inventory')
+    .select('product_id')
+    .in('product_id', ids)
+    .is('variant_id', null);
+
+  if (invError) throw new Error(`getReadyToShipProductsWithoutInventory: ${invError.message}`);
+
+  const hasRow = new Set((inventoryRows ?? []).map((r) => r.product_id));
+  return products.filter((p) => !hasRow.has(p.id));
+}
+
+/**
+ * Returns active products whose availability_type is 'out_of_stock' but
+ * have no row in the inventory table (or only rows for variants, not the
+ * base product). These products are out of stock on the storefront but
+ * would be invisible to queries that only read the inventory table.
+ */
+export async function getOutOfStockProductsWithoutInventory() {
+  const supabase = await createClient();
+
+  // Fetch all active products flagged out_of_stock
+  const { data: flaggedProducts, error: prodError } = await supabase
+    .from('products')
+    .select('id, name, slug, status, availability_type')
+    .eq('status', 'active')
+    .eq('availability_type', 'out_of_stock');
+
+  if (prodError) throw new Error(`getOutOfStockProductsWithoutInventory: ${prodError.message}`);
+  if (!flaggedProducts || flaggedProducts.length === 0) return [];
+
+  const ids = flaggedProducts.map((p) => p.id);
+
+  // Find which of those have a base-product inventory row (variant_id IS NULL)
+  const { data: inventoryRows, error: invError } = await supabase
+    .from('inventory')
+    .select('product_id')
+    .in('product_id', ids)
+    .is('variant_id', null);
+
+  if (invError) throw new Error(`getOutOfStockProductsWithoutInventory: ${invError.message}`);
+
+  const hasInventoryRow = new Set((inventoryRows ?? []).map((r) => r.product_id));
+
+  // Return only those without a base inventory row
+  return flaggedProducts.filter((p) => !hasInventoryRow.has(p.id));
+}
+
 // ─── Stock reservation ─────────────────────────────────────────────────────
 // Reservation happens inside create_order_with_stock() (migration 023), in the same
 // transaction as the order, under row locks. There is intentionally no separate

@@ -106,6 +106,21 @@ export async function POST(request: NextRequest) {
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
+  // For ready_to_ship products, create an inventory row immediately so the
+  // product shows up in /admin/inventory and the storefront doesn't treat it
+  // as out-of-stock solely due to a missing row.
+  const availabilityType = (body.availability_type as string | undefined) ?? 'ready_to_ship';
+  if (availabilityType === 'ready_to_ship') {
+    await admin.from('inventory').insert({
+      product_id: product.id,
+      variant_id: null,
+      reserved_stock: 0,
+      total_stock: 0,
+      tracking_enabled: true,
+      low_stock_threshold: 5,
+    });
+  }
+
   // Audit log
   await admin.from('audit_logs').insert({
     actor_id: auth.user.id,

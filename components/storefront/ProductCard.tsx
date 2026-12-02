@@ -20,6 +20,7 @@ export interface ProductCardData {
   name: string;
   slug: string;
   price: number | null;
+  compare_at_price?: number | null;
   short_description?: string | null;
   availability_type: 'ready_to_ship' | 'made_to_order' | 'out_of_stock';
   is_new_arrival?: boolean;
@@ -265,18 +266,54 @@ export function ProductCard({ product, size = 'md', priority = false }: ProductC
         )}
 
         {/* Price + availability */}
-        <div className="flex items-center gap-[var(--spacing-2)] mt-auto pt-[var(--spacing-1)]">
+        <div className="mt-auto pt-[var(--spacing-1)]">
           {price ? (
-            <span
-              className="text-[var(--font-size-base)] font-bold"
-              style={{ color: 'var(--color-brand-primary)' }}
-            >
-              {price}
-            </span>
+            product.compare_at_price != null && product.compare_at_price > (product.price ?? 0) ? (
+              <div className="flex flex-col gap-0.5">
+                <div className="flex items-center gap-[var(--spacing-2)] flex-wrap">
+                  <span
+                    className="text-[var(--font-size-base)] font-bold"
+                    style={{ color: 'var(--color-brand-primary)' }}
+                  >
+                    {price}
+                  </span>
+                  <span
+                    className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider"
+                    style={{
+                      background: 'var(--color-success-light)',
+                      color: 'var(--color-success)',
+                    }}
+                  >
+                    {Math.round(
+                      ((product.compare_at_price - (product.price ?? 0)) /
+                        product.compare_at_price) *
+                        100
+                    )}
+                    % off
+                  </span>
+                  <AvailabilityBadge type={product.availability_type} />
+                </div>
+                <span className="text-xs text-[var(--color-earth-400)] line-through">
+                  {formatPrice(product.compare_at_price)}
+                </span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-[var(--spacing-2)]">
+                <span
+                  className="text-[var(--font-size-base)] font-bold"
+                  style={{ color: 'var(--color-brand-primary)' }}
+                >
+                  {price}
+                </span>
+                <AvailabilityBadge type={product.availability_type} />
+              </div>
+            )
           ) : (
-            <span className="text-sm text-[var(--color-earth-400)]">Price on request</span>
+            <div className="flex items-center gap-[var(--spacing-2)]">
+              <span className="text-sm text-[var(--color-earth-400)]">Price on request</span>
+              <AvailabilityBadge type={product.availability_type} />
+            </div>
           )}
-          <AvailabilityBadge type={product.availability_type} />
         </div>
 
         {/* Quick add + live stock */}

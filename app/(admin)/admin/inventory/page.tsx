@@ -13,9 +13,13 @@ import Link from 'next/link';
 import { requireStaff } from '@/lib/auth/admin';
 import { AdminPageHeader } from '@/components/layout/AdminPageHeader';
 import { Spinner } from '@/components/ui/Spinner';
-import { getInventoryWithProduct } from '@/lib/db/inventory';
+import {
+  getInventoryWithProduct,
+  getReadyToShipProductsWithoutInventory,
+} from '@/lib/db/inventory';
 import { listRestockSubscriptions } from '@/lib/db/restock';
 import { StockAdjustClient } from './StockAdjustClient';
+import { CreateInventoryClient } from './CreateInventoryClient';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -104,8 +108,9 @@ export default async function InventoryPage() {
 async function InventoryContent() {
   await requireStaff();
 
-  const [rows, { subscriptions }] = await Promise.all([
+  const [rows, missingInventory, { subscriptions }] = await Promise.all([
     getInventoryWithProduct(),
+    getReadyToShipProductsWithoutInventory(),
     listRestockSubscriptions({ status: 'active' }),
   ]);
 
@@ -138,6 +143,39 @@ async function InventoryContent() {
 
   return (
     <div>
+      {/* ── Missing inventory warning ── */}
+      {missingInventory.length > 0 && (
+        <div
+          className="mb-[var(--spacing-5)] rounded-[var(--radius-lg)] border px-[var(--spacing-4)] py-[var(--spacing-3)]"
+          style={{
+            borderColor: 'var(--color-warning)',
+            background: 'var(--color-warning-light)',
+          }}
+        >
+          <p
+            className="text-sm font-semibold mb-[var(--spacing-1)]"
+            style={{ color: 'var(--color-warning)' }}
+          >
+            {missingInventory.length} Ready-to-Ship product
+            {missingInventory.length !== 1 ? 's' : ''} missing an inventory record
+          </p>
+          <p className="text-xs text-[var(--color-earth-600)] mb-[var(--spacing-3)]">
+            These products show as out of stock on the storefront because they have no stock entry.
+            Click &ldquo;Set Up Stock&rdquo; to create the record and enter the initial quantity.
+          </p>
+          <ul className="flex flex-col gap-[var(--spacing-2)]">
+            {missingInventory.map((p) => (
+              <li key={p.id} className="flex items-center gap-[var(--spacing-3)]">
+                <span className="text-xs font-semibold text-[var(--color-earth-800)]">
+                  {p.name}
+                </span>
+                <CreateInventoryClient productId={p.id} productName={p.name} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {/* ── Overview cards ── */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-[var(--spacing-4)] mb-[var(--spacing-6)]">
         <MetricCard label="Total SKUs" value={total} />

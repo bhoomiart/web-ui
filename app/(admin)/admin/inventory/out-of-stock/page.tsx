@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { requireStaff } from '@/lib/auth/admin';
 import { AdminPageHeader } from '@/components/layout/AdminPageHeader';
 import { Spinner } from '@/components/ui/Spinner';
-import { getInventoryWithProduct } from '@/lib/db/inventory';
+import { getInventoryWithProduct, getOutOfStockProductsWithoutInventory } from '@/lib/db/inventory';
 import { listRestockSubscriptions } from '@/lib/db/restock';
 import { StockAdjustClient } from '../StockAdjustClient';
 
@@ -51,8 +51,9 @@ export default async function OutOfStockPage() {
 async function OutOfStockContent() {
   await requireStaff();
 
-  const [rows, { subscriptions }] = await Promise.all([
+  const [rows, flaggedProducts, { subscriptions }] = await Promise.all([
     getInventoryWithProduct(),
+    getOutOfStockProductsWithoutInventory(),
     listRestockSubscriptions({ status: 'active' }),
   ]);
 
@@ -66,7 +67,29 @@ async function OutOfStockContent() {
   type InventoryRow = (typeof rows)[number] & { products: Product };
   const all = rows as InventoryRow[];
 
-  const filtered = all.filter((r) => (r.available_stock ?? 0) === 0);
+  // Products with an inventory row whose stock hit zero
+  const fromInventory = all.filter((r) => (r.available_stock ?? 0) === 0);
+
+  // Products flagged out_of_stock on the products table but with no inventory row.
+  // Synthesise a minimal display-only shape so the table can render them uniformly.
+  const fromFlag = flaggedProducts.map((p) => ({
+    id: `flag-${p.id}`, // synthetic id — no inventory row exists
+    product_id: p.id,
+    variant_id: null,
+    available_stock: 0,
+    reserved_stock: 0,
+    tracking_enabled: false,
+    low_stock_threshold: null,
+    created_at: '',
+    updated_at: '',
+    products: p,
+  })) as unknown as InventoryRow[];
+
+  // Deduplicate: if a product already appears via its inventory row, don't add it again
+  const inventoryProductIds = new Set(fromInventory.map((r) => r.product_id));
+  const uniqueFromFlag = fromFlag.filter((r) => !inventoryProductIds.has(r.product_id));
+
+  const filtered = [...fromInventory, ...uniqueFromFlag];
 
   // Build subscriber count per product
   const subCountByProduct: Record<string, number> = {};
@@ -157,11 +180,21 @@ async function OutOfStockContent() {
                   )}
                 </td>
                 <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-right whitespace-nowrap">
-                  <StockAdjustClient
-                    inventoryId={row.id}
-                    productName={row.products?.name ?? 'Product'}
-                    availableStock={0}
-                  />
+                  {row.id.startsWith('flag-') ? (
+                    <Link
+                      href={`/admin/products/${row.product_id}/edit`}
+                      className="text-xs text-[var(--color-brand-primary)] hover:underline font-semibold"
+                      title="No inventory row — edit product to change availability"
+                    >
+                      Edit Product
+                    </Link>
+                  ) : (
+                    <StockAdjustClient
+                      inventoryId={row.id}
+                      productName={row.products?.name ?? 'Product'}
+                      availableStock={0}
+                    />
+                  )}
                 </td>
               </tr>
             );

@@ -13,12 +13,13 @@ import Link from 'next/link';
 import { requireStaff } from '@/lib/auth/admin';
 import { AdminPageHeader } from '@/components/layout/AdminPageHeader';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { DeleteProductClient } from './DeleteProductClient';
 
 type StatusFilter = 'all' | 'active' | 'draft' | 'archived';
 
 const STATUS_TABS: { key: StatusFilter; label: string }[] = [
-  { key: 'all', label: 'All' },
   { key: 'active', label: 'Active' },
+  { key: 'all', label: 'All' },
   { key: 'draft', label: 'Draft' },
   { key: 'archived', label: 'Archived' },
 ];
@@ -85,7 +86,7 @@ export default async function ProductsPage({
   await requireStaff();
 
   const { status: rawStatus } = await searchParams;
-  const statusFilter = (typeof rawStatus === 'string' ? rawStatus : 'all') as StatusFilter;
+  const statusFilter = (typeof rawStatus === 'string' ? rawStatus : 'active') as StatusFilter;
 
   const admin = createAdminClient();
   let query = admin
@@ -139,7 +140,7 @@ export default async function ProductsPage({
           return (
             <Link
               key={tab.key}
-              href={tab.key === 'all' ? '/admin/products' : `/admin/products?status=${tab.key}`}
+              href={tab.key === 'active' ? '/admin/products' : `/admin/products?status=${tab.key}`}
               className={`px-[var(--spacing-4)] py-[var(--spacing-2)] text-sm font-semibold border-b-2 transition-colors -mb-px ${
                 active
                   ? 'border-[var(--color-brand-primary)] text-[var(--color-brand-primary)]'
@@ -259,12 +260,34 @@ export default async function ProductsPage({
                     })}
                   </td>
                   <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-right">
-                    <Link
-                      href={`/admin/products/${product.id}/edit`}
-                      className="text-[var(--color-brand-primary)] hover:underline font-medium text-xs"
-                    >
-                      Edit
-                    </Link>
+                    <div className="inline-flex items-center gap-[var(--spacing-1)]">
+                      {/* Edit */}
+                      <Link
+                        href={`/admin/products/${product.id}/edit`}
+                        className="p-1.5 rounded-[var(--radius-sm)] text-[var(--color-earth-400)] hover:text-[var(--color-brand-primary)] hover:bg-[var(--color-earth-100)] transition-colors"
+                        aria-label={`Edit ${product.name}`}
+                        title="Edit"
+                      >
+                        <svg
+                          className="w-4 h-4"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M11.5 2.5a1.414 1.414 0 0 1 2 2L5 13H3v-2L11.5 2.5z" />
+                        </svg>
+                      </Link>
+                      {/* Remove — disabled for archived products */}
+                      <DeleteProductClient
+                        productId={product.id}
+                        productName={product.name}
+                        disabled={product.status === 'archived'}
+                      />
+                    </div>
                   </td>
                 </tr>
               ))}
