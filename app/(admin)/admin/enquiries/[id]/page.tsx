@@ -234,6 +234,7 @@ async function EnquiryDetailContent({ params }: { params: Promise<{ id: string }
             phone={enq.phone ?? ''}
             whatsappNumber={enq.whatsapp_number ?? ''}
             enquiryRef={enq.enquiry_ref}
+            estimatedTotal={enq.estimated_total}
           />
 
           {/* Customer info card */}
