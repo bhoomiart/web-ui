@@ -728,7 +728,14 @@ function CraftsmanshipSection() {
               </svg>
             </div>
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-[var(--spacing-4)] text-center p-[var(--spacing-8)]">
-              <p className="text-5xl opacity-30">🏺</p>
+              <Image
+                src="/pot.png"
+                alt=""
+                width={120}
+                height={120}
+                className="opacity-100"
+                aria-hidden="true"
+              />
               <p className="heading-5 text-[var(--color-earth-600)]">Art from the Earth</p>
             </div>
           </div>

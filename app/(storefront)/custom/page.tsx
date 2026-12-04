@@ -20,25 +20,99 @@ export const metadata: Metadata = {
 
 const CUSTOM_TYPES = [
   {
-    emoji: '🎁',
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="w-8 h-8 text-[var(--color-brand-primary)]"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {/* Gift box */}
+        <rect x="4" y="13" width="24" height="16" rx="2" />
+        <rect x="2" y="9" width="28" height="5" rx="1.5" />
+        <line x1="16" y1="9" x2="16" y2="29" />
+        {/* Ribbon bow */}
+        <path d="M16 9 C13 9 10 6 12 4 C14 2 16 5 16 9Z" />
+        <path d="M16 9 C19 9 22 6 20 4 C18 2 16 5 16 9Z" />
+      </svg>
+    ),
     title: 'Personalised Gifts',
     description:
       'Handcrafted pieces with custom engravings, names, or messages — perfect for weddings, housewarming, and special occasions.',
   },
   {
-    emoji: '🏡',
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="w-8 h-8 text-[var(--color-brand-primary)]"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {/* Terracotta pot / planter */}
+        <path d="M10 10 L8 24 Q8 27 11 27 L21 27 Q24 27 24 24 L22 10 Z" />
+        <line x1="8" y1="13" x2="24" y2="13" />
+        <rect x="10" y="7" width="12" height="4" rx="1.5" />
+        {/* Plant sprout */}
+        <path d="M16 10 Q16 5 20 3" />
+        <path d="M16 8 Q14 5 11 5" />
+      </svg>
+    ),
     title: 'Home Décor',
     description:
       'Bespoke pots, planters, sculptures, and wall art designed to complement your space.',
   },
   {
-    emoji: '🏢',
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="w-8 h-8 text-[var(--color-brand-primary)]"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {/* Briefcase / corporate */}
+        <rect x="4" y="11" width="24" height="17" rx="2" />
+        <path d="M11 11 V8 Q11 5 16 5 Q21 5 21 8 V11" />
+        <line x1="4" y1="19" x2="28" y2="19" />
+        <line x1="16" y1="19" x2="16" y2="23" />
+      </svg>
+    ),
     title: 'Corporate Gifts',
     description:
       'Branded or unbranded sets that make thoughtful, memorable gifts for clients and teams.',
   },
   {
-    emoji: '🎨',
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="w-8 h-8 text-[var(--color-brand-primary)]"
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {/* Paintbrush / art commission */}
+        <path d="M22 3 L29 10 L14 25 L5 27 L7 18 Z" />
+        <line x1="19" y1="6" x2="26" y2="13" />
+        {/* Brush tip */}
+        <path d="M7 18 Q5 24 5 27 Q8 26 14 25" />
+        {/* Circular flourish for 'art' */}
+        <circle cx="6.5" cy="25.5" r="1.5" fill="currentColor" stroke="none" />
+      </svg>
+    ),
     title: 'Art Commissions',
     description:
       'Collaborate with our artisans on a one-of-a-kind sculptural work — your concept, their craft.',
@@ -93,9 +167,7 @@ export default function CustomPage() {
               key={type.title}
               className="bg-white rounded-[var(--radius-xl)] border border-[var(--color-earth-200)] p-[var(--spacing-6)] shadow-[var(--shadow-card)]"
             >
-              <span className="text-3xl mb-[var(--spacing-4)] block" aria-hidden="true">
-                {type.emoji}
-              </span>
+              <span className="mb-[var(--spacing-4)] block">{type.icon}</span>
               <h3 className="heading-5 mb-[var(--spacing-2)]">{type.title}</h3>
               <p className="body-small">{type.description}</p>
             </div>

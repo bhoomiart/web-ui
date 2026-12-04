@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { connection } from 'next/server';
 import { getCategoryBySlug, getSubcategoryBySlug } from '@/lib/db/categories';
 import { createClient } from '@/lib/supabase/server';
 import { ProductCard } from '@/components/storefront/ProductCard';
@@ -24,6 +25,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string; sub: string }>;
 }): Promise<Metadata> {
+  await connection();
   const { slug, sub } = await params;
   const [category, subcategory] = await Promise.all([
     getCategoryBySlug(slug),
@@ -54,6 +56,7 @@ export default async function SubcategoryPage({
 }: {
   params: Promise<{ slug: string; sub: string }>;
 }) {
+  await connection();
   const { slug, sub } = await params;
   const [category, subcategory] = await Promise.all([
     getCategoryBySlug(slug),
