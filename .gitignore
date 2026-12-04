@@ -44,3 +44,5 @@ next-env.d.ts
 /qa/reports/
 /test-results/
 /playwright-report/
+/.playwright-mcp/
+/tests/screenshots/
