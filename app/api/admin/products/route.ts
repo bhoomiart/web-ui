@@ -121,6 +121,14 @@ export async function POST(request: NextRequest) {
     });
   }
 
+  // Assign category if provided
+  const categoryId = (body.category_id as string | undefined)?.trim() || null;
+  if (categoryId) {
+    await admin
+      .from('product_category_map')
+      .insert({ product_id: product.id, category_id: categoryId });
+  }
+
   // Audit log
   await admin.from('audit_logs').insert({
     actor_id: auth.user.id,

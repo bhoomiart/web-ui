@@ -99,6 +99,14 @@ export async function PATCH(request: NextRequest, { params }: Params) {
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
+  // Sync category mapping if category_id was submitted
+  const categoryId = (body.category_id as string | undefined)?.trim() || null;
+  if (categoryId) {
+    // Replace any existing mapping for this product
+    await admin.from('product_category_map').delete().eq('product_id', id);
+    await admin.from('product_category_map').insert({ product_id: id, category_id: categoryId });
+  }
+
   await admin.from('audit_logs').insert({
     actor_id: auth.user.id,
     action: 'product.update',

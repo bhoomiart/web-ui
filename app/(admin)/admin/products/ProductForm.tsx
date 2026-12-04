@@ -54,6 +54,7 @@ interface ProductFormProps {
   product?: ProductData;
   categories: Category[];
   media?: MediaItem[];
+  currentCategoryId?: string | null;
 }
 
 const TABS = [
@@ -101,7 +102,12 @@ function collectFields(form: HTMLFormElement, booleanFields: string[]): Record<s
   return result;
 }
 
-export function ProductForm({ product, categories, media = [] }: ProductFormProps) {
+export function ProductForm({
+  product,
+  categories,
+  media = [],
+  currentCategoryId,
+}: ProductFormProps) {
   const router = useRouter();
   const isEdit = !!product;
   const [activeTab, setActiveTab] = React.useState<Tab>('Basic Info');
@@ -558,7 +564,12 @@ export function ProductForm({ product, categories, media = [] }: ProductFormProp
           </div>
           {categories.length > 0 && (
             <FormField label="Category" htmlFor="category_id">
-              <Select id="category_id" name="category_id" placeholder="Select category…">
+              <Select
+                id="category_id"
+                name="category_id"
+                placeholder="Select category…"
+                defaultValue={currentCategoryId ?? ''}
+              >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}

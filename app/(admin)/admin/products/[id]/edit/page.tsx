@@ -15,7 +15,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
   const { id } = await params;
 
   const admin = createAdminClient();
-  const [productRes, categoriesRes, mediaRes] = await Promise.all([
+  const [productRes, categoriesRes, mediaRes, categoryMapRes] = await Promise.all([
     admin.from('products').select('*').eq('id', id).single(),
     admin.from('categories').select('id, name').order('display_order', { ascending: true }),
     admin
@@ -23,6 +23,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
       .select('id, url, media_type, alt_text, display_order, image_role')
       .eq('product_id', id)
       .order('display_order', { ascending: true }),
+    admin.from('product_category_map').select('category_id').eq('product_id', id).maybeSingle(),
   ]);
 
   if (productRes.error || !productRes.data) notFound();
@@ -30,6 +31,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
   const product = productRes.data;
   const categories = categoriesRes.data ?? [];
   const media = mediaRes.data ?? [];
+  const currentCategoryId = categoryMapRes.data?.category_id ?? null;
 
   return (
     <div>
@@ -43,7 +45,12 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
         ]}
       />
 
-      <ProductForm product={product} categories={categories} media={media} />
+      <ProductForm
+        product={product}
+        categories={categories}
+        media={media}
+        currentCategoryId={currentCategoryId}
+      />
     </div>
   );
 }
