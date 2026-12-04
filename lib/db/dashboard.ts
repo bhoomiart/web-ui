@@ -27,6 +27,10 @@ export interface DashboardMetrics {
     returnRequested: number;
     refundPending: number;
   };
+  enquiries: {
+    new: number;
+    contacted: number;
+  };
   inventory: {
     outOfStock: number;
     lowStock: number;
@@ -55,6 +59,7 @@ export async function getDashboardMetrics(): Promise<DashboardMetrics> {
     reviewCounts,
     pendingReturns,
     attentionItems,
+    enquiryCounts,
   ] = await Promise.all([
     // Products by status
     admin.from('products').select('status'),
@@ -98,6 +103,8 @@ export async function getDashboardMetrics(): Promise<DashboardMetrics> {
         'refund_approved',
         'refund_processing',
       ]),
+    // Enquiry counts by status
+    admin.from('enquiries').select('status'),
   ]);
 
   // Product counts
@@ -158,10 +165,21 @@ export async function getDashboardMetrics(): Promise<DashboardMetrics> {
     { pending: 0, approved: 0 }
   );
 
+  // Enquiry counts
+  const enquiries = (enquiryCounts.data ?? []).reduce(
+    (acc: { new: number; contacted: number }, e: { status: string }) => {
+      if (e.status === 'new') acc.new++;
+      if (e.status === 'contacted') acc.contacted++;
+      return acc;
+    },
+    { new: 0, contacted: 0 }
+  );
+
   return {
     products,
     categories: { total: categoryCounts.count ?? 0 },
     orders,
+    enquiries,
     inventory: {
       outOfStock: inventoryOutOfStock.count ?? 0,
       lowStock: lowStockCount,

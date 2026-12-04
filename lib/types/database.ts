@@ -18,6 +18,7 @@ export type Database = {
           record_id: string | null;
           table_name: string | null;
         };
+        ComputedFields: never;
         Insert: {
           action: string;
           actor_id?: string | null;
@@ -57,6 +58,7 @@ export type Database = {
           subtitle: string | null;
           title: string | null;
         };
+        ComputedFields: never;
         Insert: {
           cta_text?: string | null;
           cta_url?: string | null;
@@ -90,6 +92,7 @@ export type Database = {
           status: string;
           title: string;
         };
+        ComputedFields: never;
         Insert: {
           body?: string | null;
           id?: string;
@@ -123,6 +126,7 @@ export type Database = {
           variant_id: string | null;
           variant_key: string | null;
         };
+        ComputedFields: never;
         Insert: {
           cart_id: string;
           created_at?: string;
@@ -131,7 +135,7 @@ export type Database = {
           quantity: number;
           updated_at?: string;
           variant_id?: string | null;
-          variant_key?: string | null;
+          variant_key?: never;
         };
         Update: {
           cart_id?: string;
@@ -141,7 +145,7 @@ export type Database = {
           quantity?: number;
           updated_at?: string;
           variant_id?: string | null;
-          variant_key?: string | null;
+          variant_key?: never;
         };
         Relationships: [
           {
@@ -174,6 +178,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: string;
@@ -202,6 +207,7 @@ export type Database = {
           slug: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           description?: string | null;
@@ -236,6 +242,7 @@ export type Database = {
           display_order: number;
           product_id: string;
         };
+        ComputedFields: never;
         Insert: {
           collection_id: string;
           display_order?: number;
@@ -263,6 +270,37 @@ export type Database = {
           },
         ];
       };
+      collections: {
+        Row: {
+          description: string | null;
+          id: string;
+          image_url: string | null;
+          is_visible: boolean;
+          name: string;
+          slug: string;
+          type: Database['public']['Enums']['collection_type'];
+        };
+        ComputedFields: never;
+        Insert: {
+          description?: string | null;
+          id?: string;
+          image_url?: string | null;
+          is_visible?: boolean;
+          name: string;
+          slug: string;
+          type: Database['public']['Enums']['collection_type'];
+        };
+        Update: {
+          description?: string | null;
+          id?: string;
+          image_url?: string | null;
+          is_visible?: boolean;
+          name?: string;
+          slug?: string;
+          type?: Database['public']['Enums']['collection_type'];
+        };
+        Relationships: [];
+      };
       customer_addresses: {
         Row: {
           address_line1: string;
@@ -279,6 +317,7 @@ export type Database = {
           updated_at: string;
           user_id: string;
         };
+        ComputedFields: never;
         Insert: {
           address_line1: string;
           address_line2?: string | null;
@@ -311,35 +350,121 @@ export type Database = {
         };
         Relationships: [];
       };
-      collections: {
+      enquiries: {
         Row: {
-          description: string | null;
+          created_at: string;
+          customer_name: string | null;
+          email: string | null;
+          enquiry_ref: string;
+          estimated_total: number;
           id: string;
-          image_url: string | null;
-          is_visible: boolean;
-          name: string;
-          slug: string;
-          type: Database['public']['Enums']['collection_type'];
+          note: string | null;
+          order_id: string | null;
+          phone: string | null;
+          status: Database['public']['Enums']['enquiry_status'];
+          stock_released: boolean;
+          updated_at: string;
+          user_id: string;
+          whatsapp_number: string | null;
         };
+        ComputedFields: never;
         Insert: {
-          description?: string | null;
+          created_at?: string;
+          customer_name?: string | null;
+          email?: string | null;
+          enquiry_ref: string;
+          estimated_total?: number;
           id?: string;
-          image_url?: string | null;
-          is_visible?: boolean;
-          name: string;
-          slug: string;
-          type: Database['public']['Enums']['collection_type'];
+          note?: string | null;
+          order_id?: string | null;
+          phone?: string | null;
+          status?: Database['public']['Enums']['enquiry_status'];
+          stock_released?: boolean;
+          updated_at?: string;
+          user_id: string;
+          whatsapp_number?: string | null;
         };
         Update: {
-          description?: string | null;
+          created_at?: string;
+          customer_name?: string | null;
+          email?: string | null;
+          enquiry_ref?: string;
+          estimated_total?: number;
           id?: string;
-          image_url?: string | null;
-          is_visible?: boolean;
-          name?: string;
-          slug?: string;
-          type?: Database['public']['Enums']['collection_type'];
+          note?: string | null;
+          order_id?: string | null;
+          phone?: string | null;
+          status?: Database['public']['Enums']['enquiry_status'];
+          stock_released?: boolean;
+          updated_at?: string;
+          user_id?: string;
+          whatsapp_number?: string | null;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'enquiries_order_id_fkey';
+            columns: ['order_id'];
+            isOneToOne: false;
+            referencedRelation: 'orders';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      enquiry_items: {
+        Row: {
+          enquiry_id: string;
+          id: string;
+          line_total: number;
+          product_id: string;
+          quantity: number;
+          snapshot: NonNullable<Json>;
+          unit_price: number;
+          variant_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          enquiry_id: string;
+          id?: string;
+          line_total: number;
+          product_id: string;
+          quantity: number;
+          snapshot?: NonNullable<Json>;
+          unit_price: number;
+          variant_id?: string | null;
+        };
+        Update: {
+          enquiry_id?: string;
+          id?: string;
+          line_total?: number;
+          product_id?: string;
+          quantity?: number;
+          snapshot?: NonNullable<Json>;
+          unit_price?: number;
+          variant_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'enquiry_items_enquiry_id_fkey';
+            columns: ['enquiry_id'];
+            isOneToOne: false;
+            referencedRelation: 'enquiries';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'enquiry_items_product_id_fkey';
+            columns: ['product_id'];
+            isOneToOne: false;
+            referencedRelation: 'products';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'enquiry_items_variant_id_fkey';
+            columns: ['variant_id'];
+            isOneToOne: false;
+            referencedRelation: 'product_variants';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       homepage_sections: {
         Row: {
@@ -350,6 +475,7 @@ export type Database = {
           section_key: string;
           title: string | null;
         };
+        ComputedFields: never;
         Insert: {
           config?: Json | null;
           display_order?: number;
@@ -379,8 +505,9 @@ export type Database = {
           tracking_enabled: boolean;
           variant_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
-          available_stock?: number | null;
+          available_stock?: never;
           id?: string;
           low_stock_threshold?: number;
           product_id: string;
@@ -390,7 +517,7 @@ export type Database = {
           variant_id?: string | null;
         };
         Update: {
-          available_stock?: number | null;
+          available_stock?: never;
           id?: string;
           low_stock_threshold?: number;
           product_id?: string;
@@ -430,6 +557,7 @@ export type Database = {
           reason: string | null;
           return_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           actor_id?: string | null;
           change_qty: number;
@@ -494,19 +622,20 @@ export type Database = {
           order_id: string;
           product_id: string;
           quantity: number;
-          snapshot: Json;
+          snapshot: NonNullable<Json>;
           status: Database['public']['Enums']['order_status'];
           unit_price: number;
           variant_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           id?: string;
           item_total: number;
           order_id: string;
           product_id: string;
           quantity: number;
+          snapshot: NonNullable<Json>;
           status?: Database['public']['Enums']['order_status'];
-          snapshot: Json;
           unit_price: number;
           variant_id?: string | null;
         };
@@ -516,7 +645,7 @@ export type Database = {
           order_id?: string;
           product_id?: string;
           quantity?: number;
-          snapshot?: Json;
+          snapshot?: NonNullable<Json>;
           status?: Database['public']['Enums']['order_status'];
           unit_price?: number;
           variant_id?: string | null;
@@ -556,6 +685,7 @@ export type Database = {
           order_item_id: string | null;
           previous_status: string | null;
         };
+        ComputedFields: never;
         Insert: {
           actor_id?: string | null;
           created_at?: string;
@@ -591,6 +721,13 @@ export type Database = {
             referencedRelation: 'orders';
             referencedColumns: ['id'];
           },
+          {
+            foreignKeyName: 'order_status_history_order_item_id_fkey';
+            columns: ['order_item_id'];
+            isOneToOne: false;
+            referencedRelation: 'order_items';
+            referencedColumns: ['id'];
+          },
         ];
       };
       orders: {
@@ -620,6 +757,7 @@ export type Database = {
           updated_at: string;
           user_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           address_line1?: string | null;
           address_line2?: string | null;
@@ -685,6 +823,7 @@ export type Database = {
           title: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           body?: string | null;
           id?: string;
@@ -712,6 +851,7 @@ export type Database = {
           category_id: string;
           product_id: string;
         };
+        ComputedFields: never;
         Insert: {
           category_id: string;
           product_id: string;
@@ -747,6 +887,7 @@ export type Database = {
           product_id: string;
           url: string;
         };
+        ComputedFields: never;
         Insert: {
           alt_text?: string | null;
           display_order?: number;
@@ -783,6 +924,7 @@ export type Database = {
           recommended_id: string;
           type: string;
         };
+        ComputedFields: never;
         Insert: {
           display_order?: number;
           id?: string;
@@ -827,6 +969,7 @@ export type Database = {
           rating: number;
           status: Database['public']['Enums']['review_status'];
         };
+        ComputedFields: never;
         Insert: {
           admin_response?: string | null;
           body?: string | null;
@@ -873,6 +1016,7 @@ export type Database = {
           product_id: string;
           subcategory_id: string;
         };
+        ComputedFields: never;
         Insert: {
           product_id: string;
           subcategory_id: string;
@@ -903,6 +1047,7 @@ export type Database = {
           product_id: string;
           tag_id: string;
         };
+        ComputedFields: never;
         Insert: {
           product_id: string;
           tag_id: string;
@@ -934,6 +1079,7 @@ export type Database = {
           name: string;
           slug: string;
         };
+        ComputedFields: never;
         Insert: {
           id?: string;
           name: string;
@@ -956,6 +1102,7 @@ export type Database = {
           sku: string | null;
           status: string;
         };
+        ComputedFields: never;
         Insert: {
           attributes?: Json | null;
           id?: string;
@@ -1023,6 +1170,7 @@ export type Database = {
           vendor: string | null;
           weight_grams: number | null;
         };
+        ComputedFields: never;
         Insert: {
           art_type?: string | null;
           availability_type?: Database['public']['Enums']['availability_type'];
@@ -1110,6 +1258,7 @@ export type Database = {
           phone: string | null;
           role: Database['public']['Enums']['user_role'];
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           email?: string | null;
@@ -1128,6 +1277,34 @@ export type Database = {
         };
         Relationships: [];
       };
+      push_subscriptions: {
+        Row: {
+          auth_key: string;
+          created_at: string;
+          endpoint: string;
+          id: string;
+          p256dh: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          auth_key: string;
+          created_at?: string;
+          endpoint: string;
+          id?: string;
+          p256dh: string;
+          user_id: string;
+        };
+        Update: {
+          auth_key?: string;
+          created_at?: string;
+          endpoint?: string;
+          id?: string;
+          p256dh?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       refund_status_history: {
         Row: {
           actor_id: string | null;
@@ -1138,6 +1315,7 @@ export type Database = {
           previous_status: string | null;
           refund_id: string;
         };
+        ComputedFields: never;
         Insert: {
           actor_id?: string | null;
           created_at?: string;
@@ -1186,6 +1364,7 @@ export type Database = {
           refund_type: Database['public']['Enums']['refund_type'];
           return_request_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           actor_id: string;
           amount: number;
@@ -1243,6 +1422,7 @@ export type Database = {
           status: Database['public']['Enums']['notification_status'];
           subscription_id: string;
         };
+        ComputedFields: never;
         Insert: {
           attempt_at?: string;
           id?: string;
@@ -1287,6 +1467,7 @@ export type Database = {
           subscribed_at: string;
           variant_id: string | null;
         };
+        ComputedFields: never;
         Insert: {
           channel?: Database['public']['Enums']['notification_channel'];
           email?: string | null;
@@ -1332,6 +1513,7 @@ export type Database = {
           quantity: number;
           return_request_id: string;
         };
+        ComputedFields: never;
         Insert: {
           id?: string;
           image_urls?: string[];
@@ -1366,33 +1548,34 @@ export type Database = {
       return_requests: {
         Row: {
           admin_notes: string | null;
-          photos: string[];
           created_at: string;
           description: string | null;
           id: string;
           order_id: string;
+          photos: string[];
           reason: Database['public']['Enums']['return_reason'];
           status: Database['public']['Enums']['return_status'];
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           admin_notes?: string | null;
-          photos?: string[];
           created_at?: string;
           description?: string | null;
           id?: string;
           order_id: string;
+          photos?: string[];
           reason: Database['public']['Enums']['return_reason'];
           status?: Database['public']['Enums']['return_status'];
           updated_at?: string;
         };
         Update: {
           admin_notes?: string | null;
-          photos?: string[];
           created_at?: string;
           description?: string | null;
           id?: string;
           order_id?: string;
+          photos?: string[];
           reason?: Database['public']['Enums']['return_reason'];
           status?: Database['public']['Enums']['return_status'];
           updated_at?: string;
@@ -1414,6 +1597,7 @@ export type Database = {
           review_id: string;
           url: string;
         };
+        ComputedFields: never;
         Insert: {
           alt_text?: string | null;
           id?: string;
@@ -1444,6 +1628,7 @@ export type Database = {
           state: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           fee: number;
           free_above?: number | null;
@@ -1467,6 +1652,7 @@ export type Database = {
           updated_at: string;
           value: string;
         };
+        ComputedFields: never;
         Insert: {
           description?: string | null;
           key: string;
@@ -1496,6 +1682,7 @@ export type Database = {
           slug: string;
           updated_at: string;
         };
+        ComputedFields: never;
         Insert: {
           category_id: string;
           created_at?: string;
@@ -1549,14 +1736,49 @@ export type Database = {
         };
         Returns: undefined;
       };
+      apply_item_status: {
+        Args: {
+          p_actor_id: string;
+          p_item_ids: string[];
+          p_new_status: Database['public']['Enums']['order_status'];
+          p_notes?: string;
+          p_order_id: string;
+        };
+        Returns: number;
+      };
+      cancel_return_request: {
+        Args: { p_order_id: string; p_return_id: string };
+        Returns: undefined;
+      };
+      create_enquiry_with_stock: {
+        Args: { p_enquiry: Json; p_items: Json };
+        Returns: Json;
+      };
       create_order_with_stock: {
         Args: { p_clear_cart_for?: string; p_items: Json; p_order: Json };
         Returns: Json;
       };
-      is_admin: { Args: never; Returns: boolean };
-      is_admin_or_staff: { Args: never; Returns: boolean };
+      create_return_request: {
+        Args: {
+          p_description: string;
+          p_items: Json;
+          p_order_id: string;
+          p_reason: Database['public']['Enums']['return_reason'];
+        };
+        Returns: string;
+      };
+      derive_order_status: {
+        Args: { p_order_id: string };
+        Returns: Database['public']['Enums']['order_status'];
+      };
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_admin_or_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
+      release_enquiry_stock: {
+        Args: { p_actor_id?: string; p_enquiry_id: string };
+        Returns: undefined;
+      };
       reserve_stock_for_order: { Args: { p_items: Json }; Returns: undefined };
-      show_limit: { Args: never; Returns: number };
+      show_limit: { Args: Record<PropertyKey, never>; Returns: number };
       show_trgm: { Args: { '': string }; Returns: string[] };
     };
     Enums: {
@@ -1578,6 +1800,7 @@ export type Database = {
         | 'trending'
         | 'customized'
         | 'special';
+      enquiry_status: 'new' | 'contacted' | 'converted' | 'closed';
       media_type: 'image' | 'video';
       notification_channel: 'whatsapp' | 'email' | 'both';
       notification_status: 'pending' | 'sent' | 'failed';
@@ -1752,6 +1975,7 @@ export const Constants = {
         'customized',
         'special',
       ],
+      enquiry_status: ['new', 'contacted', 'converted', 'closed'],
       media_type: ['image', 'video'],
       notification_channel: ['whatsapp', 'email', 'both'],
       notification_status: ['pending', 'sent', 'failed'],

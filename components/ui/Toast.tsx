@@ -148,7 +148,7 @@ function ToastContainer({
       role="region"
       aria-label="Notifications"
       className={
-        'fixed bottom-[var(--spacing-6)] right-[var(--spacing-6)] ' +
+        'fixed bottom-[var(--spacing-6)] left-[var(--spacing-6)] ' +
         'z-[var(--z-index-toast)] flex flex-col gap-[var(--spacing-3)] ' +
         'w-full max-w-sm pointer-events-none'
       }

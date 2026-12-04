@@ -9,6 +9,7 @@
 import { getCurrentUser } from '@/lib/auth/admin';
 import { AdminShell } from '@/components/layout/AdminShell';
 import { AdminRoleProvider } from '@/components/layout/AdminRole';
+import { PushNotificationSetup } from '@/components/admin/PushNotificationSetup';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
@@ -16,7 +17,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <AdminRoleProvider role={user?.role ?? null}>
-      <AdminShell userName={userName}>{children}</AdminShell>
+      <AdminShell userName={userName}>
+        <PushNotificationSetup />
+        {children}
+      </AdminShell>
     </AdminRoleProvider>
   );
 }

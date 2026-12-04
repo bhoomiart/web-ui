@@ -10,12 +10,11 @@
  *   - Optionally add a note (included in the WhatsApp message)
  *
  * On "Order via WhatsApp":
- *   1. Cart is re-validated against live stock.
- *   2. A formatted WhatsApp message is built with item details and subtotal.
- *   3. The browser opens WhatsApp (app / web) with the pre-filled message.
- *
- * No login is required. No order is created in the database at this point.
- * The order is only confirmed once Bhoomi Art confirms via WhatsApp.
+ *   1. Requires sign-in (opens the auth modal if not signed in).
+ *   2. Cart is re-validated against live stock.
+ *   3. POST /api/enquiry reserves stock and records the enquiry in the DB.
+ *   4. A formatted WhatsApp message is built and the browser opens WhatsApp.
+ *   5. Cart is cleared and the customer is redirected to the confirmation page.
  */
 
 import * as React from 'react';
@@ -23,6 +22,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCartStore } from '@/lib/store/cartStore';
+import { useAuthStore } from '@/lib/store/authStore';
+import { useAuthModalStore } from '@/lib/store/authModalStore';
 import { trackEvent } from '@/lib/analytics';
 import { buildWhatsAppUrl, adminPhone, templates } from '@/lib/whatsapp';
 
@@ -59,9 +60,25 @@ export function ReviewOrderClient() {
   const syncWithServer = useCartStore((s) => s.syncWithServer);
   const clearCart = useCartStore((s) => s.clearCart);
 
+  const user = useAuthStore((s) => s.user);
+  const authReady = useAuthStore((s) => s.ready);
+  const openAuth = useAuthModalStore((s) => s.open);
+  const signedIn = authReady ? Boolean(user) : false;
+
   const [note, setNote] = React.useState('');
   const [sending, setSending] = React.useState(false);
   const [validationError, setValidationError] = React.useState<string | null>(null);
+
+  // Open sign-in modal once if not signed in
+  const promptedAuth = React.useRef(false);
+  React.useEffect(() => {
+    if (!hydrated || !authReady || signedIn || promptedAuth.current) return;
+    promptedAuth.current = true;
+    openAuth({
+      reason: 'Sign in to send your order enquiry via WhatsApp',
+      redirectTo: '/checkout',
+    });
+  }, [hydrated, authReady, signedIn, openAuth]);
 
   // Re-validate stock on arrival.
   React.useEffect(() => {
@@ -77,10 +94,20 @@ export function ReviewOrderClient() {
   );
   const adjustedItems = items.filter((i) => i.status === 'adjusted');
   const subtotal = purchasableItems.reduce((n, i) => n + i.price * i.quantity, 0);
-  const canSend = purchasableItems.length > 0 && blockingItems.length === 0 && !syncing;
+  const canSend = purchasableItems.length > 0 && blockingItems.length === 0 && !syncing && signedIn;
 
   async function handleOrderViaWhatsApp() {
     if (sending) return;
+
+    // Guard: must be signed in
+    if (!signedIn) {
+      openAuth({
+        reason: 'Sign in to send your order enquiry via WhatsApp',
+        redirectTo: '/checkout',
+      });
+      return;
+    }
+
     setValidationError(null);
     setSending(true);
 
@@ -139,6 +166,36 @@ export function ReviewOrderClient() {
         currency: 'INR',
       });
 
+      // Record the enquiry in the DB and reserve stock.
+      // This is best-effort: if it fails we still open WhatsApp.
+      try {
+        const enqRes = await fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ enquiryRef: ref, note: note.trim() || undefined }),
+        });
+        if (!enqRes.ok) {
+          const body = (await enqRes.json().catch(() => ({}))) as { error?: string; code?: string };
+          if (enqRes.status === 401) {
+            setValidationError('Please sign in to send your order enquiry.');
+            return;
+          }
+          if (enqRes.status === 409) {
+            // Stock changed between validation and submission — sync and show the error
+            void syncWithServer({ force: true, notify: true });
+            setValidationError(
+              body.error ?? 'Some items changed. Please review your cart and try again.'
+            );
+            return;
+          }
+          // Non-fatal: log but proceed — the WhatsApp message still carries all info
+          console.warn('enquiry: server error', body.error);
+        }
+      } catch {
+        // Network error — proceed anyway
+        console.warn('enquiry: network error, continuing with WhatsApp');
+      }
+
       const url = buildWhatsAppUrl(adminPhone(), message);
       window.open(url, '_blank', 'noopener,noreferrer');
 
@@ -185,6 +242,46 @@ export function ReviewOrderClient() {
         >
           Explore Products
         </Link>
+      </div>
+    );
+  }
+
+  // ── Sign-in wall ───────────────────────────────────────────────────────────
+
+  if (hydrated && authReady && !signedIn) {
+    return (
+      <div className="container-brand py-[var(--spacing-16)] max-w-md mx-auto text-center">
+        <div className="w-16 h-16 rounded-full bg-[var(--color-earth-100)] flex items-center justify-center mx-auto mb-[var(--spacing-5)]">
+          <svg
+            className="w-8 h-8 text-[var(--color-earth-500)]"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="1.75"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+            />
+          </svg>
+        </div>
+        <h1 className="heading-3 mb-[var(--spacing-3)]">Sign in to continue</h1>
+        <p className="body-base text-[var(--color-earth-600)] mb-[var(--spacing-6)]">
+          You need to be signed in to send a WhatsApp order enquiry. Your cart is saved.
+        </p>
+        <button
+          type="button"
+          onClick={() =>
+            openAuth({
+              reason: 'Sign in to send your order enquiry via WhatsApp',
+              redirectTo: '/checkout',
+            })
+          }
+          className="inline-flex items-center gap-[var(--spacing-2)] px-[var(--spacing-6)] py-[var(--spacing-3)] rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white font-semibold hover:bg-[var(--color-earth-700)] transition-colors"
+        >
+          Sign in
+        </button>
       </div>
     );
   }
