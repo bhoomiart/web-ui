@@ -21,9 +21,19 @@
 import * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useCartStore } from '@/lib/store/cartStore';
 import { trackEvent } from '@/lib/analytics';
 import { buildWhatsAppUrl, adminPhone, templates } from '@/lib/whatsapp';
+
+/** Generates a short enquiry reference like ENQ-20261204-3721 */
+function generateEnquiryRef(): string {
+  const date = new Date()
+    .toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
+    .replace(/-/g, '');
+  const rand = String(Math.floor(Math.random() * 9000) + 1000);
+  return `ENQ-${date}-${rand}`;
+}
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bhoomiart.com';
 
@@ -42,9 +52,12 @@ export function ReviewOrderClient() {
     () => false
   );
 
+  const router = useRouter();
+
   const items = useCartStore((s) => s.items);
   const syncing = useCartStore((s) => s.syncing);
   const syncWithServer = useCartStore((s) => s.syncWithServer);
+  const clearCart = useCartStore((s) => s.clearCart);
 
   const [note, setNote] = React.useState('');
   const [sending, setSending] = React.useState(false);
@@ -111,9 +124,13 @@ export function ReviewOrderClient() {
         SITE_URL
       );
 
+      const ref = generateEnquiryRef();
+
       if (note.trim()) {
         message += `\n\n*Note:* ${note.trim()}`;
       }
+
+      message += `\n\n*Enquiry Ref:* ${ref}`;
 
       trackEvent('whatsapp_click', {
         context: 'cart_order',
@@ -124,6 +141,13 @@ export function ReviewOrderClient() {
 
       const url = buildWhatsAppUrl(adminPhone(), message);
       window.open(url, '_blank', 'noopener,noreferrer');
+
+      // Clear the cart so stock availability reflects the pending enquiry
+      // and the customer doesn't accidentally submit the same order twice.
+      void clearCart();
+
+      // Navigate to the confirmation page.
+      router.push(`/order/${ref}`);
     } finally {
       setSending(false);
     }
