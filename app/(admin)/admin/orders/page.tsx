@@ -63,7 +63,7 @@ export default async function OrdersPage({
 
   const { orders } = await listOrders({
     search,
-    status: statusParam,
+    status: statusParam === 'all' ? undefined : statusParam,
     limit: 50,
   });
 
@@ -71,7 +71,7 @@ export default async function OrdersPage({
   function tabHref(tab: { key: TabKey; value?: string }) {
     const params = new URLSearchParams();
     if (search) params.set('q', search);
-    if (tab.value) params.set('status', tab.value);
+    if (tab.value && tab.value !== 'all') params.set('status', tab.value);
     const qs = params.toString();
     return `/admin/orders${qs ? `?${qs}` : ''}`;
   }
