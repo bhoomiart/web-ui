@@ -22,7 +22,7 @@ export function AdminShell({ children, userName }: AdminShellProps) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   return (
-    <div className="flex min-h-screen bg-[var(--color-earth-50)]">
+    <div className="flex h-screen overflow-hidden bg-[var(--color-earth-50)]">
       {/* Sidebar */}
       <AdminSidebar mobileOpen={mobileOpen} onMobileClose={() => setMobileOpen(false)} />
 

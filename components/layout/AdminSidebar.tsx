@@ -422,7 +422,7 @@ export function AdminSidebar({ mobileOpen, onMobileClose }: AdminSidebarProps) {
   return (
     <>
       {/* ── Desktop sidebar ─────────────────────────────────────── */}
-      <aside className="hidden lg:flex shrink-0" aria-label="Sidebar">
+      <aside className="hidden lg:flex shrink-0 h-full" aria-label="Sidebar">
         {sidebarContent}
       </aside>
 

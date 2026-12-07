@@ -1257,6 +1257,7 @@ export type Database = {
           id: string;
           phone: string | null;
           role: Database['public']['Enums']['user_role'];
+          whatsapp_number: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -1266,6 +1267,7 @@ export type Database = {
           id: string;
           phone?: string | null;
           role?: Database['public']['Enums']['user_role'];
+          whatsapp_number?: string | null;
         };
         Update: {
           created_at?: string;
@@ -1274,6 +1276,7 @@ export type Database = {
           id?: string;
           phone?: string | null;
           role?: Database['public']['Enums']['user_role'];
+          whatsapp_number?: string | null;
         };
         Relationships: [];
       };

@@ -1,7 +1,7 @@
 'use client';
 /**
- * ProfileForm: shows the signed-in customer's details and lets them change name and phone.
- * The email is the sign-in identity, so it is shown but not editable here.
+ * ProfileForm: shows the signed-in customer's details and lets them update
+ * name and WhatsApp number. Email is the sign-in identity — shown but not editable here.
  */
 import React from 'react';
 import Link from 'next/link';
@@ -11,13 +11,15 @@ import { useAuthModalStore } from '@/lib/store/authModalStore';
 
 const inputClass =
   'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-input)] border border-[var(--color-earth-200)] bg-white text-sm text-[var(--color-earth-900)] focus:outline-none focus:border-[var(--color-brand-primary)] focus:ring-2 focus:ring-[var(--color-brand-primary)]/20';
+const inputErrClass =
+  'w-full px-[var(--spacing-3)] py-[var(--spacing-2)] rounded-[var(--radius-input)] border border-[var(--color-error)] bg-white text-sm text-[var(--color-earth-900)] focus:outline-none focus:border-[var(--color-error)] focus:ring-2 focus:ring-[var(--color-error)]/20';
 const btnPrimary =
   'px-[var(--spacing-5)] h-10 rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-bold hover:bg-[var(--color-earth-700)] disabled:opacity-60 transition-colors';
 
 interface Profile {
   email: string | null;
   full_name: string;
-  phone: string;
+  whatsapp_number: string;
 }
 
 export function ProfileForm() {
@@ -28,7 +30,7 @@ export function ProfileForm() {
   const [state, setState] = React.useState<'loading' | 'ok' | 'guest' | 'error'>('loading');
   const [email, setEmail] = React.useState<string | null>(null);
   const [name, setName] = React.useState('');
-  const [phone, setPhone] = React.useState('');
+  const [whatsapp, setWhatsapp] = React.useState('');
   const [saving, setSaving] = React.useState(false);
   const [message, setMessage] = React.useState<{
     ok: boolean;
@@ -50,7 +52,7 @@ export function ProfileForm() {
         if (!res.ok || !data.profile) throw new Error();
         setEmail(data.profile.email);
         setName(data.profile.full_name);
-        setPhone(data.profile.phone);
+        setWhatsapp(data.profile.whatsapp_number);
         setState('ok');
       })
       .catch(() => {
@@ -70,7 +72,7 @@ export function ProfileForm() {
       const res = await fetch('/api/profile', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ full_name: name, phone }),
+        body: JSON.stringify({ full_name: name, whatsapp_number: whatsapp }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         error?: string;
@@ -87,9 +89,8 @@ export function ProfileForm() {
         return;
       }
       setName(data.profile.full_name);
-      setPhone(data.profile.phone);
+      setWhatsapp(data.profile.whatsapp_number);
       setMessage({ ok: true, text: 'Your details were saved.' });
-      // Keep the name shown in the header in step (best effort)
       void createClient().auth.updateUser({ data: { full_name: data.profile.full_name } });
     } catch {
       setMessage({ ok: false, text: 'Network error. Please try again.' });
@@ -140,6 +141,8 @@ export function ProfileForm() {
         className="bg-white rounded-[var(--radius-xl)] border border-[var(--color-earth-200)] shadow-[var(--shadow-card)] p-[var(--spacing-6)] flex flex-col gap-[var(--spacing-4)]"
       >
         <h2 className="heading-5">Your details</h2>
+
+        {/* Email — read-only */}
         <div>
           <label
             htmlFor="profile-email"
@@ -158,6 +161,8 @@ export function ProfileForm() {
             This is the email you sign in with.
           </p>
         </div>
+
+        {/* Full name */}
         <div>
           <label
             htmlFor="profile-full_name"
@@ -171,7 +176,7 @@ export function ProfileForm() {
             onChange={(e) => setName(e.target.value)}
             autoComplete="name"
             aria-invalid={Boolean(fieldErr('full_name'))}
-            className={inputClass}
+            className={fieldErr('full_name') ? inputErrClass : inputClass}
           />
           {fieldErr('full_name') && (
             <p role="alert" className="mt-1 text-xs text-[var(--color-error)]">
@@ -179,30 +184,42 @@ export function ProfileForm() {
             </p>
           )}
         </div>
+
+        {/* WhatsApp — required */}
         <div>
           <label
-            htmlFor="profile-phone"
+            htmlFor="profile-whatsapp_number"
             className="block text-sm font-semibold text-[var(--color-earth-700)] mb-1"
           >
-            Phone / WhatsApp
+            WhatsApp number
+            <span aria-hidden="true" className="ml-0.5 text-[var(--color-error)]">
+              *
+            </span>
           </label>
           <input
-            id="profile-phone"
+            id="profile-whatsapp_number"
             type="tel"
             inputMode="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            value={whatsapp}
+            onChange={(e) => setWhatsapp(e.target.value)}
             autoComplete="tel"
             placeholder="+91 98765 43210"
-            aria-invalid={Boolean(fieldErr('phone'))}
-            className={inputClass}
+            aria-required="true"
+            aria-invalid={Boolean(fieldErr('whatsapp_number'))}
+            className={fieldErr('whatsapp_number') ? inputErrClass : inputClass}
           />
-          {fieldErr('phone') && (
+          {fieldErr('whatsapp_number') ? (
             <p role="alert" className="mt-1 text-xs text-[var(--color-error)]">
-              {fieldErr('phone')}
+              {fieldErr('whatsapp_number')}
+            </p>
+          ) : (
+            <p className="mt-1 text-xs text-[var(--color-earth-500)]">
+              We use WhatsApp to confirm your orders and share updates. Required for communication.
             </p>
           )}
         </div>
+
+        {/* Form-level message */}
         {message && !message.field && (
           <p
             role={message.ok ? 'status' : 'alert'}
@@ -211,6 +228,7 @@ export function ProfileForm() {
             {message.text}
           </p>
         )}
+
         <div>
           <button type="submit" disabled={saving} className={btnPrimary}>
             {saving ? 'Saving…' : 'Save details'}
