@@ -41,6 +41,7 @@ export function validateCode(value: string): string | null {
 }
 
 export function validateName(value: string): string | null {
+  if (!value.trim()) return 'Enter your name.';
   return value.trim().length > 80 ? 'Use 80 characters or fewer.' : null;
 }
 

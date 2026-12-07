@@ -60,6 +60,7 @@ export function AuthModal() {
   const [purpose, setPurpose] = React.useState<Purpose>('email');
 
   const [name, setName] = React.useState('');
+  const [whatsapp, setWhatsapp] = React.useState('');
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [showPassword, setShowPassword] = React.useState(false);
@@ -97,6 +98,7 @@ export function AuthModal() {
     setStep('form');
     setPurpose('email');
     setName('');
+    setWhatsapp('');
     setEmail('');
     setPassword('');
     setShowPassword(false);
@@ -225,14 +227,23 @@ export function AuthModal() {
     if (emailErr) errs.email = emailErr;
     const nameErr = tab === 'signup' ? validateName(name) : null;
     if (nameErr) errs.name = nameErr;
+    if (tab === 'signup' && !whatsapp.trim())
+      errs.whatsapp = 'WhatsApp number is required for order communication.';
     if (Object.keys(errs).length) return setFieldErrors(errs);
 
     setBusy(true);
+    const metaData =
+      tab === 'signup'
+        ? {
+            full_name: name.trim() || undefined,
+            whatsapp_number: whatsapp.trim() || undefined,
+          }
+        : undefined;
     const { error: err } = await supabase.auth.signInWithOtp({
       email: normalizeEmail(email),
       options: {
         shouldCreateUser: true,
-        data: tab === 'signup' && name.trim() ? { full_name: name.trim() } : undefined,
+        data: metaData,
       },
     });
     setBusy(false);
@@ -288,13 +299,19 @@ export function AuthModal() {
     if (pwErr) errs.password = pwErr;
     const nameErr = validateName(name);
     if (nameErr) errs.name = nameErr;
+    if (!whatsapp.trim()) errs.whatsapp = 'WhatsApp number is required for order communication.';
     if (Object.keys(errs).length) return setFieldErrors(errs);
 
     setBusy(true);
     const { data, error: err } = await supabase.auth.signUp({
       email: normalizeEmail(email),
       password,
-      options: { data: name.trim() ? { full_name: name.trim() } : undefined },
+      options: {
+        data: {
+          full_name: name.trim() || undefined,
+          whatsapp_number: whatsapp.trim() || undefined,
+        },
+      },
     });
     setBusy(false);
 
@@ -518,7 +535,7 @@ export function AuthModal() {
                   : "New here? Enter your email and we'll create your account with a code."}
               </p>
               {tab === 'signup' && (
-                <FormField label="Name (optional)" htmlFor="auth-name" error={fieldErrors.name}>
+                <FormField label="Name" htmlFor="auth-name" error={fieldErrors.name} required>
                   <Input
                     id="auth-name"
                     autoComplete="name"
@@ -527,6 +544,30 @@ export function AuthModal() {
                     error={fieldErrors.name}
                     maxLength={80}
                   />
+                </FormField>
+              )}
+              {tab === 'signup' && (
+                <FormField
+                  label="WhatsApp number"
+                  htmlFor="auth-whatsapp"
+                  error={fieldErrors.whatsapp}
+                  required
+                >
+                  <Input
+                    id="auth-whatsapp"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    value={whatsapp}
+                    onChange={(e) => setWhatsapp(e.target.value)}
+                    error={fieldErrors.whatsapp}
+                    placeholder="+91 98765 43210"
+                  />
+                  {!fieldErrors.whatsapp && (
+                    <p className="mt-1 text-xs text-[var(--color-earth-500)]">
+                      We use WhatsApp to confirm your orders and share updates.
+                    </p>
+                  )}
                 </FormField>
               )}
               <FormField label="Email" htmlFor="auth-email" error={fieldErrors.email} required>
@@ -606,7 +647,7 @@ export function AuthModal() {
               noValidate
               className="flex flex-col gap-[var(--spacing-4)]"
             >
-              <FormField label="Name (optional)" htmlFor="auth-name" error={fieldErrors.name}>
+              <FormField label="Name" htmlFor="auth-name" error={fieldErrors.name} required>
                 <Input
                   id="auth-name"
                   autoComplete="name"
@@ -615,6 +656,28 @@ export function AuthModal() {
                   error={fieldErrors.name}
                   maxLength={80}
                 />
+              </FormField>
+              <FormField
+                label="WhatsApp number"
+                htmlFor="auth-whatsapp"
+                error={fieldErrors.whatsapp}
+                required
+              >
+                <Input
+                  id="auth-whatsapp"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  value={whatsapp}
+                  onChange={(e) => setWhatsapp(e.target.value)}
+                  error={fieldErrors.whatsapp}
+                  placeholder="+91 98765 43210"
+                />
+                {!fieldErrors.whatsapp && (
+                  <p className="mt-1 text-xs text-[var(--color-earth-500)]">
+                    We use WhatsApp to confirm your orders and share updates.
+                  </p>
+                )}
               </FormField>
               <FormField label="Email" htmlFor="auth-email" error={fieldErrors.email} required>
                 <Input

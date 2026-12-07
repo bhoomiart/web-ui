@@ -1,7 +1,7 @@
 /**
  * Return/refund policy settings stored in site_settings (A6-T6).
  */
-import { createAdminClient } from '@/lib/supabase/admin';
+import { createClient } from '@/lib/supabase/server';
 
 export const POLICY_KEYS = {
   returnWindowDays: 'return_window_days',
@@ -27,8 +27,8 @@ function toDays(value: string | undefined, fallback: number): number {
 }
 
 export async function getPolicySettings(): Promise<PolicySettings> {
-  const admin = createAdminClient();
-  const { data } = await admin
+  const supabase = await createClient();
+  const { data } = await supabase
     .from('site_settings')
     .select('key, value')
     .in('key', Object.values(POLICY_KEYS));

@@ -111,14 +111,13 @@ export async function POST(request: NextRequest) {
     const admin = createAdminClient();
     const { data: profile } = await admin
       .from('profiles')
-      .select('full_name, phone, email')
+      .select('full_name, phone, whatsapp_number, email')
       .eq('id', customer.id)
       .single();
 
-    // The customer's WhatsApp number is the same as their account phone.
-    // If the profile has no phone, fall back to the admin business number placeholder
-    // so the field is never null (admin can see the customer's WA was opened).
-    const waNumber = profile?.phone ?? adminPhone();
+    // Prefer the dedicated whatsapp_number field; fall back to phone; then the
+    // admin business number so the field is never null.
+    const waNumber = profile?.whatsapp_number ?? profile?.phone ?? adminPhone();
 
     // ── Create enquiry + reserve stock (atomic) ───────────────────────────────
     const { data, error } = await admin.rpc('create_enquiry_with_stock', {
