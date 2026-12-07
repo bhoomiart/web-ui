@@ -535,7 +535,7 @@ export function AuthModal() {
                   : "New here? Enter your email and we'll create your account with a code."}
               </p>
               {tab === 'signup' && (
-                <FormField label="Name (optional)" htmlFor="auth-name" error={fieldErrors.name}>
+                <FormField label="Name" htmlFor="auth-name" error={fieldErrors.name} required>
                   <Input
                     id="auth-name"
                     autoComplete="name"
@@ -647,7 +647,7 @@ export function AuthModal() {
               noValidate
               className="flex flex-col gap-[var(--spacing-4)]"
             >
-              <FormField label="Name (optional)" htmlFor="auth-name" error={fieldErrors.name}>
+              <FormField label="Name" htmlFor="auth-name" error={fieldErrors.name} required>
                 <Input
                   id="auth-name"
                   autoComplete="name"
