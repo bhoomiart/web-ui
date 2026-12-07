@@ -190,7 +190,7 @@ export function ProductForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-[var(--spacing-6)]">
       {/* Tab bar */}
-      <div className="flex gap-0 border-b border-[var(--color-earth-100)] overflow-x-auto">
+      <div className="sticky -top-6 z-10 flex gap-0 border-b border-[var(--color-earth-100)] overflow-x-auto bg-[var(--color-earth-50)]">
         {TABS.map((tab) => (
           <button
             key={tab}
