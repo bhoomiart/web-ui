@@ -20,11 +20,12 @@ interface AdminShellProps {
 
 export function AdminShell({ children, userName }: AdminShellProps) {
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const handleMobileClose = React.useCallback(() => setMobileOpen(false), []);
 
   return (
     <div className="flex h-screen overflow-hidden bg-[var(--color-earth-50)]">
       {/* Sidebar */}
-      <AdminSidebar mobileOpen={mobileOpen} onMobileClose={() => setMobileOpen(false)} />
+      <AdminSidebar mobileOpen={mobileOpen} onMobileClose={handleMobileClose} />
 
       {/* Main content area */}
       <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
