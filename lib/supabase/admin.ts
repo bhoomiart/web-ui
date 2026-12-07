@@ -23,23 +23,17 @@
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/types/database';
 
-// Guard — crash loudly at startup if the key is missing rather than silently
-// running with wrong permissions
-if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
-  if (process.env.NODE_ENV === 'production') {
+// Not a singleton — service-role client should not persist session state
+export function createAdminClient() {
+  // Guard runs at call time (inside a request handler), not at module load.
+  // This prevents Next.js from throwing during build when .env.local isn't
+  // available yet, while still crashing loudly at runtime if the key is absent.
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
     throw new Error(
       '[admin.ts] SUPABASE_SERVICE_ROLE_KEY is not set. ' + 'This is required for admin operations.'
     );
   }
-  // In development, warn instead of crashing so the app still loads during setup
-  console.warn(
-    '[admin.ts] SUPABASE_SERVICE_ROLE_KEY is not set. ' +
-      'Admin operations will fail until you add it to .env.local.'
-  );
-}
 
-// Not a singleton — service-role client should not persist session state
-export function createAdminClient() {
   return createSupabaseClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
