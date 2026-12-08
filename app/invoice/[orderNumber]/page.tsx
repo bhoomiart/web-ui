@@ -12,12 +12,13 @@
 export const instant = false;
 
 import { notFound } from 'next/navigation';
+import Image from 'next/image';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { verifyInvoiceToken } from '@/lib/invoiceToken';
 import { InvoiceActions } from './InvoiceActions';
 import type { Json } from '@/lib/types/database';
 
-type SnapshotJson = { name?: string; sku?: string | null };
+type SnapshotJson = { name?: string; sku?: string | null; image_url?: string | null };
 
 function parseSnap(raw: Json): SnapshotJson {
   if (raw && typeof raw === 'object' && !Array.isArray(raw)) return raw as SnapshotJson;
@@ -175,12 +176,27 @@ export default async function PublicInvoicePage({
                       className={i < items.length - 1 ? 'border-b border-[#f5f5f4]' : ''}
                     >
                       <td className="py-3 text-[#1c1917] font-medium">
-                        {snap.name ?? '—'}
-                        {snap.sku && (
-                          <span className="block text-xs text-[#a8a29e] font-normal">
-                            SKU: {snap.sku}
-                          </span>
-                        )}
+                        <div className="flex items-center gap-3">
+                          {snap.image_url ? (
+                            <Image
+                              src={snap.image_url}
+                              alt={snap.name ?? ''}
+                              width={48}
+                              height={48}
+                              className="w-12 h-12 object-cover rounded shrink-0"
+                            />
+                          ) : (
+                            <div className="w-12 h-12 rounded bg-[#f5f5f4] shrink-0" />
+                          )}
+                          <div>
+                            {snap.name ?? '—'}
+                            {snap.sku && (
+                              <span className="block text-xs text-[#a8a29e] font-normal">
+                                SKU: {snap.sku}
+                              </span>
+                            )}
+                          </div>
+                        </div>
                       </td>
                       <td className="py-3 text-center text-[#44403c]">{item.quantity}</td>
                       <td className="py-3 text-right text-[#44403c]">{fmt(item.unit_price)}</td>
