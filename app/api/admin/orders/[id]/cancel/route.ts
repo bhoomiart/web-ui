@@ -82,8 +82,9 @@ export async function POST(request: NextRequest, { params }: Params) {
       await admin
         .from('inventory')
         .update({
+          // available_stock is a generated column (total_stock - reserved_stock).
+          // Only decrement reserved_stock; Postgres recomputes available_stock automatically.
           reserved_stock: Math.max(0, (inv.reserved_stock ?? 0) - item.quantity),
-          available_stock: (inv.available_stock ?? 0) + item.quantity,
         } as never)
         .eq('id', inv.id);
     }

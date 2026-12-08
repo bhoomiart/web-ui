@@ -48,6 +48,7 @@ DECLARE
   v_product_id   UUID;
   v_variant_id   UUID;
   v_user_id      UUID;
+  v_payment_status payment_status;
 BEGIN
   -- Validate required fields
   IF NULLIF(trim(p_order ->> 'customer_name'), '') IS NULL THEN
@@ -71,6 +72,12 @@ BEGIN
 
   v_shipping := COALESCE((p_order ->> 'shipping_fee')::NUMERIC, 0);
   v_discount := COALESCE((p_order ->> 'discount_amount')::NUMERIC, 0);
+
+  -- Cast payment_status text to enum, defaulting to 'pending'
+  v_payment_status := COALESCE(
+    NULLIF(trim(p_order ->> 'payment_status'), ''),
+    'pending'
+  )::payment_status;
 
   -- Validate items and compute subtotal
   FOR v_item IN SELECT * FROM jsonb_array_elements(p_order -> 'items') LOOP
@@ -130,7 +137,7 @@ BEGIN
     v_shipping,
     v_discount,
     v_total,
-    COALESCE(NULLIF(trim(p_order ->> 'payment_status'), ''), 'pending')
+    v_payment_status
   )
   RETURNING id INTO v_order_id;
 
@@ -155,10 +162,10 @@ BEGIN
     );
 
     -- Reserve stock if inventory tracking is enabled for this product/variant
+    -- available_stock is a generated column (total_stock - reserved_stock);
+    -- only increment reserved_stock and Postgres recomputes available_stock automatically.
     UPDATE inventory
-       SET reserved_stock   = reserved_stock + v_qty,
-           available_stock  = available_stock - v_qty,
-           updated_at       = now()
+       SET reserved_stock = reserved_stock + v_qty
      WHERE product_id = v_product_id
        AND (variant_id = v_variant_id OR (variant_id IS NULL AND v_variant_id IS NULL))
        AND tracking_enabled = true;
