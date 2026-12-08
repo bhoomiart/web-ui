@@ -11,6 +11,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { requireStaff } from '@/lib/auth/admin';
 import { getCurrentUser } from '@/lib/auth/admin';
+import { generateInvoiceToken } from '@/lib/invoiceToken';
 import { AdminPageHeader } from '@/components/layout/AdminPageHeader';
 import { OrderStatusBadge } from '@/components/admin/OrderStatusBadge';
 import { OrderActionsPanel } from '@/components/admin/OrderActionsPanel';
@@ -115,6 +116,9 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
     }>) ?? [];
 
   const orderTotal = items.reduce((sum, item) => sum + item.item_total, 0);
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bhoomiart.com';
+  const invoiceToken = generateInvoiceToken(order.id);
+  const invoiceUrl = `${siteUrl}/invoice/${order.order_number}?t=${invoiceToken}`;
 
   return (
     <div>
@@ -126,6 +130,29 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
           { label: 'Orders', href: '/admin/orders' },
           { label: `#${order.order_number}` },
         ]}
+        action={
+          <Link
+            href={invoiceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-button)] border border-[var(--color-earth-300)] text-[var(--color-earth-700)] text-sm font-semibold hover:bg-[var(--color-earth-100)] transition-colors"
+          >
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
+              />
+            </svg>
+            Invoice
+          </Link>
+        }
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-[var(--spacing-6)]">
