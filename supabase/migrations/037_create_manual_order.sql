@@ -1,5 +1,5 @@
 -- ─────────────────────────────────────────────────────────────────────────────
--- 037_create_manual_order.sql
+-- 037_create_manual_order.sql  (updated: adds optional user_id support)
 --
 -- create_manual_order(p_order JSONB) → JSONB { order_id, order_number }
 --
@@ -9,6 +9,7 @@
 --
 -- p_order shape:
 -- {
+--   user_id?:        UUID   (optional — links order to an existing customer)
 --   customer_name:   TEXT,
 --   phone:           TEXT,
 --   email:           TEXT (nullable),
@@ -46,6 +47,7 @@ DECLARE
   v_unit_price   NUMERIC(10,2);
   v_product_id   UUID;
   v_variant_id   UUID;
+  v_user_id      UUID;
 BEGIN
   -- Validate required fields
   IF NULLIF(trim(p_order ->> 'customer_name'), '') IS NULL THEN
@@ -63,6 +65,9 @@ BEGIN
   IF jsonb_array_length(p_order -> 'items') = 0 THEN
     RAISE EXCEPTION 'NO_ITEMS';
   END IF;
+
+  -- Optional user_id — links order to an existing customer account
+  v_user_id := NULLIF(trim(p_order ->> 'user_id'), '')::UUID;
 
   v_shipping := COALESCE((p_order ->> 'shipping_fee')::NUMERIC, 0);
   v_discount := COALESCE((p_order ->> 'discount_amount')::NUMERIC, 0);
@@ -103,6 +108,7 @@ BEGIN
   -- Insert the order
   INSERT INTO orders (
     order_number,
+    user_id,
     customer_name, phone, email,
     address_line1, address_line2, city, state, postal_code,
     notes,
@@ -110,6 +116,7 @@ BEGIN
     payment_status
   ) VALUES (
     v_order_number,
+    v_user_id,
     trim(p_order ->> 'customer_name'),
     trim(p_order ->> 'phone'),
     NULLIF(trim(p_order ->> 'email'), ''),
