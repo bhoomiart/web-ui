@@ -16,6 +16,7 @@ import { customerWhatsAppUrl } from '@/lib/whatsapp';
 interface Props {
   enquiryId: string;
   currentStatus: string;
+  orderId: string | null;
   customerName: string;
   phone: string;
   whatsappNumber: string;
@@ -46,6 +47,7 @@ const btnPrimary =
 export function EnquiryActionsPanel({
   enquiryId,
   currentStatus,
+  orderId,
   customerName,
   phone,
   whatsappNumber,
@@ -73,7 +75,10 @@ export function EnquiryActionsPanel({
   });
 
   const transitions = STATUS_TRANSITIONS[currentStatus] ?? [];
-  const canConvert = currentStatus === 'new' || currentStatus === 'contacted';
+  const canConvert =
+    currentStatus === 'new' ||
+    currentStatus === 'contacted' ||
+    (currentStatus === 'converted' && !orderId);
 
   async function handleStatusUpdate() {
     if (!selected) return;
