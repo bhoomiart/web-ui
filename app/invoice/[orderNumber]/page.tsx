@@ -9,6 +9,8 @@
  * Inherits only the root layout (no admin sidebar/topbar).
  */
 
+export const instant = false;
+
 import { notFound } from 'next/navigation';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { verifyInvoiceToken } from '@/lib/invoiceToken';
