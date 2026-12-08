@@ -24,7 +24,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-import { requireCustomerApi } from '@/lib/auth/customer';
+import { requireAdminApi } from '@/lib/api/auth';
 import { createAdminClient } from '@/lib/supabase/admin';
 
 function fail(status: number, error: string) {
@@ -32,8 +32,8 @@ function fail(status: number, error: string) {
 }
 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  const actor = await requireCustomerApi();
-  if (actor instanceof NextResponse) return actor;
+  const auth = await requireAdminApi(request);
+  if (auth instanceof NextResponse) return auth;
 
   const { id } = await params;
 

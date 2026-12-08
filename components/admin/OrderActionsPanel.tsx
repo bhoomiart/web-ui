@@ -1,20 +1,26 @@
 'use client';
 
 /**
- * OrderActionsPanel (A6-T4-3, A6-T4-5, A6-T4-6)
+ * OrderActionsPanel
  *
  * Client component that lives in the admin order detail sidebar.
- * - "All items" status update: moves every item that can make the move (each item
- *   can also be moved on its own in the items table)
+ * - "All items" status update (forward moves)
+ * - Cancel order (pre-shipment only)
+ * - Revert status (admin only — moves items back to any previous status)
  * - Payment status update
- * - WhatsApp customer contact button with pre-filled messages
+ * - WhatsApp customer contact
  */
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { OrderStatusBadge } from './OrderStatusBadge';
 import { templates, customerWhatsAppUrl } from '@/lib/whatsapp';
-import { ITEM_ACTION_LABELS, nextStatuses } from '@/lib/orders/itemStatus';
+import {
+  ITEM_ACTION_LABELS,
+  REVERT_TARGET_STATUSES,
+  CANCELLABLE_STATUSES,
+  nextStatuses,
+} from '@/lib/orders/itemStatus';
 
 interface OrderActionsPanelProps {
   orderId: string;
@@ -23,8 +29,9 @@ interface OrderActionsPanelProps {
   customerName: string;
   phone: string;
   orderNumber: string;
-  /** Status of every line on the order */
   itemStatuses: string[];
+  /** True when the signed-in user is an admin (revert is admin-only) */
+  isAdmin: boolean;
 }
 
 const STATUS_LABELS = ITEM_ACTION_LABELS;
@@ -48,6 +55,7 @@ export function OrderActionsPanel({
   phone,
   orderNumber,
   itemStatuses,
+  isAdmin,
 }: OrderActionsPanelProps) {
   const router = useRouter();
   const [selectedStatus, setSelectedStatus] = React.useState('');
@@ -58,9 +66,21 @@ export function OrderActionsPanel({
   const [error, setError] = React.useState<string | null>(null);
   const [success, setSuccess] = React.useState<string | null>(null);
 
-  // Any move at least one item can make (items that can't are skipped)
+  // Cancel state
+  const [cancelNotes, setCancelNotes] = React.useState('');
+  const [cancelLoading, setCancelLoading] = React.useState(false);
+  const [showCancelConfirm, setShowCancelConfirm] = React.useState(false);
+
+  // Revert state (admin only)
+  const [revertStatus, setRevertStatus] = React.useState('');
+  const [revertNotes, setRevertNotes] = React.useState('');
+  const [revertLoading, setRevertLoading] = React.useState(false);
+
+  // Derived
   const transitions = [...new Set(itemStatuses.flatMap((st) => nextStatuses(st)))];
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '917019400775';
+  const canCancel =
+    !itemStatuses.some((s) => s === 'shipped' || s === 'delivered') &&
+    itemStatuses.some((s) => CANCELLABLE_STATUSES.has(s));
 
   async function handleStatusUpdate() {
     if (!selectedStatus) return;
@@ -117,6 +137,59 @@ export function OrderActionsPanel({
       setError('Network error.');
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleCancel() {
+    setCancelLoading(true);
+    setError(null);
+    setSuccess(null);
+    try {
+      const res = await fetch(`/api/admin/orders/${orderId}/cancel`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ notes: cancelNotes || 'Order cancelled by staff' }),
+      });
+      const data = (await res.json()) as { error?: string; cancelled?: number };
+      if (!res.ok) {
+        setError(data.error ?? 'Failed to cancel order.');
+        return;
+      }
+      setSuccess(`Order cancelled — ${data.cancelled ?? 0} item(s) updated.`);
+      setCancelNotes('');
+      setShowCancelConfirm(false);
+      router.refresh();
+    } catch {
+      setError('Network error.');
+    } finally {
+      setCancelLoading(false);
+    }
+  }
+
+  async function handleRevert() {
+    if (!revertStatus) return;
+    setRevertLoading(true);
+    setError(null);
+    setSuccess(null);
+    try {
+      const res = await fetch(`/api/admin/orders/${orderId}/revert`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: revertStatus, notes: revertNotes || undefined }),
+      });
+      const data = (await res.json()) as { error?: string; reverted?: number };
+      if (!res.ok) {
+        setError(data.error ?? 'Failed to revert status.');
+        return;
+      }
+      setSuccess(`Reverted ${data.reverted ?? 0} item(s) to "${revertStatus.replace(/_/g, ' ')}".`);
+      setRevertStatus('');
+      setRevertNotes('');
+      router.refresh();
+    } catch {
+      setError('Network error.');
+    } finally {
+      setRevertLoading(false);
     }
   }
 
@@ -221,6 +294,107 @@ export function OrderActionsPanel({
           </p>
         )}
       </div>
+
+      {/* Cancel order */}
+      {canCancel && (
+        <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-[var(--spacing-5)]">
+          <h3 className="heading-6 mb-[var(--spacing-1)]">Cancel Order</h3>
+          <p className="text-xs text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
+            Cancels all items and releases reserved stock. Not available once shipped.
+          </p>
+          {!showCancelConfirm ? (
+            <button
+              type="button"
+              onClick={() => setShowCancelConfirm(true)}
+              className="w-full flex items-center justify-center gap-[var(--spacing-2)] px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] border border-[var(--color-error)] text-[var(--color-error)] text-xs font-semibold hover:bg-[var(--color-error)]/5 transition-colors"
+            >
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              Cancel Order
+            </button>
+          ) : (
+            <div className="flex flex-col gap-[var(--spacing-3)]">
+              <textarea
+                value={cancelNotes}
+                onChange={(e) => setCancelNotes(e.target.value)}
+                placeholder="Reason for cancellation (optional)…"
+                rows={2}
+                className={inputClass}
+              />
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowCancelConfirm(false)}
+                  className="flex-1 px-3 py-1.5 rounded-[var(--radius-button)] border border-[var(--color-earth-200)] text-xs font-semibold text-[var(--color-earth-700)] hover:bg-[var(--color-earth-50)] transition-colors"
+                >
+                  Keep Order
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCancel}
+                  disabled={cancelLoading}
+                  className="flex-1 flex items-center justify-center gap-1 px-3 py-1.5 rounded-[var(--radius-button)] bg-[var(--color-error)] text-white text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
+                >
+                  {cancelLoading && (
+                    <span className="w-3 h-3 rounded-full border border-white border-t-transparent animate-spin" />
+                  )}
+                  Confirm Cancel
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Revert status (admin only) */}
+      {isAdmin && (
+        <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-[var(--spacing-5)]">
+          <h3 className="heading-6 mb-[var(--spacing-1)]">Revert Status</h3>
+          <p className="text-xs text-[var(--color-earth-500)] mb-[var(--spacing-3)]">
+            Move all items back to a previous status. Use to correct accidental updates.
+          </p>
+          <div className="flex flex-col gap-[var(--spacing-3)]">
+            <select
+              value={revertStatus}
+              onChange={(e) => setRevertStatus(e.target.value)}
+              className={inputClass}
+              aria-label="Revert all items to…"
+            >
+              <option value="">Revert all items to…</option>
+              {REVERT_TARGET_STATUSES.map((s) => (
+                <option key={s.value} value={s.value}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+            <textarea
+              value={revertNotes}
+              onChange={(e) => setRevertNotes(e.target.value)}
+              placeholder="Reason for revert (optional)…"
+              rows={2}
+              className={inputClass}
+            />
+            <button
+              type="button"
+              onClick={handleRevert}
+              disabled={!revertStatus || revertLoading}
+              className="flex items-center justify-center gap-[var(--spacing-1)] px-[var(--spacing-4)] py-[var(--spacing-2)] rounded-[var(--radius-button)] bg-[var(--color-earth-700)] text-white text-xs font-semibold hover:bg-[var(--color-earth-800)] transition-colors disabled:opacity-50"
+            >
+              {revertLoading && (
+                <span className="w-3 h-3 rounded-full border border-white border-t-transparent animate-spin" />
+              )}
+              Revert Status
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Payment */}
       <div className="bg-white rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-[var(--spacing-5)]">

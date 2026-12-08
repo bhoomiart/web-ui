@@ -123,14 +123,22 @@ async function EnquiryDetailContent({ params }: { params: Promise<{ id: string }
             {enq.stock_released && (
               <span className="text-xs text-[var(--color-earth-500)]">Stock released</span>
             )}
-            {enq.order_id && (
+            {enq.order_id ? (
               <Link
                 href={`/admin/orders/${enq.order_id}`}
                 className="text-xs font-semibold text-[var(--color-brand-primary)] hover:underline"
               >
                 View Order →
               </Link>
-            )}
+            ) : enq.status === 'converted' ? (
+              <Link
+                href={`/admin/orders?q=${encodeURIComponent(enq.enquiry_ref)}`}
+                className="text-xs font-semibold text-[var(--color-earth-500)] hover:underline"
+                title="No order ID linked — search orders by enquiry reference"
+              >
+                Search Orders →
+              </Link>
+            ) : null}
           </div>
 
           {/* Items table */}
@@ -230,6 +238,7 @@ async function EnquiryDetailContent({ params }: { params: Promise<{ id: string }
           <EnquiryActionsPanel
             enquiryId={enq.id}
             currentStatus={enq.status}
+            orderId={enq.order_id ?? null}
             customerName={enq.customer_name ?? ''}
             phone={enq.phone ?? ''}
             whatsappNumber={enq.whatsapp_number ?? ''}

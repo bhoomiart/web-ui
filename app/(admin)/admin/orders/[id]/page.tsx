@@ -10,6 +10,8 @@ import { Spinner } from '@/components/ui/Spinner';
 import Link from 'next/link';
 import Image from 'next/image';
 import { requireStaff } from '@/lib/auth/admin';
+import { getCurrentUser } from '@/lib/auth/admin';
+import { generateInvoiceToken } from '@/lib/invoiceToken';
 import { AdminPageHeader } from '@/components/layout/AdminPageHeader';
 import { OrderStatusBadge } from '@/components/admin/OrderStatusBadge';
 import { OrderActionsPanel } from '@/components/admin/OrderActionsPanel';
@@ -25,31 +27,6 @@ function parseSnapshot(raw: Json): SnapshotJson {
     return raw as SnapshotJson;
   }
   return {};
-}
-
-function paymentBadge(status: string) {
-  const map: Record<string, { label: string; color: string; bg: string }> = {
-    pending: { label: 'Pending', color: 'var(--color-warning)', bg: 'var(--color-warning-light)' },
-    received: {
-      label: 'Received',
-      color: 'var(--color-success)',
-      bg: 'var(--color-success-light)',
-    },
-    failed: { label: 'Failed', color: 'var(--color-error)', bg: 'var(--color-error-light)' },
-  };
-  const cfg = map[status] ?? {
-    label: status,
-    color: 'var(--color-earth-500)',
-    bg: 'var(--color-earth-100)',
-  };
-  return (
-    <span
-      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
-      style={{ color: cfg.color, background: cfg.bg }}
-    >
-      {cfg.label}
-    </span>
-  );
 }
 
 export default async function OrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -69,6 +46,8 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
 
 async function OrderDetailPageContent({ params }: { params: Promise<{ id: string }> }) {
   await requireStaff();
+  const user = await getCurrentUser();
+  const isAdmin = user?.role === 'admin';
 
   const { id } = await params;
   const order = await getOrderById(id);
@@ -137,6 +116,9 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
     }>) ?? [];
 
   const orderTotal = items.reduce((sum, item) => sum + item.item_total, 0);
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bhoomiart.com';
+  const invoiceToken = generateInvoiceToken(order.id);
+  const invoiceUrl = `${siteUrl}/invoice/${order.order_number}?t=${invoiceToken}`;
 
   return (
     <div>
@@ -148,6 +130,29 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
           { label: 'Orders', href: '/admin/orders' },
           { label: `#${order.order_number}` },
         ]}
+        action={
+          <Link
+            href={invoiceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-button)] border border-[var(--color-earth-300)] text-[var(--color-earth-700)] text-sm font-semibold hover:bg-[var(--color-earth-100)] transition-colors"
+          >
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
+              />
+            </svg>
+            Invoice
+          </Link>
+        }
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-[var(--spacing-6)]">
@@ -314,6 +319,7 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
             phone={order.phone}
             orderNumber={order.order_number}
             itemStatuses={items.map((i) => i.status)}
+            isAdmin={isAdmin}
           />
 
           {/* Customer info */}
