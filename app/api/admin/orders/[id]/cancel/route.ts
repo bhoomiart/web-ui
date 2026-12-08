@@ -84,7 +84,7 @@ export async function POST(request: NextRequest, { params }: Params) {
         .update({
           reserved_stock: Math.max(0, (inv.reserved_stock ?? 0) - item.quantity),
           available_stock: (inv.available_stock ?? 0) + item.quantity,
-        })
+        } as never)
         .eq('id', inv.id);
     }
   }

@@ -70,7 +70,7 @@ export async function PATCH(request: NextRequest, { params }: Params) {
   // Update item statuses
   const { error: updateErr } = await admin
     .from('order_items')
-    .update({ status: body.status })
+    .update({ status: body.status as never })
     .in('id', itemIds);
 
   if (updateErr) {
