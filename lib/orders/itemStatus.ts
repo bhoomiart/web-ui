@@ -11,7 +11,7 @@ export const ITEM_TRANSITIONS: Record<string, string[]> = {
   confirmed: ['processing', 'cancelled'],
   processing: ['customization_in_progress', 'ready_for_dispatch', 'cancelled'],
   customization_in_progress: ['ready_for_dispatch', 'cancelled'],
-  ready_for_dispatch: ['shipped'],
+  ready_for_dispatch: ['shipped', 'cancelled'],
   shipped: ['delivered'],
   cancellation_requested: ['cancelled', 'confirmed'],
 };
@@ -40,3 +40,23 @@ export function isReturnOrRefundStatus(status: string): boolean {
     status === 'refunded'
   );
 }
+
+/** Statuses from which a customer/staff can still cancel (before shipment). */
+export const CANCELLABLE_STATUSES = new Set([
+  'pending',
+  'confirmed',
+  'processing',
+  'customization_in_progress',
+  'ready_for_dispatch',
+  'cancellation_requested',
+]);
+
+/** All statuses an item can be reverted TO by an admin. */
+export const REVERT_TARGET_STATUSES: { value: string; label: string }[] = [
+  { value: 'pending', label: 'Pending' },
+  { value: 'confirmed', label: 'Confirmed' },
+  { value: 'processing', label: 'Processing' },
+  { value: 'customization_in_progress', label: 'Customization in progress' },
+  { value: 'ready_for_dispatch', label: 'Ready for dispatch' },
+  { value: 'shipped', label: 'Shipped' },
+];
