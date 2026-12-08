@@ -58,9 +58,12 @@ export async function POST(request: NextRequest) {
 
   const admin = createAdminClient();
 
+  const userId = typeof body.userId === 'string' && body.userId.trim() ? body.userId.trim() : null;
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data, error } = await (admin.rpc as any)('create_manual_order', {
     p_order: {
+      user_id: userId,
       customer_name: str(body.customerName),
       phone: str(body.phone),
       email: str(body.email) || null,

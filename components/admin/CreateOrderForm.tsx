@@ -3,12 +3,12 @@
 /**
  * CreateOrderForm
  *
- * Full manual order creation form for admin/staff.
- * - Product search with debounce
- * - Add / remove items, adjust quantity and price
- * - Customer details + delivery address
- * - Shipping, discount, payment status
- * - Submits to POST /api/admin/orders
+ * Manual order creation form for admin/staff.
+ * Customer section supports two modes:
+ *   - "Existing customer" — search and select; details + default address auto-fill
+ *   - "New / walk-in"     — enter details manually
+ *
+ * Submits to POST /api/admin/orders.
  */
 
 import React from 'react';
@@ -16,6 +16,22 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
 // ─── Types ─────────────────────────────────────────────────────────────────
+
+interface CustomerResult {
+  id: string;
+  full_name: string | null;
+  email: string | null;
+  whatsapp_number: string | null;
+  default_address: {
+    full_name: string;
+    phone: string;
+    address_line1: string;
+    address_line2: string | null;
+    city: string | null;
+    state: string;
+    postal_code: string;
+  } | null;
+}
 
 interface ProductResult {
   id: string;
@@ -50,6 +66,92 @@ const inputCls =
 
 const labelCls =
   'block text-xs font-semibold text-[var(--color-earth-600)] mb-1 uppercase tracking-wide';
+
+// ─── Customer search ────────────────────────────────────────────────────────
+
+function CustomerSearch({ onSelect }: { onSelect: (c: CustomerResult) => void }) {
+  const [q, setQ] = React.useState('');
+  const [results, setResults] = React.useState<CustomerResult[]>([]);
+  const [loading, setLoading] = React.useState(false);
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      if (!q.trim()) {
+        setResults([]);
+        setLoading(false);
+        return;
+      }
+      setLoading(true);
+      fetch(`/api/admin/customers/search?q=${encodeURIComponent(q)}&limit=20`)
+        .then((r) => r.json() as Promise<{ customers?: CustomerResult[] }>)
+        .then((data) => setResults(data.customers ?? []))
+        .catch(() => setResults([]))
+        .finally(() => setLoading(false));
+    }, 300);
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [q]);
+
+  return (
+    <div>
+      <label htmlFor="customer-search" className={labelCls}>
+        Search by name, email or WhatsApp
+      </label>
+      <div className="relative">
+        <input
+          id="customer-search"
+          type="text"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Jaya Paul or +91…"
+          className={inputCls}
+          autoComplete="off"
+        />
+        {loading && (
+          <span className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-[var(--color-earth-300)] border-t-[var(--color-brand-primary)] animate-spin" />
+        )}
+      </div>
+
+      {results.length > 0 && (
+        <ul className="mt-1 bg-white border border-[var(--color-earth-200)] rounded-[var(--radius-md)] shadow-md max-h-60 overflow-y-auto divide-y divide-[var(--color-earth-100)]">
+          {results.map((c) => (
+            <li key={c.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  onSelect(c);
+                  setQ('');
+                  setResults([]);
+                }}
+                className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-[var(--color-earth-50)] transition-colors text-left"
+              >
+                {/* Avatar */}
+                <span className="w-8 h-8 rounded-full bg-[var(--color-earth-100)] text-[var(--color-earth-600)] text-xs font-bold flex items-center justify-center shrink-0">
+                  {(c.full_name ?? c.email ?? '?').charAt(0).toUpperCase()}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-[var(--color-earth-800)] truncate">
+                    {c.full_name ?? '—'}
+                  </p>
+                  <p className="text-xs text-[var(--color-earth-500)] truncate">
+                    {[c.email, c.whatsapp_number].filter(Boolean).join(' · ')}
+                  </p>
+                </div>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {q.trim() && !loading && results.length === 0 && (
+        <p className="mt-1 text-xs text-[var(--color-earth-400)] px-1">No customers found.</p>
+      )}
+    </div>
+  );
+}
 
 // ─── Product picker ─────────────────────────────────────────────────────────
 
@@ -148,7 +250,7 @@ function ProductPicker({ onAdd }: { onAdd: (p: ProductResult) => void }) {
   );
 }
 
-// ─── Layout helpers (defined outside component to avoid react-hooks/static-components) ──
+// ─── Layout helpers ─────────────────────────────────────────────────────────
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -184,15 +286,21 @@ function Field({
 
 // ─── Main form ──────────────────────────────────────────────────────────────
 
+type CustomerMode = 'existing' | 'new';
+
 export function CreateOrderForm() {
   const router = useRouter();
 
-  // Customer
+  // Customer mode
+  const [customerMode, setCustomerMode] = React.useState<CustomerMode>('existing');
+  const [selectedCustomer, setSelectedCustomer] = React.useState<CustomerResult | null>(null);
+
+  // Customer fields (shared between both modes, auto-filled from selected customer)
   const [customerName, setCustomerName] = React.useState('');
   const [phone, setPhone] = React.useState('');
   const [email, setEmail] = React.useState('');
 
-  // Delivery
+  // Delivery address
   const [addressLine1, setAddressLine1] = React.useState('');
   const [addressLine2, setAddressLine2] = React.useState('');
   const [city, setCity] = React.useState('');
@@ -214,9 +322,48 @@ export function CreateOrderForm() {
   const [submitting, setSubmitting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
-  // Computed
   const subtotal = items.reduce((s, i) => s + i.quantity * i.unitPrice, 0);
   const total = subtotal + shippingFee - discountAmount;
+
+  // When a customer is selected, auto-fill all editable fields
+  function handleSelectCustomer(c: CustomerResult) {
+    setSelectedCustomer(c);
+    setCustomerName(c.full_name ?? '');
+    setEmail(c.email ?? '');
+    setPhone(c.whatsapp_number ?? '');
+
+    // Pre-fill address from their default saved address
+    const a = c.default_address;
+    if (a) {
+      // Address contact may differ from profile — use profile name as fallback
+      setAddressLine1(a.address_line1);
+      setAddressLine2(a.address_line2 ?? '');
+      setCity(a.city ?? '');
+      setState(a.state);
+      setPostalCode(a.postal_code);
+      // Override phone with address phone if available
+      if (a.phone) setPhone(a.phone);
+      // Override name with address name if available
+      if (a.full_name) setCustomerName(a.full_name);
+    }
+  }
+
+  function clearCustomer() {
+    setSelectedCustomer(null);
+    setCustomerName('');
+    setPhone('');
+    setEmail('');
+    setAddressLine1('');
+    setAddressLine2('');
+    setCity('');
+    setState('');
+    setPostalCode('');
+  }
+
+  function switchMode(mode: CustomerMode) {
+    setCustomerMode(mode);
+    clearCustomer();
+  }
 
   function addProduct(p: ProductResult) {
     setItems((prev) => {
@@ -260,6 +407,7 @@ export function CreateOrderForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          userId: selectedCustomer?.id ?? null,
           customerName,
           phone,
           email: email || null,
@@ -281,7 +429,11 @@ export function CreateOrderForm() {
           })),
         }),
       });
-      const data = (await res.json()) as { error?: string; orderId?: string; orderNumber?: string };
+      const data = (await res.json()) as {
+        error?: string;
+        orderId?: string;
+        orderNumber?: string;
+      };
       if (!res.ok) {
         setError(data.error ?? 'Failed to create order.');
         return;
@@ -294,40 +446,148 @@ export function CreateOrderForm() {
     }
   }
 
+  // Tab button style
+  const tab = (active: boolean) =>
+    `flex-1 py-2 text-sm font-semibold rounded-[var(--radius-md)] transition-colors ${
+      active
+        ? 'bg-[var(--color-brand-primary)] text-white shadow-sm'
+        : 'text-[var(--color-earth-600)] hover:bg-[var(--color-earth-100)]'
+    }`;
+
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       {/* ── Customer ─────────────────────────────────────────────── */}
       <Section title="Customer">
-        <Row>
-          <Field label="Name" required>
-            <input
-              required
-              value={customerName}
-              onChange={(e) => setCustomerName(e.target.value)}
-              className={inputCls}
-              placeholder="Jaya Paul"
-            />
-          </Field>
-          <Field label="Phone" required>
-            <input
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className={inputCls}
-              placeholder="+91 98765 43210"
-              type="tel"
-            />
-          </Field>
-        </Row>
-        <Field label="Email">
-          <input
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className={inputCls}
-            placeholder="optional"
-            type="email"
-          />
-        </Field>
+        {/* Mode toggle */}
+        <div className="flex gap-1 p-1 bg-[var(--color-earth-100)] rounded-[var(--radius-md)]">
+          <button
+            type="button"
+            onClick={() => switchMode('existing')}
+            className={tab(customerMode === 'existing')}
+          >
+            Existing Customer
+          </button>
+          <button
+            type="button"
+            onClick={() => switchMode('new')}
+            className={tab(customerMode === 'new')}
+          >
+            New / Walk-in
+          </button>
+        </div>
+
+        {customerMode === 'existing' ? (
+          <>
+            {selectedCustomer ? (
+              /* Selected customer chip */
+              <div className="flex items-center gap-3 p-3 bg-[var(--color-success-light)] border border-[var(--color-success)]/30 rounded-[var(--radius-md)]">
+                <span className="w-9 h-9 rounded-full bg-[var(--color-success)]/20 text-[var(--color-success)] text-sm font-bold flex items-center justify-center shrink-0">
+                  {(selectedCustomer.full_name ?? selectedCustomer.email ?? '?')
+                    .charAt(0)
+                    .toUpperCase()}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-[var(--color-earth-800)] truncate">
+                    {selectedCustomer.full_name ?? '—'}
+                  </p>
+                  <p className="text-xs text-[var(--color-earth-500)] truncate">
+                    {[selectedCustomer.email, selectedCustomer.whatsapp_number]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={clearCustomer}
+                  className="shrink-0 text-[var(--color-earth-400)] hover:text-[var(--color-error)] transition-colors"
+                  aria-label="Remove selected customer"
+                >
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            ) : (
+              <CustomerSearch onSelect={handleSelectCustomer} />
+            )}
+
+            {/* Editable fields — shown after selection so staff can override */}
+            {selectedCustomer && (
+              <>
+                <p className="text-xs text-[var(--color-earth-500)] -mt-1">
+                  Details pre-filled from customer account. You can edit them for this order only.
+                </p>
+                <Row>
+                  <Field label="Name" required>
+                    <input
+                      required
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
+                      className={inputCls}
+                    />
+                  </Field>
+                  <Field label="Phone" required>
+                    <input
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className={inputCls}
+                      type="tel"
+                    />
+                  </Field>
+                </Row>
+                <Field label="Email">
+                  <input
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={inputCls}
+                    type="email"
+                  />
+                </Field>
+              </>
+            )}
+          </>
+        ) : (
+          /* New / walk-in — plain fields */
+          <>
+            <Row>
+              <Field label="Name" required>
+                <input
+                  required
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  className={inputCls}
+                  placeholder="Jaya Paul"
+                />
+              </Field>
+              <Field label="Phone" required>
+                <input
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className={inputCls}
+                  placeholder="+91 98765 43210"
+                  type="tel"
+                />
+              </Field>
+            </Row>
+            <Field label="Email">
+              <input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className={inputCls}
+                placeholder="optional"
+                type="email"
+              />
+            </Field>
+          </>
+        )}
       </Section>
 
       {/* ── Delivery address ─────────────────────────────────────── */}
@@ -400,7 +660,6 @@ export function CreateOrderForm() {
                 ) : (
                   <div className="w-10 h-10 bg-[var(--color-earth-200)] rounded shrink-0" />
                 )}
-
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-[var(--color-earth-800)] truncate">
                     {item.name}
@@ -409,7 +668,6 @@ export function CreateOrderForm() {
                     <p className="text-xs text-[var(--color-earth-500)]">SKU: {item.sku}</p>
                   )}
                 </div>
-
                 {/* Qty */}
                 <div className="flex items-center gap-1 shrink-0">
                   <label className="sr-only">Quantity</label>
@@ -444,7 +702,6 @@ export function CreateOrderForm() {
                     +
                   </button>
                 </div>
-
                 {/* Price */}
                 <div className="flex items-center gap-1 shrink-0">
                   <span className="text-xs text-[var(--color-earth-500)]">₹</span>
@@ -460,11 +717,9 @@ export function CreateOrderForm() {
                     aria-label="Unit price"
                   />
                 </div>
-
                 <span className="text-sm font-semibold text-[var(--color-earth-800)] shrink-0 w-16 text-right">
                   {fmt(item.quantity * item.unitPrice)}
                 </span>
-
                 <button
                   type="button"
                   onClick={() => removeItem(idx)}
@@ -527,7 +782,6 @@ export function CreateOrderForm() {
             <option value="received">Received</option>
           </select>
         </Field>
-
         {/* Summary */}
         <div className="bg-[var(--color-earth-50)] rounded-[var(--radius-md)] p-4 border border-[var(--color-earth-100)] flex flex-col gap-1 text-sm">
           <div className="flex justify-between text-[var(--color-earth-600)]">
@@ -581,7 +835,9 @@ export function CreateOrderForm() {
         </button>
         <button
           type="submit"
-          disabled={submitting || items.length === 0}
+          disabled={
+            submitting || items.length === 0 || (customerMode === 'existing' && !selectedCustomer)
+          }
           className="flex items-center gap-2 px-6 py-2.5 rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold hover:bg-[var(--color-earth-700)] transition-colors disabled:opacity-50"
         >
           {submitting ? (
