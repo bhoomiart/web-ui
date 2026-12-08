@@ -10,6 +10,7 @@ import { Spinner } from '@/components/ui/Spinner';
 import Link from 'next/link';
 import Image from 'next/image';
 import { requireStaff } from '@/lib/auth/admin';
+import { getCurrentUser } from '@/lib/auth/admin';
 import { AdminPageHeader } from '@/components/layout/AdminPageHeader';
 import { OrderStatusBadge } from '@/components/admin/OrderStatusBadge';
 import { OrderActionsPanel } from '@/components/admin/OrderActionsPanel';
@@ -25,31 +26,6 @@ function parseSnapshot(raw: Json): SnapshotJson {
     return raw as SnapshotJson;
   }
   return {};
-}
-
-function paymentBadge(status: string) {
-  const map: Record<string, { label: string; color: string; bg: string }> = {
-    pending: { label: 'Pending', color: 'var(--color-warning)', bg: 'var(--color-warning-light)' },
-    received: {
-      label: 'Received',
-      color: 'var(--color-success)',
-      bg: 'var(--color-success-light)',
-    },
-    failed: { label: 'Failed', color: 'var(--color-error)', bg: 'var(--color-error-light)' },
-  };
-  const cfg = map[status] ?? {
-    label: status,
-    color: 'var(--color-earth-500)',
-    bg: 'var(--color-earth-100)',
-  };
-  return (
-    <span
-      className="inline-flex items-center px-[var(--spacing-2)] py-0.5 rounded-[var(--radius-full)] text-xs font-semibold"
-      style={{ color: cfg.color, background: cfg.bg }}
-    >
-      {cfg.label}
-    </span>
-  );
 }
 
 export default async function OrderDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -69,6 +45,8 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
 
 async function OrderDetailPageContent({ params }: { params: Promise<{ id: string }> }) {
   await requireStaff();
+  const user = await getCurrentUser();
+  const isAdmin = user?.role === 'admin';
 
   const { id } = await params;
   const order = await getOrderById(id);
@@ -314,6 +292,7 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
             phone={order.phone}
             orderNumber={order.order_number}
             itemStatuses={items.map((i) => i.status)}
+            isAdmin={isAdmin}
           />
 
           {/* Customer info */}

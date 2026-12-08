@@ -1,7 +1,5 @@
 export const instant = false;
 
-import { Suspense } from 'react';
-import { Spinner } from '@/components/ui/Spinner';
 /**
  * /admin/orders — Order list page.
  * Server Component. Supports search and status tab filtering via searchParams.
@@ -76,20 +74,29 @@ export default async function OrdersPage({
     return `/admin/orders${qs ? `?${qs}` : ''}`;
   }
 
-  function searchHref(q: string) {
-    const params = new URLSearchParams();
-    if (q) params.set('q', q);
-    if (statusParam) params.set('status', statusParam);
-    const qs = params.toString();
-    return `/admin/orders${qs ? `?${qs}` : ''}`;
-  }
-
   return (
     <div>
       <AdminPageHeader
         title="Orders"
         description="View and manage customer orders."
         breadcrumbs={[{ label: 'Dashboard', href: '/admin/dashboard' }, { label: 'Orders' }]}
+        action={
+          <Link
+            href="/admin/orders/new"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-button)] bg-[var(--color-brand-primary)] text-white text-sm font-semibold hover:bg-[var(--color-earth-700)] transition-colors"
+          >
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            New Order
+          </Link>
+        }
       />
 
       {/* Search bar */}
