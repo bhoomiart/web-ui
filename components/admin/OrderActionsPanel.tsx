@@ -32,12 +32,24 @@ interface OrderActionsPanelProps {
   itemStatuses: string[];
   /** True when the signed-in user is an admin (revert is admin-only) */
   isAdmin: boolean;
+  /** Pricing breakdown for WhatsApp confirmation messages */
+  subtotal?: number;
+  shippingFee?: number;
+  discountAmount?: number;
+  totalAmount?: number;
 }
 
 const STATUS_LABELS = ITEM_ACTION_LABELS;
 
-const WA_TEMPLATES: Record<string, (name: string, orderNum: string) => string> = {
-  confirmed: (n, o) => templates.orderConfirmation(n, o),
+const WA_TEMPLATES: Record<
+  string,
+  (
+    name: string,
+    orderNum: string,
+    pricing?: { subtotal: number; shippingFee: number; discountAmount: number; total: number }
+  ) => string
+> = {
+  confirmed: (n, o, pricing) => templates.orderConfirmation(n, o, pricing),
   processing: (n, o) => templates.processingUpdate(n, o),
   ready_for_dispatch: (n, o) =>
     templates.processingUpdate(n, o, 'Your order is packed and ready to ship!'),
@@ -56,6 +68,10 @@ export function OrderActionsPanel({
   orderNumber,
   itemStatuses,
   isAdmin,
+  subtotal,
+  shippingFee,
+  discountAmount,
+  totalAmount,
 }: OrderActionsPanelProps) {
   const router = useRouter();
   const [selectedStatus, setSelectedStatus] = React.useState('');
@@ -194,8 +210,17 @@ export function OrderActionsPanel({
   }
 
   function openWhatsApp(template?: string) {
+    const pricing =
+      template === 'confirmed' && subtotal !== undefined && totalAmount !== undefined
+        ? {
+            subtotal,
+            shippingFee: shippingFee ?? 0,
+            discountAmount: discountAmount ?? 0,
+            total: totalAmount,
+          }
+        : undefined;
     const msg = template
-      ? (WA_TEMPLATES[template]?.(customerName, orderNumber) ?? templates.generalEnquiry())
+      ? (WA_TEMPLATES[template]?.(customerName, orderNumber, pricing) ?? templates.generalEnquiry())
       : `Hi ${customerName}! Regarding your Bhoomi Art order #${orderNumber}.`;
     window.open(customerWhatsAppUrl(phone, msg), '_blank', 'noopener,noreferrer');
   }

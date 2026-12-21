@@ -236,12 +236,49 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
                   <tr>
                     <td
                       colSpan={4}
+                      className="px-[var(--spacing-4)] py-[var(--spacing-2)] text-right text-[var(--color-earth-600)] text-xs"
+                    >
+                      Subtotal
+                    </td>
+                    <td className="px-[var(--spacing-4)] py-[var(--spacing-2)] text-right text-[var(--color-earth-700)] text-xs">
+                      ₹{(order.subtotal_amount ?? orderTotal).toLocaleString('en-IN')}
+                    </td>
+                  </tr>
+                  {(order.shipping_fee ?? 0) > 0 && (
+                    <tr>
+                      <td
+                        colSpan={4}
+                        className="px-[var(--spacing-4)] py-[var(--spacing-2)] text-right text-[var(--color-earth-600)] text-xs"
+                      >
+                        Shipping
+                      </td>
+                      <td className="px-[var(--spacing-4)] py-[var(--spacing-2)] text-right text-[var(--color-earth-700)] text-xs">
+                        +₹{(order.shipping_fee ?? 0).toLocaleString('en-IN')}
+                      </td>
+                    </tr>
+                  )}
+                  {(order.discount_amount ?? 0) > 0 && (
+                    <tr>
+                      <td
+                        colSpan={4}
+                        className="px-[var(--spacing-4)] py-[var(--spacing-2)] text-right text-[var(--color-earth-600)] text-xs"
+                      >
+                        Discount
+                      </td>
+                      <td className="px-[var(--spacing-4)] py-[var(--spacing-2)] text-right text-[var(--color-success)] text-xs font-medium">
+                        −₹{(order.discount_amount ?? 0).toLocaleString('en-IN')}
+                      </td>
+                    </tr>
+                  )}
+                  <tr className="border-t border-[var(--color-earth-200)]">
+                    <td
+                      colSpan={4}
                       className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-right font-semibold text-[var(--color-earth-700)]"
                     >
                       Order Total
                     </td>
                     <td className="px-[var(--spacing-4)] py-[var(--spacing-3)] text-right font-bold text-[var(--color-earth-900)]">
-                      ₹{orderTotal.toLocaleString('en-IN')}
+                      ₹{(order.total_amount ?? orderTotal).toLocaleString('en-IN')}
                     </td>
                   </tr>
                 </tfoot>
@@ -320,6 +357,10 @@ async function OrderDetailPageContent({ params }: { params: Promise<{ id: string
             orderNumber={order.order_number}
             itemStatuses={items.map((i) => i.status)}
             isAdmin={isAdmin}
+            subtotal={order.subtotal_amount ?? orderTotal}
+            shippingFee={order.shipping_fee ?? 0}
+            discountAmount={order.discount_amount ?? 0}
+            totalAmount={order.total_amount ?? orderTotal}
           />
 
           {/* Customer info */}

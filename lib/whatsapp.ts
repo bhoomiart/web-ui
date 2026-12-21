@@ -62,8 +62,34 @@ export const templates = {
     `Hi ${customerName}! 🏺\n\nThank you for your order from Bhoomi Art.\nOrder number: *${orderNumber}*\n\nWe've received your order and will confirm it shortly. You'll hear from us with payment details soon.`,
 
   /** A7-T3-4: Order confirmed + payment details */
-  orderConfirmation: (customerName: string, orderNumber: string): string =>
-    `Hi ${customerName}! ✅\n\nYour Bhoomi Art order *${orderNumber}* is confirmed.\n\nWe'll begin preparing your pieces and keep you updated at every step. Thank you for choosing Bhoomi Art! 🏺`,
+  orderConfirmation: (
+    customerName: string,
+    orderNumber: string,
+    pricing?: {
+      subtotal: number;
+      shippingFee: number;
+      discountAmount: number;
+      total: number;
+    }
+  ): string => {
+    const fmt = (n: number) =>
+      new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      }).format(n);
+
+    let priceBlock = '';
+    if (pricing) {
+      const lines: string[] = [`  Subtotal: ${fmt(pricing.subtotal)}`];
+      if (pricing.shippingFee > 0) lines.push(`  Shipping: ${fmt(pricing.shippingFee)}`);
+      if (pricing.discountAmount > 0) lines.push(`  Discount: −${fmt(pricing.discountAmount)}`);
+      lines.push(`  *Total: ${fmt(pricing.total)}*`);
+      priceBlock = `\n\n*Order Summary:*\n${lines.join('\n')}`;
+    }
+
+    return `Hi ${customerName}! ✅\n\nYour Bhoomi Art order *${orderNumber}* is confirmed.${priceBlock}\n\nWe'll begin preparing your pieces and keep you updated at every step. Thank you for choosing Bhoomi Art! 🏺`;
+  },
 
   /** A7-T3-5: Processing / customization update */
   processingUpdate: (customerName: string, orderNumber: string, details?: string): string =>
