@@ -84,6 +84,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     if (code === 'ENQUIRY_CLOSED') return fail(409, 'Cannot convert a closed enquiry.');
     if (code === 'ENQUIRY_ALREADY_CONVERTED')
       return fail(409, 'This enquiry is already linked to an order.');
+    if (code === 'ENQUIRY_MISSING_PHONE')
+      return fail(400, 'No phone or WhatsApp number on this enquiry. Add one before converting.');
     console.error('convert_enquiry_to_order failed:', code);
     return fail(500, 'Could not create order. Please try again.');
   }
