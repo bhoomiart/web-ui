@@ -1,27 +1,13 @@
-export const instant = false;
-
-/**
- * /admin/login — Admin sign-in page.
- *
- * Uses Supabase Auth email+password.
- * On success, proxy.ts redirects to /admin/dashboard.
- *
- * This page is OUTSIDE the AdminShell layout (it has no sidebar).
- * It needs its own root layout treatment — but since it's under (admin)/,
- * the AdminShell still wraps it. We override visually by rendering a
- * centred standalone card instead of relying on sidebar layout.
- */
-
-import { LoginForm } from './LoginForm';
 import Image from 'next/image';
 import type { Metadata } from 'next';
+import { ResetPasswordForm } from './ResetPasswordForm';
 
 export const metadata: Metadata = {
-  title: 'Admin Login',
+  title: 'Set New Password · Bhoomi Art Admin',
   robots: { index: false, follow: false },
 };
 
-export default function LoginPage() {
+export default function ResetPasswordPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[var(--color-earth-50)] px-[var(--spacing-4)]">
       <div className="w-full max-w-sm">
@@ -44,10 +30,13 @@ export default function LoginPage() {
           <p className="text-sm text-[var(--color-earth-500)] mt-1">Admin Dashboard</p>
         </div>
 
-        {/* Login card */}
+        {/* Card */}
         <div className="bg-white rounded-[var(--radius-xl)] shadow-[var(--shadow-card)] p-[var(--spacing-8)]">
-          <h2 className="heading-5 mb-[var(--spacing-6)]">Sign in</h2>
-          <LoginForm />
+          <h2 className="heading-5 mb-[var(--spacing-2)]">Set new password</h2>
+          <p className="text-sm text-[var(--color-earth-500)] mb-[var(--spacing-6)]">
+            Choose a strong password for your admin account.
+          </p>
+          <ResetPasswordForm />
         </div>
 
         <p className="text-center text-xs text-[var(--color-earth-400)] mt-[var(--spacing-6)]">

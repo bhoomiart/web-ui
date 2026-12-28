@@ -94,6 +94,18 @@ export async function getEnquiryById(id: string): Promise<Enquiry | null> {
   return data as Enquiry;
 }
 
+export async function listEnquiriesByCustomer(userId: string, limit = 20): Promise<Enquiry[]> {
+  const admin = createAdminClient();
+  const { data, error } = await admin
+    .from('enquiries')
+    .select(ENQUIRY_SELECT)
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
+    .limit(limit);
+  if (error) throw new Error(`listEnquiriesByCustomer: ${error.message}`);
+  return (data ?? []) as Enquiry[];
+}
+
 export async function countNewEnquiries(): Promise<number> {
   const admin = createAdminClient();
   const { count, error } = await admin

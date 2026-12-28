@@ -2,10 +2,10 @@
 
 /**
  * LoginForm — calls POST /api/auth/signin.
- * No Server Action imports — purely a frontend form that hits a REST endpoint.
  */
 
 import * as React from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 export function LoginForm() {
@@ -57,9 +57,17 @@ export function LoginForm() {
       </div>
 
       <div className="flex flex-col gap-[var(--spacing-1-5)]">
-        <label htmlFor="password" className="text-sm font-semibold text-[var(--color-earth-700)]">
-          Password
-        </label>
+        <div className="flex items-center justify-between">
+          <label htmlFor="password" className="text-sm font-semibold text-[var(--color-earth-700)]">
+            Password
+          </label>
+          <Link
+            href="/admin/forgot-password"
+            className="text-xs text-[var(--color-brand-primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)] focus-visible:ring-offset-1 rounded"
+          >
+            Forgot password?
+          </Link>
+        </div>
         <input
           id="password"
           name="password"
