@@ -159,8 +159,11 @@ export function EnquiriesClient() {
     );
   }
 
+  // Filter out converted enquiries — the order is the source of truth once converted
+  const visibleEnquiries = (enquiries ?? []).filter((e) => e.status !== 'converted');
+
   // ── Signed in — empty ──────────────────────────────────────────────────────
-  if (!enquiries || enquiries.length === 0) {
+  if (visibleEnquiries.length === 0) {
     return (
       <div className="bg-white rounded-[var(--radius-xl)] border border-[var(--color-earth-200)] shadow-[var(--shadow-card)] p-[var(--spacing-10)] text-center">
         <p className="text-2xl mb-[var(--spacing-3)]" aria-hidden="true">
@@ -179,7 +182,7 @@ export function EnquiriesClient() {
   // ── Signed in — list ───────────────────────────────────────────────────────
   return (
     <ul className="flex flex-col gap-[var(--spacing-4)]">
-      {enquiries.map((enq) => {
+      {visibleEnquiries.map((enq) => {
         const cfg = STATUS_CFG[enq.status] ?? STATUS_CFG.closed;
         const isOpen = openId === enq.id;
         const itemCount = enq.enquiry_items?.length ?? 0;
