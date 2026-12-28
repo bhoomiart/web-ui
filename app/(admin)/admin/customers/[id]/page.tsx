@@ -11,8 +11,10 @@ import { requireStaff } from '@/lib/auth/admin';
 import { AdminPageHeader } from '@/components/layout/AdminPageHeader';
 import { Spinner } from '@/components/ui/Spinner';
 import { getCustomerById, type CustomerDetail } from '@/lib/db/customers';
+import { listEnquiriesByCustomer } from '@/lib/db/enquiries';
 import { OrderStatusBadge } from '@/components/admin/OrderStatusBadge';
 import { CustomerEditForm } from './CustomerEditForm';
+import { CustomerEnquiriesSection } from '@/components/admin/CustomerEnquiriesSection';
 
 const fmt = (n: number) =>
   new Intl.NumberFormat('en-IN', {
@@ -74,7 +76,10 @@ async function CustomerDetailContent({ params }: { params: Promise<{ id: string 
   await requireStaff();
 
   const { id } = await params;
-  const customer: CustomerDetail | null = await getCustomerById(id);
+  const [customer, enquiries] = await Promise.all([
+    getCustomerById(id),
+    listEnquiriesByCustomer(id),
+  ]);
 
   if (!customer) {
     return (
@@ -247,6 +252,19 @@ async function CustomerDetailContent({ params }: { params: Promise<{ id: string 
                 ))}
               </div>
             )}
+          </section>
+
+          {/* Enquiries */}
+          <section>
+            <div className="flex items-center justify-between mb-[var(--spacing-3)]">
+              <h2 className="heading-5">Enquiries</h2>
+              {enquiries.length > 0 && (
+                <span className="text-xs text-[var(--color-earth-500)]">
+                  {enquiries.length} total
+                </span>
+              )}
+            </div>
+            <CustomerEnquiriesSection enquiries={enquiries} />
           </section>
         </div>
 

@@ -240,6 +240,11 @@ export function ProfileForm() {
         {[
           { href: '/account/orders', title: 'Orders', text: 'Track, review or return' },
           {
+            href: '/account/enquiries',
+            title: 'My Enquiries',
+            text: 'Track your WhatsApp enquiries',
+          },
+          {
             href: '/account/addresses',
             title: 'Saved addresses',
             text: 'Manage delivery addresses',

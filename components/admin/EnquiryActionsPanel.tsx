@@ -7,11 +7,13 @@
  * - Status update (new → contacted → converted → closed)
  * - Closing an enquiry releases reserved stock
  * - WhatsApp quick-contact button
+ * - Delete enquiry
  */
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { customerWhatsAppUrl } from '@/lib/whatsapp';
+import { DeleteEnquiryButton } from '@/components/admin/DeleteEnquiryButton';
 
 interface Props {
   enquiryId: string;
@@ -239,6 +241,16 @@ export function EnquiryActionsPanel({
               No phone number on file.
             </p>
           )}
+        </div>
+
+        {/* Delete enquiry */}
+        <div className="border-t border-[var(--color-earth-100)] pt-[var(--spacing-4)]">
+          <DeleteEnquiryButton
+            enquiryId={enquiryId}
+            enquiryRef={enquiryRef}
+            variant="button"
+            onDeleted={() => router.push('/admin/enquiries')}
+          />
         </div>
       </div>
 

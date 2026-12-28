@@ -54,10 +54,14 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const isAdminRoute = pathname.startsWith('/admin');
+
+  // Public auth pages — never require a session and never redirect away.
+  const PUBLIC_ADMIN_PATHS = ['/admin/login', '/admin/forgot-password', '/admin/reset-password'];
+  const isPublicAuthPage = PUBLIC_ADMIN_PATHS.includes(pathname);
   const isLoginPage = pathname === '/admin/login';
 
   // ── Unauthenticated on a protected admin route ─────────────────────────────
-  if (isAdminRoute && !isLoginPage && !user) {
+  if (isAdminRoute && !isPublicAuthPage && !user) {
     const loginUrl = new URL('/admin/login', request.url);
     loginUrl.searchParams.set('redirectTo', pathname);
     return NextResponse.redirect(loginUrl);
